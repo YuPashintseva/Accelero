@@ -1,8 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { RequireAuth } from './requireAuth';
-import { MainPage } from '../pages/main';
-import { NotFoundPage } from '../pages/notFound';
-import { LoginWrapper } from '../pages/LoginWrapper';
+//import { RequireAuth } from './requireAuth';
+import { MainPage } from '../pages';
+import { NotFoundPage, LoginWrapper } from '../pages';
 
 export const router = createBrowserRouter([
   {

@@ -1,0 +1,39 @@
+export const styles = {
+  header:
+    'sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur',
+  row: 'flex h-16 items-center justify-between',
+  logo: 'flex items-center gap-2 text-lg font-bold text-slate-900',
+  navDesktop: 'hidden items-center gap-8 md:flex',
+  ctaDesktop: 'hidden items-center gap-4 md:flex',
+
+  burgerBtn:
+    'inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700 hover:bg-slate-50 md:hidden focus:outline-none focus:ring-2 focus:ring-indigo-500/40',
+  burgerIconWrap: 'relative block h-4 w-5',
+  burgerLineBase: 'absolute left-0 h-0.5 w-5 bg-current transition',
+  burgerLine1: 'top-0',
+  burgerLine2: 'top-2',
+  burgerLine3: 'top-4',
+
+  mobileBackdrop: 'fixed inset-0 z-40 bg-black/30 md:hidden',
+  mobilePanel:
+    'fixed inset-x-0 top-16 z-50 border-b border-slate-200 bg-white md:hidden',
+  mobilePanelInner: 'py-4',
+  mobileNav: 'flex flex-col gap-3',
+  mobileNavLink:
+    'rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50',
+  mobileCtaRow: 'mt-4 flex gap-3',
+  profileWrap: 'relative',
+  profileBtn:
+    'flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50',
+  profileAvatar: 'h-9 w-9 rounded-full object-cover',
+  profileTextWrap: 'text-left hidden sm:block',
+  profileName: 'text-sm font-semibold text-slate-900',
+  profileEmail: 'text-xs text-slate-500',
+  profileArrow: 'text-slate-500',
+
+  profileDropdown:
+    'absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden',
+  profileDropdownInner: 'px-4 py-3',
+  profileLogoutBtn: 'w-full text-left px-4 py-3 text-sm hover:bg-slate-50',
+  divider: 'h-px bg-slate-200',
+};

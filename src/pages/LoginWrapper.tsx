@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { LoginPage } from './LoginPage';
+import { LoginPage } from './index';
 
 export function LoginWrapper() {
   const navigate = useNavigate();

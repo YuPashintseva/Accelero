@@ -1,2 +1,2 @@
-export * from './header';
-export * from './maininfo';
+export * from './header/Header';
+export * from './main-info/MainInfo';
