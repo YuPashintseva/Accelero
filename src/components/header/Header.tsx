@@ -164,11 +164,6 @@ export function Header() {
       {/* Mobile */}
       {open && (
         <>
-          <div
-            className={styles.mobileBackdrop}
-            onClick={() => setOpen(false)}
-          />
-
           <div className={styles.mobilePanel}>
             <Container className={styles.mobilePanelInner}>
               <nav className={styles.mobileNav}>
@@ -204,6 +199,10 @@ export function Header() {
               </div>
             </Container>
           </div>
+          <div
+            className={styles.mobileBackdrop}
+            onClick={() => setOpen(false)}
+          />
         </>
       )}
     </header>

@@ -19,7 +19,7 @@ export function MainInfo() {
             многое другое
           </p>
 
-          <div className="mt-10 flex flex-col items-center">
+          <div className="flex flex-col items-center">
             <div className={styles.animationWrapper}>
               <Lottie animationData={animationData} loop autoplay />
             </div>

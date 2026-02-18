@@ -1,10 +1,11 @@
-import { Header, MainInfo } from '../components';
+import { Header, MainInfo, Pricing } from '../components';
 
 export function MainPage() {
   return (
-    <div className="min-h-screen bg-slate-50 p-6">
+    <div className=" bg-slate-50 p-6">
       <Header />
       <MainInfo />
+      <Pricing />
     </div>
   );
 }
