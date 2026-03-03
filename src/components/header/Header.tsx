@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import rocket from '../../assets/rocket.gif';
+import avatar from '../../assets/avatar.png';
 import { cn } from '../../shared/lib/cn';
 import { Button } from '../ui/button';
 import { Container } from '../ui/container';
@@ -9,10 +10,10 @@ import { useNavigate } from 'react-router-dom';
 import { styles } from './styles';
 
 const navLinks = [
-  { href: '/', label: 'Главная' },
-  { href: '/features', label: 'Возможности' },
-  { href: '/pricing', label: 'Цены' },
-  { href: '/docs', label: 'Документация' },
+  { href: '#main', label: 'Главная' },
+  { href: '#features', label: 'Возможности' },
+  { href: '#pricing', label: 'Цены' },
+  { href: '#docs', label: 'Документация' },
 ];
 
 function useEscapeToClose(setOpen: (v: boolean) => void) {
@@ -92,7 +93,7 @@ export function Header() {
                 className={styles.profileBtn}
               >
                 <img
-                  src={user.picture}
+                  src={user?.picture || avatar}
                   alt="avatar"
                   className={styles.profileAvatar}
                   referrerPolicy="no-referrer"

@@ -1,12 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { LoginPage } from './index';
+import { API_ROUTE } from '../globals';
 
 export function LoginWrapper() {
   const navigate = useNavigate();
 
   const handleGoogleSuccess = async (idToken: string) => {
     try {
-      /*const res = await fetch('http://localhost:5173/auth/google', {
+      const res = await fetch(`${API_ROUTE}v1/auth/google`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -16,9 +17,7 @@ export function LoginWrapper() {
 
       const data = await res.json();
 
-      localStorage.setItem('token', data.token);
-      navigate('/');*/
-      localStorage.setItem('token', idToken);
+      localStorage.setItem('token', data?.accessToken);
       navigate('/');
     } catch (e) {
       console.error('Auth failed', e);

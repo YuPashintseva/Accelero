@@ -5,7 +5,7 @@ import { styles } from './styles';
 
 export function MainInfo() {
   return (
-    <section className={styles.section}>
+    <section id="main" className={styles.section}>
       <Container>
         <div className={styles.wrapper}>
           <h1 className={styles.title}>

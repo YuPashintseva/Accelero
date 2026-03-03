@@ -6,7 +6,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <GoogleOAuthProvider clientId="900908964183-mc4mnirn8df8iobt5drlcitcrh6qrnpk.apps.googleusercontent.com">
+  <GoogleOAuthProvider clientId="586290999971-9qq1ge483jq634d55mk27phjr2rujj8c.apps.googleusercontent.com">
     <React.StrictMode>
       <RouterProvider router={router} />
     </React.StrictMode>
