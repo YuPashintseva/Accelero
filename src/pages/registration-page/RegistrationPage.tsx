@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { register_user } from '../../api/api';
+import rocket from '../../assets/rocket.gif';
+import { styles } from './styles';
+
+export function RegistrationPage() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      setError(null);
+      const data = await register_user(email, password);
+      localStorage.setItem('token', data.accessToken);
+      navigate('/');
+    } catch (err: any) {
+      console.log(err);
+      setError(err?.message || 'Error occured');
+    }
+  };
+
+  return (
+    <div className={styles.page}>
+      <div className={styles.card}>
+        {/* Logo */}
+        <div className={styles.logoRow}>
+          <img src={rocket} alt="SaleHelp logo" className={styles.logoImage} />
+          <span className={styles.brandText}>Sale Help</span>
+        </div>
+
+        {/* Title */}
+        <h1 className={styles.title}>Sign in</h1>
+        <p className={styles.subtitle}>Sign in to continue</p>
+
+        {/* FORM */}
+        <form className={styles.form} onSubmit={handleSubmit}>
+          {error && <div className={styles.errorText}>{error}</div>}
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <button type="submit" className={styles.submitBtn}>
+            Sign in
+          </button>
+        </form>
+
+        {/* Divider */}
+        <div className={styles.dividerRow}>
+          <div className={styles.dividerLine} />
+          <span className={styles.dividerText}>or</span>
+          <div className={styles.dividerLine} />
+        </div>
+
+        {/* Footer text */}
+        <p className={styles.footerText}>
+          By continuing, you agree to our Terms & Privacy Policy.
+        </p>
+      </div>
+    </div>
+  );
+}

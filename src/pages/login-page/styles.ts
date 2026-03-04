@@ -1,5 +1,5 @@
 export const styles = {
-  page: 'bg-slate-50 flex items-center justify-center px-4',
+  page: 'min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10',
   card: 'w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm',
 
   logoRow: 'flex items-center justify-center gap-2',
@@ -17,4 +17,14 @@ export const styles = {
   googleWrapper: 'mt-6 flex justify-center',
 
   footerText: 'mt-6 text-center text-xs text-slate-400',
+
+  form: 'mt-6 flex flex-col gap-4',
+  inputGroup: 'flex flex-col gap-1',
+  label: 'text-sm font-medium text-slate-700',
+  input:
+    'rounded-xl border border-slate-200 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500',
+  submitBtn:
+    'mt-2 w-full rounded-xl bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition',
+  errorText:
+    'mt-3 rounded-lg bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-600',
 };

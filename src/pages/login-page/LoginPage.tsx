@@ -1,4 +1,7 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
+import { login_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
 import { styles } from './styles';
 
@@ -7,6 +10,25 @@ type Props = {
 };
 
 export function LoginPage({ onGoogleSuccess }: Props) {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      setError(null);
+      const data = await login_user(email, password);
+      localStorage.setItem('token', data.accessToken);
+      navigate('/');
+    } catch (err: any) {
+      console.log(err);
+      setError(err?.message || 'Error occured');
+    }
+  };
+
   return (
     <div className={styles.page}>
       <div className={styles.card}>
@@ -19,6 +41,36 @@ export function LoginPage({ onGoogleSuccess }: Props) {
         {/* Title */}
         <h1 className={styles.title}>Sign in</h1>
         <p className={styles.subtitle}>Sign in to continue</p>
+
+        {/* FORM */}
+        <form className={styles.form} onSubmit={handleSubmit}>
+          {error && <div className={styles.errorText}>{error}</div>}
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <button type="submit" className={styles.submitBtn}>
+            Sign in
+          </button>
+        </form>
 
         {/* Divider */}
         <div className={styles.dividerRow}>

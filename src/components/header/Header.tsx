@@ -85,6 +85,13 @@ export function Header() {
               >
                 Войти
               </a>
+              <a
+                href="/register"
+                className="flex-1"
+                onClick={() => setOpen(false)}
+              >
+                <Button fullWidth>Зарегистрироваться</Button>
+              </a>
             </div>
           ) : (
             <div className={styles.profileWrap}>
@@ -195,7 +202,7 @@ export function Header() {
                   className="flex-1"
                   onClick={() => setOpen(false)}
                 >
-                  <Button fullWidth>Попробовать бесплатно</Button>
+                  <Button fullWidth>Зарегистрироваться</Button>
                 </a>
               </div>
             </Container>
