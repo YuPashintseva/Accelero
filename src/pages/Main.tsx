@@ -1,4 +1,4 @@
-import { Header, MainInfo, Pricing, Docs, Features } from '../components';
+import { Header, MainInfo, Pricing, Docs } from '../components';
 
 export function MainPage() {
   return (
@@ -7,7 +7,7 @@ export function MainPage() {
       <MainInfo />
       <Pricing />
       <Docs />
-      <Features />
+      {/*<Features />*/}
     </div>
   );
 }

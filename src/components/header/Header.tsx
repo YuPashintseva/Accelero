@@ -11,7 +11,7 @@ import { styles } from './styles';
 
 const navLinks = [
   { href: '#main', label: 'Главная' },
-  { href: '#features', label: 'Возможности' },
+  //{ href: '#features', label: 'Возможности' },
   { href: '#pricing', label: 'Цены' },
   { href: '#docs', label: 'Документация' },
 ];
@@ -86,7 +86,7 @@ export function Header() {
                 Войти
               </a>
               <a
-                href="/register"
+                href="/login"
                 className="flex-1"
                 onClick={() => setOpen(false)}
               >
