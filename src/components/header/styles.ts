@@ -6,7 +6,8 @@ export const styles = {
   navDesktop: 'hidden items-center gap-8 md:flex',
   ctaDesktop: 'hidden items-center gap-4 md:flex',
   desktopRight: 'hidden items-center gap-4 md:flex',
-  navLink: 'text-sm font-medium text-slate-600 transition hover:text-indigo-600',
+  navLink:
+    'text-sm font-medium text-slate-600 transition hover:text-indigo-600',
   signinLink:
     'text-sm font-medium text-slate-600 transition hover:text-indigo-600',
   flex1: 'flex-1',
@@ -47,6 +48,10 @@ export const styles = {
   profileDropdown:
     'absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden',
   profileDropdownInner: 'px-4 py-3',
-  profileLogoutBtn: 'w-full text-left px-4 py-3 text-sm hover:bg-slate-50',
+  profileLogoutBtn:
+    'w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition',
   divider: 'h-px bg-slate-200',
+  icon: 'w-5 h-5 text-gray-500',
+  iconText:
+    'font-bold tracking-tight bg-gradient-to-r from-purple-600 via-pink-500 to-purple-600 bg-[length:200%_100%] bg-clip-text text-transparent transition-all duration-500 hover:bg-[position:100%_0]',
 };

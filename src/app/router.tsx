@@ -1,7 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom';
 //import { RequireAuth } from './requireAuth';
 import { MainPage } from '../pages';
-import { NotFoundPage, LoginWrapper, RegistrationPage } from '../pages';
+import {
+  NotFoundPage,
+  LoginWrapper,
+  RegistrationPage,
+  SettingsPage,
+} from '../pages';
 
 export const router = createBrowserRouter([
   {
@@ -21,4 +26,8 @@ export const router = createBrowserRouter([
     ),
   },
   { path: '*', element: <NotFoundPage /> },
+  {
+    path: '/settings',
+    element: <SettingsPage />,
+  },
 ]);

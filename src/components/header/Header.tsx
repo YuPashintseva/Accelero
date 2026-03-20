@@ -10,6 +10,7 @@ import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { clearToken, getGoogleUser } from '../../shared/auth';
 import { getNavLinks } from './functions';
+import { Icon } from '../../shared/ui/icon';
 import { styles } from './styles';
 
 function useEscapeToClose(setOpen: (v: boolean) => void) {
@@ -71,11 +72,7 @@ export function Header() {
           {/* Desktop nav */}
           <nav className={styles.navDesktop}>
             {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={styles.navLink}
-              >
+              <a key={l.href} href={l.href} className={styles.navLink}>
                 {l.label}
               </a>
             ))}
@@ -113,10 +110,7 @@ export function Header() {
 
             {!user ? (
               <div className={styles.ctaDesktop}>
-                <a
-                  href="/login"
-                  className={styles.signinLink}
-                >
+                <a href="/login" className={styles.signinLink}>
                   {t('header.signin')}
                 </a>
                 <a
@@ -156,12 +150,24 @@ export function Header() {
                     </div>
 
                     <div className={styles.divider} />
+                    <button
+                      onClick={() => navigate('/settings')}
+                      className={styles.profileLogoutBtn}
+                    >
+                      <Icon name="Settings" className={styles.icon} />
+                      <span className={styles.iconText}>
+                        {t('header.settings')}
+                      </span>
+                    </button>
 
                     <button
                       onClick={handleLogout}
                       className={styles.profileLogoutBtn}
                     >
-                      {t('header.logout')}
+                      <Icon name="LogOut" className={styles.icon} />
+                      <span className={styles.iconText}>
+                        {t('header.logout')}
+                      </span>
                     </button>
                   </div>
                 )}

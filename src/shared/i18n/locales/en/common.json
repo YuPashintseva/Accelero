@@ -13,7 +13,8 @@
     "documentation": "Documentation",
     "signin": "SignIn",
     "signup": "SignUp",
-    "logout": "Log out"
+    "logout": "Log out",
+    "settings": "Settings"
   },
   "mainInfo": {
     "title": {
@@ -74,6 +75,80 @@
   "features": {
     "title": "Features",
     "subtitle": "Tools that help you manage your business quickly and flexibly."
+  },
+  "settings": {
+    "page": {
+      "title": "Account Settings",
+      "subtitle": "Manage your information, security, and preferences in one place."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profile",
+        "subtitle": "Account information"
+      },
+      "security": {
+        "title": "Security",
+        "subtitle": "Login and security"
+      },
+      "subscription": {
+        "title": "Subscription",
+        "subtitle": "Plans and tracking"
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Your main information and account status.",
+      "accountSummary": {
+        "label": "ACCOUNT SUMMARY"
+      },
+      "createdOn": "Created on {{date}}",
+      "displayName": {
+        "label": "DISPLAY NAME",
+        "value": "Your name",
+        "hint": "Used for your invoices and certificates."
+      },
+      "email": {
+        "label": "EMAIL",
+        "value": "Primary email",
+        "hint": "This email is used for login and notifications."
+      }
+    },
+    "security": {
+      "title": "Security",
+      "subtitle": "Manage password, sessions, and account protection.",
+      "password": {
+        "label": "PASSWORD",
+        "value": "Password",
+        "hint": "Last changed {{days}} days ago."
+      },
+      "sessions": {
+        "label": "SESSIONS",
+        "value": "Active devices",
+        "hint": "Review devices currently signed in to your account."
+      }
+    },
+    "subscription": {
+      "title": "Subscription",
+      "subtitle": "View your current plan and billing information.",
+      "currentPlan": {
+        "label": "CURRENT PLAN",
+        "hint": "Upgrade anytime to unlock more features."
+      },
+      "freePlanName": "Free",
+      "billing": {
+        "label": "BILLING",
+        "value": "Payment history",
+        "hint": "No invoices available for the current plan."
+      }
+    },
+    "actions": {
+      "edit": "Edit",
+      "change": "Change",
+      "update": "Update",
+      "manage": "Manage",
+      "upgrade": "Upgrade",
+      "view": "View"
+    }
   },
   "notFound": {
     "title": "Page not found"
