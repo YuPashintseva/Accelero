@@ -1,0 +1,81 @@
+{
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "unknown": "Something went wrong"
+  },
+  "header": {
+    "main": "Main",
+    "features": "Features",
+    "pricing": "Pricing",
+    "documentation": "Documentation",
+    "signin": "SignIn",
+    "signup": "SignUp",
+    "logout": "Log out"
+  },
+  "mainInfo": {
+    "title": {
+      "before": "Smart alerts and analytics",
+      "highlight": "for growth",
+      "after": "of your business"
+    },
+    "description": "Order alerts, warehouse stock updates, customer auto-replies, and more."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "subtitle": "Simple and transparent plans tailored to your business needs.",
+    "currency": " ₸",
+    "period": "/month",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "description": "A great choice if you're just getting started with our product.",
+        "features": [
+          "Auto-replies to customer reviews",
+          "Telegram notifications for order statuses",
+          "Connect up to 3 phone numbers",
+          "Fast and friendly support"
+        ],
+        "cta": "Get started today"
+      },
+      "turbo": {
+        "name": "Turbo",
+        "description": "A plan that helps your business grow.",
+        "features": [
+          "Priority support",
+          "Connect up to 10 phone numbers",
+          "Clear and simple analytics",
+          "Restocking recommendations"
+        ],
+        "cta": "Get started today"
+      }
+    }
+  },
+  "docs": {
+    "title": "Documentation",
+    "subtitle": "A clear step-by-step guide to connect the Telegram bot and enable other features.",
+    "steps": {
+      "createAccount": {
+        "title": "Create an account",
+        "description": "Enter your email and password to sign up."
+      },
+      "confirmEmail": {
+        "title": "Confirm your email",
+        "description": "We'll send you an email with a confirmation link."
+      },
+      "addStore": {
+        "title": "Add a store",
+        "description": "Connect Wildberries or Ozon."
+      }
+    }
+  },
+  "features": {
+    "title": "Features",
+    "subtitle": "Tools that help you manage your business quickly and flexibly."
+  },
+  "notFound": {
+    "title": "Page not found"
+  }
+}

@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react';
+import { googleLogout } from '@react-oauth/google';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import i18n from '../../shared/i18n';
 import rocket from '../../assets/rocket.gif';
 import avatar from '../../assets/avatar.png';
 import { cn } from '../../shared/lib/cn';
 import { Button } from '../ui/button';
 import { Container } from '../ui/container';
-import { googleLogout } from '@react-oauth/google';
 import { clearToken, getGoogleUser } from '../../shared/auth';
-import { useNavigate } from 'react-router-dom';
+import { getNavLinks } from './functions';
 import { styles } from './styles';
-
-const navLinks = [
-  { href: '#main', label: 'Главная' },
-  //{ href: '#features', label: 'Возможности' },
-  { href: '#pricing', label: 'Цены' },
-  { href: '#docs', label: 'Документация' },
-];
 
 function useEscapeToClose(setOpen: (v: boolean) => void) {
   useEffect(() => {
@@ -38,6 +34,8 @@ function useBodyScrollLock(locked: boolean) {
 }
 
 export function Header() {
+  const { t } = useTranslation('common');
+  const navLinks = getNavLinks(t);
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -47,9 +45,16 @@ export function Header() {
   const [user, setUser] = useState(getGoogleUser());
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const currentLanguage = i18n.language || 'en';
+
+  const handleChangeLanguage = async (lang: 'en' | 'ru') => {
+    await i18n.changeLanguage(lang);
+    localStorage.setItem('language', lang);
+  };
+
   const handleLogout = () => {
-    googleLogout(); // гугл-сессия на фронте
-    clearToken(); // твой "логин"
+    googleLogout();
+    clearToken();
     setUser(null);
     navigate('/login', { replace: true });
   };
@@ -69,70 +74,100 @@ export function Header() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-sm font-medium text-slate-600 transition hover:text-indigo-600"
+                className={styles.navLink}
               >
                 {l.label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          {!user ? (
-            <div className={styles.ctaDesktop}>
-              <a
-                href="/login"
-                className="text-sm font-medium text-slate-600 transition hover:text-indigo-600"
-              >
-                Войти
-              </a>
-              <a
-                href="/login"
-                className="flex-1"
-                onClick={() => setOpen(false)}
-              >
-                <Button fullWidth>Зарегистрироваться</Button>
-              </a>
-            </div>
-          ) : (
-            <div className={styles.profileWrap}>
+          {/* Desktop right side */}
+          <div className={styles.desktopRight}>
+            {/* Language switcher */}
+            <div className={styles.langSwitcherWrap}>
               <button
-                onClick={() => setProfileOpen((v) => !v)}
-                className={styles.profileBtn}
+                type="button"
+                onClick={() => handleChangeLanguage('en')}
+                className={cn(
+                  styles.langBtnBase,
+                  currentLanguage.startsWith('en')
+                    ? styles.langBtnActive
+                    : styles.langBtnInactive
+                )}
               >
-                <img
-                  src={user?.picture || avatar}
-                  alt="avatar"
-                  className={styles.profileAvatar}
-                  referrerPolicy="no-referrer"
-                />
-
-                <div className={styles.profileTextWrap}>
-                  <div className={styles.profileName}>{user.name}</div>
-                  <div className={styles.profileEmail}>{user.email}</div>
-                </div>
-
-                <span className={styles.profileArrow}>▾</span>
+                EN
               </button>
+              <button
+                type="button"
+                onClick={() => handleChangeLanguage('ru')}
+                className={cn(
+                  styles.langBtnBase,
+                  currentLanguage.startsWith('ru')
+                    ? styles.langBtnActive
+                    : styles.langBtnInactive
+                )}
+              >
+                RU
+              </button>
+            </div>
 
-              {profileOpen && (
-                <div className={styles.profileDropdown}>
-                  <div className={styles.profileDropdownInner}>
+            {!user ? (
+              <div className={styles.ctaDesktop}>
+                <a
+                  href="/login"
+                  className={styles.signinLink}
+                >
+                  {t('header.signin')}
+                </a>
+                <a
+                  href="/login"
+                  className={styles.flex1}
+                  onClick={() => setOpen(false)}
+                >
+                  <Button fullWidth>{t('header.signup')}</Button>
+                </a>
+              </div>
+            ) : (
+              <div className={styles.profileWrap}>
+                <button
+                  onClick={() => setProfileOpen((v) => !v)}
+                  className={styles.profileBtn}
+                >
+                  <img
+                    src={user?.picture || avatar}
+                    alt="avatar"
+                    className={styles.profileAvatar}
+                    referrerPolicy="no-referrer"
+                  />
+
+                  <div className={styles.profileTextWrap}>
                     <div className={styles.profileName}>{user.name}</div>
                     <div className={styles.profileEmail}>{user.email}</div>
                   </div>
 
-                  <div className={styles.divider} />
+                  <span className={styles.profileArrow}>▾</span>
+                </button>
 
-                  <button
-                    onClick={handleLogout}
-                    className={styles.profileLogoutBtn}
-                  >
-                    Выйти
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+                {profileOpen && (
+                  <div className={styles.profileDropdown}>
+                    <div className={styles.profileDropdownInner}>
+                      <div className={styles.profileName}>{user.name}</div>
+                      <div className={styles.profileEmail}>{user.email}</div>
+                    </div>
+
+                    <div className={styles.divider} />
+
+                    <button
+                      onClick={handleLogout}
+                      className={styles.profileLogoutBtn}
+                    >
+                      {t('header.logout')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           {/* Mobile burger */}
           <button
@@ -187,26 +222,54 @@ export function Header() {
                 ))}
               </nav>
 
+              <div className={styles.langSwitcherWrapMobile}>
+                <button
+                  type="button"
+                  onClick={() => handleChangeLanguage('en')}
+                  className={cn(
+                    styles.langBtnBase,
+                    currentLanguage.startsWith('en')
+                      ? styles.langBtnActive
+                      : styles.langBtnInactive
+                  )}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleChangeLanguage('ru')}
+                  className={cn(
+                    styles.langBtnBase,
+                    currentLanguage.startsWith('ru')
+                      ? styles.langBtnActive
+                      : styles.langBtnInactive
+                  )}
+                >
+                  RU
+                </button>
+              </div>
+
               <div className={styles.mobileCtaRow}>
                 <a
                   href="/login"
-                  className="flex-1"
+                  className={styles.flex1}
                   onClick={() => setOpen(false)}
                 >
                   <Button variant="outline" fullWidth>
-                    Войти
+                    {t('header.signin')}
                   </Button>
                 </a>
                 <a
                   href="/register"
-                  className="flex-1"
+                  className={styles.flex1}
                   onClick={() => setOpen(false)}
                 >
-                  <Button fullWidth>Зарегистрироваться</Button>
+                  <Button fullWidth>{t('header.signup')}</Button>
                 </a>
               </div>
             </Container>
           </div>
+
           <div
             className={styles.mobileBackdrop}
             onClick={() => setOpen(false)}

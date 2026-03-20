@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { router } from './app/router';
 import { CLIENT_ID } from './globals';
+import './shared/i18n';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

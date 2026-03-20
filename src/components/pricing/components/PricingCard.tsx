@@ -1,9 +1,11 @@
 import { CheckIcon } from '@heroicons/react/20/solid';
 import type { Plan } from '../constants';
+import { useTranslation } from 'react-i18next';
 import { styles } from './styles';
 
 export function PricingCard({ plan }: { plan: Plan }) {
   const isFeatured = Boolean(plan.featured);
+  const { t } = useTranslation('common');
 
   return (
     <div
@@ -12,25 +14,25 @@ export function PricingCard({ plan }: { plan: Plan }) {
         isFeatured ? styles.featured : styles.muted,
       ].join(' ')}
     >
-      <div className={styles.name}>{plan.name}</div>
+      <div className={styles.name}>{t(plan.nameKey)}</div>
 
       <div className={styles.priceRow}>
         <div className={styles.price}>
           {plan.price}
-          {plan.currency}
+          {t(plan.currencyKey)}
         </div>
-        <div className={styles.period}>{plan.period}</div>
+        <div className={styles.period}>{t(plan.periodKey)}</div>
       </div>
 
-      <p className={styles.desc}>{plan.description}</p>
+      <p className={styles.desc}>{t(plan.descriptionKey)}</p>
 
       <ul className={styles.list}>
-        {plan.features.map((f) => (
-          <li key={f} className={styles.li}>
+        {plan.featureKeys.map((key) => (
+          <li key={key} className={styles.li}>
             <span className={styles.iconWrap}>
               <CheckIcon />
             </span>
-            <span>{f}</span>
+            <span>{t(key)}</span>
           </li>
         ))}
       </ul>
@@ -43,7 +45,7 @@ export function PricingCard({ plan }: { plan: Plan }) {
           ].join(' ')}
           type="button"
         >
-          {plan.cta}
+          {t(plan.ctaKey)}
         </button>
       </div>
     </div>

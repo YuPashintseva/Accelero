@@ -5,6 +5,19 @@ export const styles = {
   logo: 'flex items-center gap-2 text-lg font-bold text-slate-900',
   navDesktop: 'hidden items-center gap-8 md:flex',
   ctaDesktop: 'hidden items-center gap-4 md:flex',
+  desktopRight: 'hidden items-center gap-4 md:flex',
+  navLink: 'text-sm font-medium text-slate-600 transition hover:text-indigo-600',
+  signinLink:
+    'text-sm font-medium text-slate-600 transition hover:text-indigo-600',
+  flex1: 'flex-1',
+
+  langSwitcherWrap:
+    'flex items-center rounded-lg border border-slate-200 bg-white p-1',
+  langSwitcherWrapMobile:
+    'mb-4 flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1',
+  langBtnBase: 'rounded-md px-3 py-1 text-sm font-medium transition',
+  langBtnActive: 'bg-indigo-600 text-white',
+  langBtnInactive: 'text-slate-600 hover:bg-slate-100',
 
   burgerBtn:
     'inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700 hover:bg-slate-50 md:hidden focus:outline-none focus:ring-2 focus:ring-indigo-500/40',

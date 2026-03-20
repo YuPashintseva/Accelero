@@ -1,43 +1,42 @@
 export type Plan = {
-  name: string;
   price: number;
-  currency: string;
-  period: string;
-  description: string;
-  features: string[];
-  cta: string;
+  nameKey: string;
+  currencyKey: string;
+  periodKey: string;
+  descriptionKey: string;
+  featureKeys: string[];
+  ctaKey: string;
   featured?: boolean;
 };
 
 export const plans: Plan[] = [
   {
-    name: 'Стартовый',
     price: 4500,
-    currency: ' тенге',
-    period: '/месяц',
-    description:
-      'Идеальный план, если Вы только начинаете работать с нашим продуктом',
-    features: [
-      'Автоответы на отзывы клиентов',
-      'Уведомление в Telegram о статусах заказов',
-      'Подключение до 3 номеров телефона',
-      'Оперативная и дружелюбная поддержка',
+    nameKey: 'pricing.plans.starter.name',
+    currencyKey: 'pricing.currency',
+    periodKey: 'pricing.period',
+    descriptionKey: 'pricing.plans.starter.description',
+    featureKeys: [
+      'pricing.plans.starter.features.0',
+      'pricing.plans.starter.features.1',
+      'pricing.plans.starter.features.2',
+      'pricing.plans.starter.features.3',
     ],
-    cta: 'Начните уже сегодня',
+    ctaKey: 'pricing.plans.starter.cta',
     featured: false,
   },
   {
-    name: 'Турбо',
     price: 9900,
-    currency: ' тенге',
-    period: '/месяц',
-    description: 'План, который поможет расти Вашему бизнесу',
-    features: [
-      'Приоритетная поддержка',
-      'Подключение до 10 номеров телефона',
-      'Простая и понятная аналитика',
-      'Советы по пополнению товаров на складе',
+    nameKey: 'pricing.plans.turbo.name',
+    currencyKey: 'pricing.currency',
+    periodKey: 'pricing.period',
+    descriptionKey: 'pricing.plans.turbo.description',
+    featureKeys: [
+      'pricing.plans.turbo.features.0',
+      'pricing.plans.turbo.features.1',
+      'pricing.plans.turbo.features.2',
+      'pricing.plans.turbo.features.3',
     ],
-    cta: 'Начните уже сегодня',
+    ctaKey: 'pricing.plans.turbo.cta',
   },
 ];

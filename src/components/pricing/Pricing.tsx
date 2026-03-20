@@ -1,19 +1,21 @@
 import { plans } from './constants';
 import { PricingCard } from './components/PricingCard';
 import { SectionWrapper } from '../section-wrapper';
+import { useTranslation } from 'react-i18next';
 import { styles } from './styles';
 
 export function Pricing() {
+  const { t } = useTranslation('common');
+
   return (
     <SectionWrapper
       id="pricing"
-      title="Цены"
-      subtitle="Простые и прозрачные планы, которые настраиваются согласно
-            потребностям Вашего бизнеса."
+      title={t('pricing.title')}
+      subtitle={t('pricing.subtitle')}
       children={
         <div className={styles.grid}>
           {plans.map((p) => (
-            <PricingCard key={p.name} plan={p} />
+            <PricingCard key={p.nameKey} plan={p} />
           ))}
         </div>
       }
