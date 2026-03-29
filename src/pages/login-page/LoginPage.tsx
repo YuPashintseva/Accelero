@@ -22,7 +22,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
       setError(null);
       const data = await login_user(email, password);
       localStorage.setItem('token', data.accessToken);
-      navigate('/');
+      navigate('/shops');
     } catch (err: any) {
       console.log(err);
       setError(err?.message || 'Error occured');
@@ -34,7 +34,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
       <div className={styles.card}>
         {/* Logo */}
         <div className={styles.logoRow}>
-          <img src={rocket} alt="SaleHelp logo" className={styles.logoImage} />
+          <img src={rocket} alt="Accellero logo" className={styles.logoImage} />
           <span className={styles.brandText}>Sale Help</span>
         </div>
 

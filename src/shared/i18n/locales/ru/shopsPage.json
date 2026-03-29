@@ -1,0 +1,32 @@
+{
+  "header": {
+    "title": "Список магазинов",
+    "subtitle": "Зарегистрируйте магазин чтобы получить доступ ко всем фичам"
+  },
+  "form": {
+    "required": "Обязательное",
+    "title": "Добавьте магазин заполнив все поля",
+    "subtitle": "",
+    "apiToken": {
+      "label": "API Token",
+      "help": "Инструкция по добавлению",
+      "placeholder": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjIwMjUwOTA0djEiLCJ0eXAiOiJKV1QifQ..."
+    },
+    "marketplace": {
+      "label": "Маркетплейс",
+      "help": "Выберите маркетплейс"
+    },
+    "name": {
+      "label": "Имя магазина",
+      "help": "Понятное и простое имя магазина",
+      "placeholder": "Pet Paradise"
+    },
+    "submitting": "Загрузка",
+    "submit": "Сохранить"
+  },
+  "errors": {
+    "unknown": "Неизвестная ошибка",
+    "error": "Ошибка",
+    "errorTitle": "Текст ошибки"
+  }
+}

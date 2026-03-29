@@ -6,6 +6,7 @@ import {
   LoginWrapper,
   RegistrationPage,
   SettingsPage,
+  ShopsPage,
 } from '../pages';
 
 export const router = createBrowserRouter([
@@ -29,5 +30,9 @@ export const router = createBrowserRouter([
   {
     path: '/settings',
     element: <SettingsPage />,
+  },
+  {
+    path: '/shops',
+    element: <ShopsPage />,
   },
 ]);

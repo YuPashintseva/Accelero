@@ -29,7 +29,7 @@ export function RegistrationPage() {
       <div className={styles.card}>
         {/* Logo */}
         <div className={styles.logoRow}>
-          <img src={rocket} alt="SaleHelp logo" className={styles.logoImage} />
+          <img src={rocket} alt="Accellero logo" className={styles.logoImage} />
           <span className={styles.brandText}>Sale Help</span>
         </div>
 

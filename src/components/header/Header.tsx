@@ -65,8 +65,8 @@ export function Header() {
       <Container>
         <div className={styles.row}>
           <a href="/" className={styles.logo}>
-            <img src={rocket} width={25} height={25} alt="SaleHelp" />
-            <span>SaleHelp</span>
+            <img src={rocket} width={25} height={25} alt="Accellero" />
+            <span>Accellero</span>
           </a>
 
           {/* Desktop nav */}

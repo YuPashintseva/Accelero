@@ -18,7 +18,7 @@ export function LoginWrapper() {
       const data = await res.json();
 
       localStorage.setItem('token', data?.accessToken);
-      navigate('/');
+      navigate('/shops');
     } catch (e) {
       console.error('Auth failed', e);
     }

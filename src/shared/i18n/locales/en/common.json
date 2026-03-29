@@ -150,6 +150,38 @@
       "view": "View"
     }
   },
+  "shopsPage": {
+    "header": {
+      "title": "Shops",
+      "subtitle": "Register a shop and manage your connected marketplaces."
+    },
+    "form": {
+      "title": "Register shop",
+      "subtitle": "Fill in the required fields and submit to connect your shop.",
+      "required": "This field is required",
+      "errorTitle": "Could not register shop",
+      "apiToken": {
+        "label": "API token",
+        "placeholder": "Paste your API token",
+        "help": "Token used to access your marketplace account. Keep it private."
+      },
+      "marketplace": {
+        "label": "Marketplace",
+        "help": "Select the marketplace for this shop (currently only Wildberries)."
+      },
+      "name": {
+        "label": "Shop name",
+        "placeholder": "e.g. PET PARADISE",
+        "help": "A friendly name to identify this shop in the dashboard."
+      },
+      "submit": "Register",
+      "submitting": "Registering..."
+    },
+    "list": {
+      "title": "Your shops",
+      "empty": "No shops yet."
+    }
+  },
   "notFound": {
     "title": "Page not found"
   }

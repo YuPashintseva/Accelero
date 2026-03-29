@@ -1,0 +1,32 @@
+{
+  "header": {
+    "title": "Here are all your shops",
+    "subtitle": "Register your shops to have access to all features"
+  },
+  "form": {
+    "required": "Required",
+    "title": "Add a shop by filling all these fields",
+    "subtitle": "",
+    "apiToken": {
+      "label": "API Token",
+      "help": "Add something here",
+      "placeholder": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjIwMjUwOTA0djEiLCJ0eXAiOiJKV1QifQ..."
+    },
+    "marketplace": {
+      "label": "Marketplace",
+      "help": "Choose your marketplace"
+    },
+    "name": {
+      "label": "Shop name",
+      "help": "Label your shop as you want",
+      "placeholder": "Pet Paradise"
+    },
+    "submitting": "submitting",
+    "submit": "submit"
+  },
+  "errors": {
+    "unknown": "Unknown Error",
+    "error": "Error",
+    "errorTitle": "Error Title"
+  }
+}
