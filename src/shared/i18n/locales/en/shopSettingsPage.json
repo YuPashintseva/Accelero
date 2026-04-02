@@ -1,0 +1,18 @@
+{
+  "header": {
+    "title": "Here are all settings of your shop",
+    "subtitle": "You can apply custom settings to alers"
+  },
+  "settings": {
+    "page": {
+      "title": "Settings",
+      "subtitle": "Settings Subtitle"
+    },
+    "tabs": {
+      "alerts": {
+        "title": "Alerts",
+        "subtitle": "All alerts applied to this shop"
+      }
+    }
+  }
+}

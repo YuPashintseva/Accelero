@@ -12,6 +12,7 @@
       "help": "Инструкция по добавлению",
       "placeholder": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjIwMjUwOTA0djEiLCJ0eXAiOiJKV1QifQ..."
     },
+    "errorTitle": "Произошла ошибка",
     "marketplace": {
       "label": "Маркетплейс",
       "help": "Выберите маркетплейс"
@@ -23,6 +24,17 @@
     },
     "submitting": "Загрузка",
     "submit": "Сохранить"
+  },
+  "table": {
+    "title": "Ваши магазины",
+    "empty": "Магазинов пока нет",
+    "name": "Название",
+    "marketplace": "Маркетплейс",
+    "active": "Статус",
+    "settings": "Настройки",
+    "settingsButton": "Настройки",
+    "statusActive": "Активен",
+    "statusInactive": "Неактивен"
   },
   "errors": {
     "unknown": "Неизвестная ошибка",

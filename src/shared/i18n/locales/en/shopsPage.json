@@ -12,6 +12,7 @@
       "help": "Add something here",
       "placeholder": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjIwMjUwOTA0djEiLCJ0eXAiOiJKV1QifQ..."
     },
+    "errorTitle": "Error occured",
     "marketplace": {
       "label": "Marketplace",
       "help": "Choose your marketplace"
@@ -23,6 +24,17 @@
     },
     "submitting": "submitting",
     "submit": "submit"
+  },
+  "table": {
+    "title": "Your shops",
+    "empty": "No shops yet",
+    "name": "Name",
+    "marketplace": "Marketplace",
+    "active": "Status",
+    "settings": "Settings",
+    "settingsButton": "Settings",
+    "statusActive": "Active",
+    "statusInactive": "Inactive"
   },
   "errors": {
     "unknown": "Unknown Error",

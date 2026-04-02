@@ -171,7 +171,7 @@
       },
       "name": {
         "label": "Shop name",
-        "placeholder": "e.g. PET PARADISE",
+        "placeholder": "Example: PET PARADISE",
         "help": "A friendly name to identify this shop in the dashboard."
       },
       "submit": "Register",

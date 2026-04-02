@@ -102,9 +102,7 @@ function ProfileTab() {
     <div className={styles.section}>
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>{t('settings.profile.title')}</h2>
-        <p className={styles.sectionText}>
-          {t('settings.profile.subtitle')}
-        </p>
+        <p className={styles.sectionText}>{t('settings.profile.subtitle')}</p>
       </div>
 
       <div className={styles.cards}>
@@ -180,9 +178,7 @@ function SecurityTab() {
     <div className={styles.section}>
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>{t('settings.security.title')}</h2>
-        <p className={styles.sectionText}>
-          {t('settings.security.subtitle')}
-        </p>
+        <p className={styles.sectionText}>{t('settings.security.subtitle')}</p>
       </div>
 
       <div className={styles.cards}>

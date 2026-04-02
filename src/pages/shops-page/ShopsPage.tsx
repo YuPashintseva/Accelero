@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InformationCircleIcon } from '@heroicons/react/20/solid';
+import {
+  Cog6ToothIcon,
+  InformationCircleIcon,
+} from '@heroicons/react/20/solid';
 import { Header } from '../../components';
 import {
   createShop,
@@ -96,6 +99,84 @@ export function ShopsPage() {
         <div className={styles.content}>
           <section className={styles.formCard}>
             <div className={styles.formHeader}>
+              <h2 className={styles.formTitle}>{t('table.title')}</h2>
+            </div>
+
+            {!loading && !error && (
+              <>
+                {shops.length === 0 ? (
+                  <div className={styles.emptyText}>{t('table.empty')}</div>
+                ) : (
+                  <div className={styles.tableWrap}>
+                    <table className={styles.table}>
+                      <thead>
+                        <tr>
+                          <th className={styles.th} scope="col">
+                            {t('table.name')}
+                          </th>
+                          <th className={styles.th} scope="col">
+                            {t('table.marketplace')}
+                          </th>
+                          <th className={styles.th} scope="col">
+                            {t('table.active')}
+                          </th>
+                          <th className={styles.th} scope="col">
+                            <span className="sr-only">
+                              {t('table.settings')}
+                            </span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {shops.map((shop) => (
+                          <tr key={shop.id}>
+                            <td className={styles.td}>{shop.name}</td>
+                            <td className={styles.td}>{shop.marketplace}</td>
+                            <td className={styles.td}>
+                              <span
+                                className={
+                                  shop.isActive
+                                    ? styles.badgeActive
+                                    : styles.badgeInactive
+                                }
+                              >
+                                {shop.isActive
+                                  ? t('table.statusActive')
+                                  : t('table.statusInactive')}
+                              </span>
+                            </td>
+                            <td className={styles.td}>
+                              <button
+                                type="button"
+                                className={styles.settingsBtn}
+                                aria-label={t('table.settings')}
+                                onClick={() => {
+                                  const url = `/shops/${shop.id}`;
+                                  const win = window.open(url, '_blank');
+                                  if (win) win.opener = null;
+                                }}
+                              >
+                                <Cog6ToothIcon
+                                  className={styles.settingsIcon}
+                                  aria-hidden
+                                />
+                                {t('table.settingsButton')}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        </div>
+
+        <div className={styles.content}>
+          <section className={styles.formCard}>
+            <div className={styles.formHeader}>
               <h2 className={styles.formTitle}>{t('form.title')}</h2>
               <p className={styles.formSubtitle}>{t('form.subtitle')}</p>
             </div>
@@ -108,23 +189,6 @@ export function ShopsPage() {
                 <div className={styles.errorText}>{error}</div>
               </div>
             )}
-
-            {/*!loading && !error && (
-              <>
-                <h2 className={styles.listTitle}>{t('list.title')}</h2>
-                {shops.length === 0 ? (
-                  <div className={styles.emptyText}>{t('list.empty')}</div>
-                ) : (
-                  <ul className={styles.shopList}>
-                    {shops.map((shop, index) => (
-                      <li key={shop.id ?? index} className={styles.shopItem}>
-                        {shop?.name}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </>
-                    )*/}
             <form className={styles.form} onSubmit={handleSubmit}>
               {formError && (
                 <div className={styles.errorBox} role="alert">

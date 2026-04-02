@@ -7,6 +7,7 @@ import {
   RegistrationPage,
   SettingsPage,
   ShopsPage,
+  ShopSettingsPage,
 } from '../pages';
 
 export const router = createBrowserRouter([
@@ -34,5 +35,9 @@ export const router = createBrowserRouter([
   {
     path: '/shops',
     element: <ShopsPage />,
+  },
+  {
+    path: '/shops/:id',
+    element: <ShopSettingsPage />,
   },
 ]);
