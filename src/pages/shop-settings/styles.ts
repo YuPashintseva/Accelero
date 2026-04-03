@@ -46,4 +46,32 @@ export const styles = {
     'inline-flex items-center text-lg font-semibold text-blue-600 transition hover:text-blue-700',
   primaryButton:
     'inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800',
+
+  alerts: {
+    container: 'space-y-4',
+    loadingText: 'text-sm text-slate-500',
+
+    errorBox:
+      'rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700',
+    errorTitle: 'font-semibold',
+    errorText: 'mt-1 text-sm',
+
+    emptyText: 'text-sm text-slate-500',
+
+    tableWrap:
+      'overflow-x-auto rounded-xl border border-slate-200 bg-white',
+    table: 'min-w-full divide-y divide-slate-200',
+    thead: 'bg-white',
+    tbody: 'divide-y divide-slate-200 bg-white',
+    th: 'whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600',
+    td: 'whitespace-nowrap px-4 py-3 text-sm text-slate-800 align-middle',
+    modifyBtn:
+      'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/30',
+
+    paginationRow: 'flex items-center justify-between gap-3',
+    paginationInfo: 'text-sm text-slate-500',
+    paginationButtonsWrap: 'flex items-center gap-2',
+    paginationBtn:
+      'rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50',
+  },
 };

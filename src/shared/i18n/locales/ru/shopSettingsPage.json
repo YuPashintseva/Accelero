@@ -7,6 +7,29 @@
     "alerts": {
       "title": "Алерты/Оповещения",
       "subtitle": "Все оповещения для Вашего магазина"
+    },
+    "tabs": {
+      "alerts": {
+        "title": "Алерты/Оповещения",
+        "subtitle": "Все оповещения для Вашего магазина",
+        "loading": "Загрузка...",
+        "empty": "Алерты не найдены.",
+        "error": {
+          "title": "Ошибка"
+        },
+        "table": {
+          "productId": "productId",
+          "productSizeId": "productSizeId",
+          "status": "status",
+          "type": "type",
+          "modify": "Изменить"
+        },
+        "pagination": {
+          "pageOf": "Страница {{page}} из {{totalPages}}",
+          "prev": "Назад",
+          "next": "Далее"
+        }
+      }
     }
   }
 }

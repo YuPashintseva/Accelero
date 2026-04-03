@@ -11,7 +11,24 @@
     "tabs": {
       "alerts": {
         "title": "Alerts",
-        "subtitle": "All alerts applied to this shop"
+        "subtitle": "All alerts applied to this shop",
+        "loading": "Loading...",
+        "empty": "No alerts found.",
+        "error": {
+          "title": "Error"
+        },
+        "table": {
+          "productId": "productId",
+          "productSizeId": "productSizeId",
+          "status": "status",
+          "type": "type",
+          "modify": "Modify"
+        },
+        "pagination": {
+          "pageOf": "Page {{page}} of {{totalPages}}",
+          "prev": "Prev",
+          "next": "Next"
+        }
       }
     }
   }
