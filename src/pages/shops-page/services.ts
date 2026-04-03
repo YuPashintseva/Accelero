@@ -1,16 +1,6 @@
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
-
-export type Shop = {
-  id: number;
-  userId: number;
-  marketplace: string;
-  name: string;
-  isActive: boolean;
-  createdAt: string;
-};
-
-type ShopsApiResponse = Shop[] | { shops: Shop[] };
+import type { Shop, ShopsApiResponse } from './types';
 
 export async function fetchShops(): Promise<ShopsApiResponse> {
   return await requestJson<ShopsApiResponse>(`${API_ROUTE}v1/shops`, {

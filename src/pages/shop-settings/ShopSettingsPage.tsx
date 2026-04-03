@@ -6,7 +6,7 @@ import { Header } from '../../components';
 import { styles } from './styles';
 import { styles as commonStyles } from '../styles';
 import { fetchShopAlerts } from './services';
-import type { Alert } from './services';
+import type { Alert } from './types';
 
 type TabKey = 'alerts'; // | 'security' | 'subscription';
 

@@ -1,21 +1,7 @@
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import { getMockShopAlertsApiResponse } from './mockShopAlerts';
-
-export type Alert = {
-  id: number;
-  productId: number;
-  productSizeId: number;
-  status: string;
-  type: string;
-};
-
-export type AlertsApiResponse = {
-  alerts: Alert[];
-  limit: number;
-  offset: number;
-  total: number;
-};
+import type { AlertsApiResponse, Alert } from './types';
 
 export async function fetchShopAlerts({
   shopId,
@@ -26,7 +12,7 @@ export async function fetchShopAlerts({
   limit: number;
   offset: number;
 }): Promise<AlertsApiResponse> {
-  if (shopId === 'mock') {
+  if (shopId === '1') {
     const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
     return {
       ...mock,
@@ -65,4 +51,3 @@ export async function fetchShopAlerts({
     total: typeof data?.total === 'number' ? data.total : alerts.length,
   };
 }
-
