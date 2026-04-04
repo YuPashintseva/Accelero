@@ -5,8 +5,8 @@ import { cn } from '../../shared/lib/cn';
 import { Header } from '../../components';
 import { styles } from './styles';
 import { styles as commonStyles } from '../styles';
-import { fetchShopAlerts } from './services';
-import type { Alert } from './types';
+import { fetchProducts, fetchShopAlerts } from './services';
+import type { Alert, Product } from './types';
 
 type TabKey = 'alerts'; // | 'security' | 'subscription';
 
@@ -28,10 +28,35 @@ export function ShopSettingsPage() {
   const { t } = useTranslation('shopSettingsPage');
   const [activeTab, setActiveTab] = useState<TabKey>('alerts');
   const { id } = useParams<{ id: string }>();
+  const [productsList, setProductsList] = useState<Product[]>([]);
+  const [isProductsLoading, setIsProductsLoading] = useState<boolean>(false);
+  const [errorProducts, setErrorProducts] = useState<string | null>(null);
 
-  function AlertsTab() {
-    return <Alerts shopId={id} />;
-  }
+  useEffect(() => {
+    async function load() {
+      try {
+        setIsProductsLoading(true);
+        setErrorProducts(null);
+
+        if (!id) {
+          setProductsList([]);
+          setErrorProducts(null);
+          setIsProductsLoading(false);
+          return;
+        }
+
+        const data = await fetchProducts(id);
+        setProductsList(Array.isArray(data) ? data : []);
+      } catch (e) {
+        setErrorProducts(e instanceof Error ? e.message : 'Error');
+        setProductsList([]);
+      } finally {
+        setIsProductsLoading(false);
+      }
+    }
+
+    void load();
+  }, []);
 
   return (
     <div className={styles.page}>
@@ -87,7 +112,7 @@ export function ShopSettingsPage() {
           </div>
 
           <div className={styles.content}>
-            {activeTab === 'alerts' && <AlertsTab />}
+            {activeTab === 'alerts' && <Alerts key={id ?? ''} shopId={id} />}
           </div>
           {/*<div className={styles.content}>
             {activeTab === 'profile' && <ProfileTab />}
@@ -111,10 +136,6 @@ function Alerts({ shopId }: { shopId?: string }) {
   const [total, setTotal] = useState(0);
 
   useEffect(() => {
-    setPage(0);
-  }, [shopId]);
-
-  useEffect(() => {
     async function load() {
       if (!shopId) {
         setAlerts([]);
@@ -126,10 +147,8 @@ function Alerts({ shopId }: { shopId?: string }) {
       try {
         setLoading(true);
         setError(null);
-
         const limit = ALERTS_PAGE_SIZE;
         const offset = page * ALERTS_PAGE_SIZE;
-
         const data = await fetchShopAlerts({ shopId, limit, offset });
         setAlerts(Array.isArray(data.alerts) ? data.alerts : []);
         setTotal(typeof data.total === 'number' ? data.total : 0);

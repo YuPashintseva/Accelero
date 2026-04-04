@@ -1,7 +1,7 @@
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import { getMockShopAlertsApiResponse } from './mockShopAlerts';
-import type { AlertsApiResponse, Alert } from './types';
+import type { AlertsApiResponse, Alert, ProductsApiResponse } from './types';
 
 export async function fetchShopAlerts({
   shopId,
@@ -12,7 +12,8 @@ export async function fetchShopAlerts({
   limit: number;
   offset: number;
 }): Promise<AlertsApiResponse> {
-  if (shopId === '1') {
+  //fix
+  if (shopId === '2') {
     const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
     return {
       ...mock,
@@ -50,4 +51,16 @@ export async function fetchShopAlerts({
     offset: typeof data?.offset === 'number' ? data.offset : offset,
     total: typeof data?.total === 'number' ? data.total : alerts.length,
   };
+}
+
+export async function fetchProducts(
+  shopId: string
+): Promise<ProductsApiResponse> {
+  return await requestJson<ProductsApiResponse>(
+    `${API_ROUTE}v1/products?id=${shopId}`,
+    {
+      method: 'GET',
+      headers: getAuthHeaders(),
+    }
+  );
 }
