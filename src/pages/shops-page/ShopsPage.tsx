@@ -5,12 +5,8 @@ import {
   InformationCircleIcon,
 } from '@heroicons/react/20/solid';
 import { Header } from '../../components';
-import {
-  createShop,
-  fetchShops,
-  type CreateShopPayload,
-  type Shop,
-} from './services';
+import { createShop, fetchShops } from './services';
+import type { Shop, CreateShopPayload } from './types';
 import { styles as commonStyles } from '../styles';
 import { styles } from './styles';
 

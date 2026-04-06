@@ -13,7 +13,7 @@ export async function fetchShopAlerts({
   offset: number;
 }): Promise<AlertsApiResponse> {
   //fix
-  if (shopId === '2') {
+  if (shopId === '1') {
     const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
     return {
       ...mock,

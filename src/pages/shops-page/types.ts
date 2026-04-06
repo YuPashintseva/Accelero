@@ -8,3 +8,9 @@ export type Shop = {
 };
 
 export type ShopsApiResponse = Shop[] | { shops: Shop[] };
+
+export type CreateShopPayload = {
+  apiToken: string;
+  marketplace: 'wildberries';
+  name: string;
+};
