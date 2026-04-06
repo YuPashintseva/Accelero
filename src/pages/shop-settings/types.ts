@@ -1,3 +1,6 @@
+export const ALERT_TYPES = ['stock_zero', 'stock_low', 'price_drop'] as const;
+export type AlertType = (typeof ALERT_TYPES)[number];
+
 export type Alert = {
   id: number;
   productId: number;
@@ -18,10 +21,10 @@ export type Product = {
   category: string;
   createdAt: string;
   description: string;
-  externalID: string;
+  externalId: string;
   id: number;
   imageURL: string;
-  shopID: number;
+  shopId: number;
   title: string;
   updatedAt: string;
   url: string;

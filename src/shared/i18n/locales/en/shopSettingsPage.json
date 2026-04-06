@@ -28,6 +28,27 @@
           "pageOf": "Page {{page}} of {{totalPages}}",
           "prev": "Prev",
           "next": "Next"
+        },
+        "form": {
+          "title": "Create alert",
+          "alertTypeLabel": "Alert type",
+          "alertTypePlaceholder": "Select alert type",
+          "alertTypes": {
+            "stock_zero": "Stock zero",
+            "stock_low": "Stock low",
+            "price_drop": "Price drop"
+          },
+          "productsLabel": "Products",
+          "productsHint": "Search and select one or more products. Selected items appear below.",
+          "productsSearchPlaceholder": "Search by name or product SKU…",
+          "productsNoMatches": "No products match your search.",
+          "productsAllSelected": "All products are already selected.",
+          "removeProductAria": "Remove {{title}} from selection",
+          "productsLoading": "Loading products…",
+          "productsEmpty": "No products available.",
+          "submit": "Submit",
+          "noShop": "Select a shop to configure alerts.",
+          "listTitle": "Existing alerts"
         }
       }
     }

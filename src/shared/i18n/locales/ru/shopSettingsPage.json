@@ -28,6 +28,27 @@
           "pageOf": "Страница {{page}} из {{totalPages}}",
           "prev": "Назад",
           "next": "Далее"
+        },
+        "form": {
+          "title": "Создать алерт",
+          "alertTypeLabel": "Тип алерта",
+          "alertTypePlaceholder": "Выберите тип",
+          "alertTypes": {
+            "stock_zero": "Нулевой остаток",
+            "stock_low": "Низкий остаток",
+            "price_drop": "Снижение цены"
+          },
+          "productsLabel": "Товары",
+          "productsHint": "Найдите и выберите один или несколько товаров. Выбранные отображаются ниже.",
+          "productsSearchPlaceholder": "Поиск по названию или артикулу WB",
+          "productsNoMatches": "Нет товаров по запросу.",
+          "productsAllSelected": "Все товары уже выбраны.",
+          "removeProductAria": "Убрать «{{title}}» из выбора",
+          "productsLoading": "Загрузка товаров…",
+          "productsEmpty": "Нет доступных товаров.",
+          "submit": "Отправить",
+          "noShop": "Выберите магазин для настройки алертов.",
+          "listTitle": "Текущие алерты"
         }
       }
     }
