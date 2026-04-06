@@ -5,7 +5,9 @@ import {
   InformationCircleIcon,
 } from '@heroicons/react/20/solid';
 import { Header } from '../../components';
+import { PaginatedTable } from '../../components/paginated-table/PaginatedTable';
 import { createShop, fetchShops } from './services';
+import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop, CreateShopPayload } from './types';
 import { styles as commonStyles } from '../styles';
 import { styles } from './styles';
@@ -16,6 +18,7 @@ export function ShopsPage() {
   const [error, setError] = useState<string | null>(null);
   const [shops, setShops] = useState<Shop[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [page, setPage] = useState(0);
 
   const [form, setForm] = useState<CreateShopPayload>({
     apiToken: '',
@@ -48,6 +51,13 @@ export function ShopsPage() {
     load();
   }, []);
 
+  useEffect(() => {
+    setPage((prev) => {
+      const totalPages = Math.max(1, Math.ceil(shops.length / SHOPS_PAGE_SIZE));
+      return Math.min(prev, totalPages - 1);
+    });
+  }, [shops.length]);
+
   const validate = () => {
     const next: Partial<Record<keyof CreateShopPayload, string>> = {};
     if (!form.apiToken.trim()) next.apiToken = t('form.required');
@@ -76,6 +86,11 @@ export function ShopsPage() {
     }
   };
 
+  const visibleShops = shops.slice(
+    page * SHOPS_PAGE_SIZE,
+    (page + 1) * SHOPS_PAGE_SIZE
+  );
+
   return (
     <div className={styles.page}>
       <Header />
@@ -98,75 +113,78 @@ export function ShopsPage() {
               <h2 className={styles.formTitle}>{t('table.title')}</h2>
             </div>
 
-            {!loading && !error && (
-              <>
-                {shops.length === 0 ? (
-                  <div className={styles.emptyText}>{t('table.empty')}</div>
-                ) : (
-                  <div className={styles.tableWrap}>
-                    <table className={styles.table}>
-                      <thead>
-                        <tr>
-                          <th className={styles.th} scope="col">
-                            {t('table.name')}
-                          </th>
-                          <th className={styles.th} scope="col">
-                            {t('table.marketplace')}
-                          </th>
-                          <th className={styles.th} scope="col">
-                            {t('table.active')}
-                          </th>
-                          <th className={styles.th} scope="col">
-                            <span className="sr-only">
-                              {t('table.settings')}
-                            </span>
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {shops.map((shop) => (
-                          <tr key={shop.id}>
-                            <td className={styles.td}>{shop.name}</td>
-                            <td className={styles.td}>{shop.marketplace}</td>
-                            <td className={styles.td}>
-                              <span
-                                className={
-                                  shop.isActive
-                                    ? styles.badgeActive
-                                    : styles.badgeInactive
-                                }
-                              >
-                                {shop.isActive
-                                  ? t('table.statusActive')
-                                  : t('table.statusInactive')}
-                              </span>
-                            </td>
-                            <td className={styles.td}>
-                              <button
-                                type="button"
-                                className={styles.settingsBtn}
-                                aria-label={t('table.settings')}
-                                onClick={() => {
-                                  const url = `/shops/${shop.id}`;
-                                  const win = window.open(url, '_blank');
-                                  if (win) win.opener = null;
-                                }}
-                              >
-                                <Cog6ToothIcon
-                                  className={styles.settingsIcon}
-                                  aria-hidden
-                                />
-                                {t('table.settingsButton')}
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </>
-            )}
+            <PaginatedTable
+              items={visibleShops}
+              loading={loading}
+              error={error}
+              page={page}
+              total={shops.length}
+              pageSize={SHOPS_PAGE_SIZE}
+              onPageChange={setPage}
+              getKey={(shop) => shop.id}
+              renderHeader={() => (
+                <tr>
+                  <th className={styles.th} scope="col">
+                    {t('table.name')}
+                  </th>
+                  <th className={styles.th} scope="col">
+                    {t('table.marketplace')}
+                  </th>
+                  <th className={styles.th} scope="col">
+                    {t('table.active')}
+                  </th>
+                  <th className={styles.th} scope="col">
+                    <span className="sr-only">{t('table.settings')}</span>
+                  </th>
+                </tr>
+              )}
+              renderRow={(shop) => (
+                <>
+                  <td className={styles.td}>{shop.name}</td>
+                  <td className={styles.td}>{shop.marketplace}</td>
+                  <td className={styles.td}>
+                    <span
+                      className={
+                        shop.isActive
+                          ? styles.badgeActive
+                          : styles.badgeInactive
+                      }
+                    >
+                      {shop.isActive
+                        ? t('table.statusActive')
+                        : t('table.statusInactive')}
+                    </span>
+                  </td>
+                  <td className={styles.td}>
+                    <button
+                      type="button"
+                      className={styles.settingsBtn}
+                      aria-label={t('table.settings')}
+                      onClick={() => {
+                        const url = `/shops/${shop.id}`;
+                        const win = window.open(url, '_blank');
+                        if (win) win.opener = null;
+                      }}
+                    >
+                      <Cog6ToothIcon
+                        className={styles.settingsIcon}
+                        aria-hidden
+                      />
+                      {t('table.settingsButton')}
+                    </button>
+                  </td>
+                </>
+              )}
+              texts={{
+                loading: 'Loading...',
+                errorTitle: 'Error',
+                empty: t('table.empty'),
+                pageOf: ({ page: currentPage, totalPages }) =>
+                  `${currentPage} / ${totalPages}`,
+                prev: 'Prev',
+                next: 'Next',
+              }}
+            />
           </section>
         </div>
 

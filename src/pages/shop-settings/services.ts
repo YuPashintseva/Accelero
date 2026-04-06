@@ -1,6 +1,7 @@
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import { getMockShopAlertsApiResponse } from './mockShopAlerts';
+import { DEFAULT_SHOP_ID } from '../../globals';
 import type { AlertsApiResponse, Alert, ProductsApiResponse } from './types';
 
 export async function fetchShopAlerts({
@@ -13,7 +14,7 @@ export async function fetchShopAlerts({
   offset: number;
 }): Promise<AlertsApiResponse> {
   //fix
-  if (shopId === '1') {
+  if (shopId === DEFAULT_SHOP_ID) {
     const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
     return {
       ...mock,
