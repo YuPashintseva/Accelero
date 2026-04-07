@@ -4,6 +4,7 @@ import type { Product } from '../../types';
 import { styles } from '../../styles';
 import { alertComponentStyles } from './styles';
 import { Icon } from '../../../../shared/ui/icon';
+import { TextInput } from '../../../../components';
 
 type Props = {
   products: Product[];
@@ -126,7 +127,7 @@ export function ProductPicker({
             </ul>
           )}
 
-          <input
+          <TextInput
             id="alert-products-search"
             type="text"
             role="combobox"

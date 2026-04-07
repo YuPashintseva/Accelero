@@ -5,6 +5,7 @@ import {
   InformationCircleIcon,
 } from '@heroicons/react/20/solid';
 import { Header } from '../../components';
+import { SelectInput, TextInput } from '../../components';
 import { PaginatedTable } from '../../components/paginated-table/PaginatedTable';
 import { createShop, fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
@@ -213,91 +214,99 @@ export function ShopsPage() {
                 </div>
               )}
 
-              <div className={styles.field}>
-                <label className={styles.label}>
-                  <span className={styles.labelText}>
-                    {t('form.apiToken.label')}
-                  </span>
-                  <span className={`${styles.infoWrap} group`}>
-                    <InformationCircleIcon className={styles.infoIcon} />
-                    <span className={styles.tooltip}>
-                      {t('form.apiToken.help')}
+              <TextInput
+                id="create-shop-apiToken"
+                className={styles.input}
+                classNames={{
+                  wrapper: styles.field,
+                  label: styles.label,
+                  error: styles.fieldError,
+                }}
+                label={
+                  <>
+                    <span className={styles.labelText}>
+                      {t('form.apiToken.label')}
                     </span>
-                  </span>
-                </label>
-                <input
-                  className={styles.input}
-                  value={form.apiToken}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, apiToken: e.target.value }))
-                  }
-                  placeholder={t('form.apiToken.placeholder')}
-                  required
-                />
-                {fieldErrors.apiToken && (
-                  <div className={styles.fieldError}>
-                    {fieldErrors.apiToken}
-                  </div>
-                )}
-              </div>
+                    <span className={`${styles.infoWrap} group`}>
+                      <InformationCircleIcon className={styles.infoIcon} />
+                      <span className={styles.tooltip}>
+                        {t('form.apiToken.help')}
+                      </span>
+                    </span>
+                  </>
+                }
+                value={form.apiToken}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, apiToken: e.target.value }))
+                }
+                placeholder={t('form.apiToken.placeholder')}
+                required
+                error={fieldErrors.apiToken}
+              />
 
-              <div className={styles.field}>
-                <label className={styles.label}>
-                  <span className={styles.labelText}>
-                    {t('form.marketplace.label')}
-                  </span>
-                  <span className={`${styles.infoWrap} group`}>
-                    <InformationCircleIcon className={styles.infoIcon} />
-                    <span className={styles.tooltip}>
-                      {t('form.marketplace.help')}
+              <SelectInput
+                id="create-shop-marketplace"
+                className={styles.select}
+                classNames={{
+                  wrapper: styles.field,
+                  label: styles.label,
+                  error: styles.fieldError,
+                }}
+                label={
+                  <>
+                    <span className={styles.labelText}>
+                      {t('form.marketplace.label')}
                     </span>
-                  </span>
-                </label>
-                <select
-                  className={styles.select}
-                  value={form.marketplace}
-                  onChange={(e) =>
-                    setForm((p) => ({
-                      ...p,
-                      marketplace: e.target.value as 'wildberries',
-                    }))
-                  }
-                  required
-                >
-                  <option value="wildberries">wildberries</option>
-                </select>
-                {fieldErrors.marketplace && (
-                  <div className={styles.fieldError}>
-                    {fieldErrors.marketplace}
-                  </div>
-                )}
-              </div>
+                    <span className={`${styles.infoWrap} group`}>
+                      <InformationCircleIcon className={styles.infoIcon} />
+                      <span className={styles.tooltip}>
+                        {t('form.marketplace.help')}
+                      </span>
+                    </span>
+                  </>
+                }
+                value={form.marketplace}
+                onChange={(e) =>
+                  setForm((p) => ({
+                    ...p,
+                    marketplace: e.target.value as 'wildberries',
+                  }))
+                }
+                required
+                error={fieldErrors.marketplace}
+              >
+                <option value="wildberries">wildberries</option>
+              </SelectInput>
 
-              <div className={styles.field}>
-                <label className={styles.label}>
-                  <span className={styles.labelText}>
-                    {t('form.name.label')}
-                  </span>
-                  <span className={`${styles.infoWrap} group`}>
-                    <InformationCircleIcon className={styles.infoIcon} />
-                    <span className={styles.tooltip}>
-                      {t('form.name.help')}
+              <TextInput
+                id="create-shop-name"
+                className={styles.input}
+                classNames={{
+                  wrapper: styles.field,
+                  label: styles.label,
+                  error: styles.fieldError,
+                }}
+                label={
+                  <>
+                    <span className={styles.labelText}>
+                      {t('form.name.label')}
                     </span>
-                  </span>
-                </label>
-                <input
-                  className={styles.input}
-                  value={form.name}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, name: e.target.value }))
-                  }
-                  placeholder={t('form.name.placeholder')}
-                  required
-                />
-                {fieldErrors.name && (
-                  <div className={styles.fieldError}>{fieldErrors.name}</div>
-                )}
-              </div>
+                    <span className={`${styles.infoWrap} group`}>
+                      <InformationCircleIcon className={styles.infoIcon} />
+                      <span className={styles.tooltip}>
+                        {t('form.name.help')}
+                      </span>
+                    </span>
+                  </>
+                }
+                value={form.name}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, name: e.target.value }))
+                }
+                placeholder={t('form.name.placeholder')}
+                required
+                error={fieldErrors.name}
+              />
 
               <div className={styles.formActions}>
                 <button

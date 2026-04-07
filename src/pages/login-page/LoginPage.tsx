@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { login_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
+import { TextInput } from '../../components';
 import { styles } from './styles';
 
 type Props = {
@@ -46,9 +47,10 @@ export function LoginPage({ onGoogleSuccess }: Props) {
         <form className={styles.form} onSubmit={handleSubmit}>
           {error && <div className={styles.errorText}>{error}</div>}
           <div className={styles.inputGroup}>
-            <label className={styles.label}>Email</label>
-            <input
+            <TextInput
+              id="login-email"
               type="email"
+              label="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={styles.input}
@@ -57,9 +59,10 @@ export function LoginPage({ onGoogleSuccess }: Props) {
           </div>
 
           <div className={styles.inputGroup}>
-            <label className={styles.label}>Password</label>
-            <input
+            <TextInput
+              id="login-password"
               type="password"
+              label="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.input}

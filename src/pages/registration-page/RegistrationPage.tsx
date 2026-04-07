@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { register_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
+import { TextInput } from '../../components';
 import { styles } from './styles';
 
 export function RegistrationPage() {
@@ -41,9 +42,10 @@ export function RegistrationPage() {
         <form className={styles.form} onSubmit={handleSubmit}>
           {error && <div className={styles.errorText}>{error}</div>}
           <div className={styles.inputGroup}>
-            <label className={styles.label}>Email</label>
-            <input
+            <TextInput
+              id="register-email"
               type="email"
+              label="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={styles.input}
@@ -52,9 +54,10 @@ export function RegistrationPage() {
           </div>
 
           <div className={styles.inputGroup}>
-            <label className={styles.label}>Password</label>
-            <input
+            <TextInput
+              id="register-password"
               type="password"
+              label="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.input}

@@ -17,6 +17,7 @@ import { alertComponentStyles } from './styles';
 import { ProductPicker } from './ProductPicker';
 import { AlertsTable } from './AlertsTable';
 import { useAlertsData } from './hooks/useAlertsData';
+import { NumberInput, SelectInput } from '../../../../components';
 
 export const Alerts = memo(function Alerts({
   shopId,
@@ -172,47 +173,46 @@ export const Alerts = memo(function Alerts({
         <div className={styles.alerts.formFields}>
           {/* Alert Types */}
           <div className={styles.alerts.formField}>
-            <label htmlFor="alert-type" className={styles.alerts.formLabel}>
-              {t('settings.tabs.alerts.form.alertTypeLabel')}
-            </label>
-            <select
+            <SelectInput
               id="alert-type"
               className={styles.alerts.formSelect}
+              classNames={{
+                wrapper: styles.alerts.formField,
+                label: styles.alerts.formLabel,
+              }}
+              label={t('settings.tabs.alerts.form.alertTypeLabel')}
+              placeholder={t('settings.tabs.alerts.form.alertTypePlaceholder')}
               value={alertType}
               onChange={(e) =>
                 setAlertType((e.target.value || '') as AlertType | '')
               }
               disabled={formDisabled}
             >
-              <option value="" disabled>
-                {t('settings.tabs.alerts.form.alertTypePlaceholder')}
-              </option>
               {ALERT_TYPES.map((key) => (
                 <option key={key} value={key}>
                   {t(`settings.tabs.alerts.form.alertTypes.${key}`)}
                 </option>
               ))}
-            </select>
+            </SelectInput>
           </div>
 
           {alertType === 'stock_low' && (
-            <div className={styles.alerts.formField}>
-              <label htmlFor="stock-low-min" className={styles.alerts.formLabel}>
-                {t('settings.tabs.alerts.form.stockLowMinLabel')}
-              </label>
-              <input
-                id="stock-low-min"
-                type="number"
-                min={1}
-                step={1}
-                inputMode="numeric"
-                className={styles.alerts.productPickerInput}
-                placeholder={t('settings.tabs.alerts.form.stockLowMinPlaceholder')}
-                value={stockLowMin}
-                onChange={(e) => setStockLowMin(e.target.value)}
-                disabled={formDisabled}
-              />
-            </div>
+            <NumberInput
+              id="stock-low-min"
+              className={styles.alerts.productPickerInput}
+              classNames={{
+                wrapper: styles.alerts.formField,
+                label: styles.alerts.formLabel,
+              }}
+              label={t('settings.tabs.alerts.form.stockLowMinLabel')}
+              min={1}
+              step={1}
+              inputMode="numeric"
+              placeholder={t('settings.tabs.alerts.form.stockLowMinPlaceholder')}
+              value={stockLowMin}
+              onChange={(e) => setStockLowMin(e.target.value)}
+              disabled={formDisabled}
+            />
           )}
 
           {alertType === 'price_drop' && (
@@ -226,19 +226,16 @@ export const Alerts = memo(function Alerts({
 
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="price-drop-min-amount"
-                    className={styles.alerts.formLabel}
-                  >
-                    {t('settings.tabs.alerts.form.priceDropMinAmountLabel')}
-                  </label>
-                  <input
+                  <NumberInput
                     id="price-drop-min-amount"
-                    type="number"
+                    className={styles.alerts.productPickerInput}
+                    classNames={{
+                      label: styles.alerts.formLabel,
+                    }}
+                    label={t('settings.tabs.alerts.form.priceDropMinAmountLabel')}
                     min={0}
                     step="0.01"
                     inputMode="decimal"
-                    className={styles.alerts.productPickerInput}
                     placeholder={t(
                       'settings.tabs.alerts.form.priceDropMinAmountPlaceholder'
                     )}
@@ -249,19 +246,16 @@ export const Alerts = memo(function Alerts({
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="price-drop-min-percent"
-                    className={styles.alerts.formLabel}
-                  >
-                    {t('settings.tabs.alerts.form.priceDropMinPercentLabel')}
-                  </label>
-                  <input
+                  <NumberInput
                     id="price-drop-min-percent"
-                    type="number"
+                    className={styles.alerts.productPickerInput}
+                    classNames={{
+                      label: styles.alerts.formLabel,
+                    }}
+                    label={t('settings.tabs.alerts.form.priceDropMinPercentLabel')}
                     min={0}
                     step="0.01"
                     inputMode="decimal"
-                    className={styles.alerts.productPickerInput}
                     placeholder={t(
                       'settings.tabs.alerts.form.priceDropMinPercentPlaceholder'
                     )}
