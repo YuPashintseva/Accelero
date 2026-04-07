@@ -1,21 +1,52 @@
 import { useTranslation } from 'react-i18next';
+import { useMemo } from 'react';
 import { ALERTS_PAGE_SIZE } from '../../../../globals';
 import { PaginatedTable } from '../../../../components/paginated-table/PaginatedTable';
-import type { Alert } from '../../types';
+import type { Alert, Product } from '../../types';
 import type { AlertsDataState } from './types';
 import { styles } from '../../styles';
 
 type Props = {
   state: AlertsDataState;
+  products: Product[];
   page: number;
   onPageChange: (page: number) => void;
 };
 
-export function AlertsTable({ state, page, onPageChange }: Props) {
+export function AlertsTable({ state, products, page, onPageChange }: Props) {
   const { t } = useTranslation('shopSettingsPage');
   const DEFAULT_TRANSLATE = 'settings.tabs.alerts';
   const DEFAULT_TRANSLATE_FORM = `${DEFAULT_TRANSLATE}.form`;
   const DEFAULT_TRANSLATE_TABLE = `${DEFAULT_TRANSLATE}.table`;
+
+  const productsByID = useMemo(() => {
+    return new Map(products.map((p) => [p.id, p] as const));
+  }, [products]);
+
+  const renderProductNames = (productId: unknown) => {
+    if (productId == null) {
+      return t(`${DEFAULT_TRANSLATE_TABLE}.allProducts`);
+    }
+
+    const ids = Array.isArray(productId) ? productId : [productId];
+    const normalizedIDs = ids
+      .map((v) => (typeof v === 'number' ? v : Number(v)))
+      .filter((v) => Number.isFinite(v));
+
+    if (normalizedIDs.length === 0) {
+      return String(productId);
+    }
+
+    return (
+      <div className={styles.alerts.productNamesScroll}>
+        {normalizedIDs.map((id) => (
+          <div key={id} className={styles.alerts.productNamesItem}>
+            {productsByID.get(id)?.title ?? id}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div className={styles.alerts.listSection}>
@@ -54,9 +85,7 @@ export function AlertsTable({ state, page, onPageChange }: Props) {
         renderRow={(alert) => (
           <>
             <td className={styles.alerts.td}>
-              {alert.productId === null
-                ? t(`${DEFAULT_TRANSLATE_TABLE}.allProducts`)
-                : alert.productId}{' '}
+              {renderProductNames((alert as any).productId)}
             </td>
             <td className={styles.alerts.td}>{alert.message}</td>
             <td className={styles.alerts.td}>

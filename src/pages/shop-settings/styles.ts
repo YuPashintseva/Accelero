@@ -65,6 +65,9 @@ export const styles = {
     tbody: 'divide-y divide-slate-200 bg-white',
     th: 'whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600',
     td: 'whitespace-nowrap px-4 py-3 text-sm text-slate-800 align-middle',
+    productNamesScroll:
+      'max-h-24 min-w-[220px] max-w-[420px] overflow-y-auto whitespace-normal pr-2',
+    productNamesItem: 'leading-5',
     modifyBtn:
       'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/30',
 

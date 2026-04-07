@@ -308,7 +308,12 @@ export const Alerts = memo(function Alerts({
         </div>
       </form>
 
-      <AlertsTable state={alertsState} page={page} onPageChange={setPage} />
+      <AlertsTable
+        state={alertsState}
+        products={products}
+        page={page}
+        onPageChange={setPage}
+      />
     </div>
   );
 });
