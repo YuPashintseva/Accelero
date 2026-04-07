@@ -18,11 +18,17 @@
           "title": "Error"
         },
         "table": {
-          "productId": "productId",
-          "productSizeId": "productSizeId",
-          "status": "status",
-          "type": "type",
-          "modify": "Modify"
+          "productName": "Product Name",
+          "productMessage": "Alert Conditions",
+          "status": "Status",
+          "statusValue": {
+            "active": "Active",
+            "inactive": "Inactive"
+          },
+          "type": "Type",
+          "actions": "Actions",
+          "modify": "Modify",
+          "allProducts": "All Products"
         },
         "pagination": {
           "pageOf": "Page {{page}} of {{totalPages}}",
@@ -38,6 +44,14 @@
             "stock_low": "Stock low",
             "price_drop": "Price drop"
           },
+          "stockLowMinLabel": "Minimal items in stock",
+          "stockLowMinPlaceholder": "e.g. 5",
+          "priceDropLabel": "Price drop thresholds",
+          "priceDropHint": "Fill in at least one field below.",
+          "priceDropMinAmountLabel": "Minimal price change",
+          "priceDropMinAmountPlaceholder": "e.g. 100",
+          "priceDropMinPercentLabel": "Minimal percent change",
+          "priceDropMinPercentPlaceholder": "e.g. 10",
           "productsLabel": "Products",
           "productsHint": "Search and select one or more products. Selected items appear below.",
           "productsSearchPlaceholder": "Search by name or product SKU…",

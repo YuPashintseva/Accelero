@@ -1,8 +1,14 @@
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
-import { getMockShopAlertsApiResponse } from './mockShopAlerts';
-import { DEFAULT_SHOP_ID } from '../../globals';
-import type { AlertsApiResponse, Alert, ProductsApiResponse } from './types';
+//import { getMockShopAlertsApiResponse } from './mockShopAlerts';
+//import { DEFAULT_SHOP_ID } from '../../globals';
+import type {
+  AlertsApiResponse,
+  Alert,
+  ProductsApiResponse,
+  CreateAlertPayload,
+  CreateAlertResponse,
+} from './types';
 
 export async function fetchShopAlerts({
   shopId,
@@ -14,7 +20,7 @@ export async function fetchShopAlerts({
   offset: number;
 }): Promise<AlertsApiResponse> {
   //fix
-  if (shopId === DEFAULT_SHOP_ID) {
+  /*if (shopId === DEFAULT_SHOP_ID) {
     const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
     return {
       ...mock,
@@ -26,7 +32,7 @@ export async function fetchShopAlerts({
         type: a.type,
       })),
     };
-  }
+  }*/
 
   const data = await requestJson<any>(
     `${API_ROUTE}v1/shops/${shopId}/alerts?limit=${limit}&offset=${offset}`,
@@ -36,15 +42,7 @@ export async function fetchShopAlerts({
     }
   );
 
-  const alerts: Alert[] = Array.isArray(data?.alerts)
-    ? data.alerts.map((a: any) => ({
-        id: a.id,
-        productId: a.productId,
-        productSizeId: a.productSizeId,
-        status: a.status,
-        type: a.type,
-      }))
-    : [];
+  const alerts: Alert[] = Array.isArray(data?.alerts) ? data.alerts : [];
 
   return {
     alerts,
@@ -62,6 +60,20 @@ export async function fetchProducts(
     {
       method: 'GET',
       headers: getAuthHeaders(),
+    }
+  );
+}
+
+export async function createAlert(
+  payload: CreateAlertPayload,
+  shopId: number
+): Promise<CreateAlertResponse> {
+  return await requestJson<CreateAlertResponse>(
+    `${API_ROUTE}v1/shops/${shopId}/alerts`,
+    {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload),
     }
   );
 }

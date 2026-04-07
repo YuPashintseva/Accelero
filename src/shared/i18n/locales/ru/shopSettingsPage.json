@@ -18,11 +18,17 @@
           "title": "Ошибка"
         },
         "table": {
-          "productId": "productId",
-          "productSizeId": "productSizeId",
-          "status": "status",
-          "type": "type",
-          "modify": "Изменить"
+          "productName": "Наименование продукта",
+          "productMessage": "Условия алерта",
+          "status": "Статус",
+          "statusValue": {
+            "active": "Активный",
+            "inactive": "Неактивный"
+          },
+          "type": "Тип",
+          "modify": "Изменить",
+          "actions": "Действия",
+          "allProducts": "Все продукты"
         },
         "pagination": {
           "pageOf": "Страница {{page}} из {{totalPages}}",
@@ -38,6 +44,14 @@
             "stock_low": "Низкий остаток",
             "price_drop": "Снижение цены"
           },
+          "stockLowMinLabel": "Минимальный остаток (шт.)",
+          "stockLowMinPlaceholder": "например, 5",
+          "priceDropLabel": "Порог снижения цены",
+          "priceDropHint": "Достаточно заполнить любое одно поле ниже.",
+          "priceDropMinAmountLabel": "Минимальное снижение (₽)",
+          "priceDropMinAmountPlaceholder": "например, 100",
+          "priceDropMinPercentLabel": "Минимальное снижение (%)",
+          "priceDropMinPercentPlaceholder": "например, 10",
           "productsLabel": "Товары",
           "productsHint": "Найдите и выберите один или несколько товаров. Выбранные отображаются ниже.",
           "productsSearchPlaceholder": "Поиск по названию или артикулу WB",

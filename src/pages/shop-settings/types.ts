@@ -3,10 +3,21 @@ export type AlertType = (typeof ALERT_TYPES)[number];
 
 export type Alert = {
   id: number;
+  shopId: number;
   productId: number;
   productSizeId: number;
-  status: string;
   type: string;
+  severity: string;
+  status: string;
+  message: string;
+  payload: {
+    mode: string;
+    percent: number;
+  };
+  scope: string;
+  triggeredAt: string;
+  resolvedAt: string;
+  aiRecommendationId: number;
 };
 
 export type AlertsApiResponse = {
@@ -23,7 +34,7 @@ export type Product = {
   description: string;
   externalId: string;
   id: number;
-  imageURL: string;
+  imageUrl: string;
   shopId: number;
   title: string;
   updatedAt: string;
@@ -31,3 +42,29 @@ export type Product = {
 };
 
 export type ProductsApiResponse = Product[];
+
+export type CreateAlertPayload = {
+  type: 'stock_zero' | 'stock_low' | 'price_drop';
+  productId?: number | number[];
+  payload?: {
+    percent?: number;
+    amount?: number;
+    mode: 'any' | 'all';
+  };
+};
+
+export type CreateAlertResponse = {
+  aiRecommendationId: number;
+  id: number;
+  message: string;
+  payload: any;
+  productId: number;
+  productSizeId: number;
+  resolvedAt: string;
+  scope: string;
+  severity: number;
+  shopId: number;
+  status: string;
+  triggeredAt: string;
+  type: string;
+};

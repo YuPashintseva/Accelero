@@ -7,4 +7,19 @@ export const CLIENT_ID =
 export const ALERTS_PAGE_SIZE = 10;
 export const SHOPS_PAGE_SIZE = 10;
 
-export const DEFAULT_SHOP_ID = '1';
+//fix
+//export const DEFAULT_SHOP_ID = '2';
+
+export const ALL_SHOPS_ITEM = {
+  id: 0,
+  shopId: 0,
+  externalId: '',
+  title: 'ALL PRODUCTS/ITEMS',
+  url: '',
+  brand: '',
+  category: '',
+  createdAt: '',
+  updatedAt: '',
+  description: '',
+  imageUrl: '',
+};

@@ -1,4 +1,4 @@
-import type { Product, Alert } from '../types';
+import type { Product, Alert } from '../../types';
 
 export type AlertsProps = {
   shopId?: string;

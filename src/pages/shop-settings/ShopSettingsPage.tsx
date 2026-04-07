@@ -7,7 +7,8 @@ import { styles } from './styles';
 import { styles as commonStyles } from '../styles';
 import { fetchProducts } from './services';
 import type { Product } from './types';
-import { Alerts } from './components/Alerts';
+import { Alerts } from './components/alerts/Alerts';
+import { ALL_SHOPS_ITEM } from '../../globals';
 
 type TabKey = 'alerts'; // | 'security' | 'subscription';
 
@@ -45,7 +46,8 @@ export function ShopSettingsPage() {
         }
 
         const data = await fetchProducts(id);
-        setProductsList(Array.isArray(data) ? data : []);
+        const allShopsItem = ALL_SHOPS_ITEM as Product;
+        setProductsList(Array.isArray(data) ? [allShopsItem, ...data] : []);
       } catch (e) {
         setErrorProducts(e instanceof Error ? e.message : 'Error');
         setProductsList([]);
