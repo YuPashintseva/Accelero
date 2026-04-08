@@ -13,9 +13,11 @@ export function MainInfo() {
       <Container>
         <div className={styles.inner}>
           <Typography.Title level={1} className={styles.title}>
-            {t('mainInfo.title.before')}{' '}
-            <span className={styles.highlight}>{t('mainInfo.title.highlight')}</span>{' '}
-            {t('mainInfo.title.after')}
+            <div>{t('mainInfo.title.before')}</div>
+            <div className={styles.highlight}>
+              {t('mainInfo.title.highlight')}
+            </div>
+            <div>{t('mainInfo.title.after')}</div>
           </Typography.Title>
 
           <Typography.Paragraph type="secondary" className={styles.description}>

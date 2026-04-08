@@ -82,7 +82,7 @@ export function Header() {
         label: l.label,
         onClick: () => {
           setMobileOpen(false);
-          navigate(l.href);
+          navigate({ pathname: '/', hash: l.href });
         },
       })),
     [navLinks, navigate]
@@ -104,7 +104,11 @@ export function Header() {
           <div className="app-hide-mobile">
             <Space size={18}>
               {navLinks.map((l) => (
-                <Button key={l.href} type="text" onClick={() => navigate(l.href)}>
+                <Button
+                  key={l.href}
+                  type="text"
+                  onClick={() => navigate({ pathname: '/', hash: l.href })}
+                >
                   {l.label}
                 </Button>
               ))}

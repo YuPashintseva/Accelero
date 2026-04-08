@@ -11,11 +11,10 @@ type Props = {
 export function PageShell({ children }: Props) {
   return (
     <Layout className={styles.layout}>
-      <Header />
       <Layout.Content className="app-page">
+        <Header />
         <Container>{children}</Container>
       </Layout.Content>
     </Layout>
   );
 }
-
