@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
-import { cn } from '../../shared/lib/cn';
-import { Header } from '../../components';
-import { styles } from './styles';
-import { styles as commonStyles } from '../styles';
+import { Button, Card, Descriptions, Space, Tabs, Tag, Typography } from 'antd';
+import { PageShell } from '../../shared/ui/layout/PageShell';
+import { PageHeader } from '../../shared/ui/layout/PageHeader';
 
 type TabKey = 'profile' | 'security' | 'subscription';
 
@@ -34,140 +33,96 @@ export function SettingsPage() {
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
 
   return (
-    <div className={styles.page}>
-      <Header />
-      <div className={styles.container}>
-        <div className={commonStyles.pageHeader.wrapper}>
-          <div className={commonStyles.pageHeader.inner}>
-            <h1 className={commonStyles.pageHeader.title}>
-              {t('settings.page.title')}
-            </h1>
+    <PageShell>
+      <PageHeader title={t('settings.page.title')} subtitle={t('settings.page.subtitle')} />
 
-            <p className={commonStyles.pageHeader.description}>
-              {t('settings.page.subtitle')}
-            </p>
-          </div>
-        </div>
-
-        <section className={styles.panel}>
-          <div className={styles.tabsRow}>
-            {tabs.map((tab, index) => {
-              const isActive = activeTab === tab.key;
-
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={cn(
-                    styles.tabButton,
-                    isActive && styles.tabButtonActive,
-                    index === 0 && styles.tabButtonFirst,
-                    index === tabs.length - 1 && styles.tabButtonLast
-                  )}
-                >
-                  <span
-                    className={cn(
-                      styles.tabTitle,
-                      isActive && styles.tabTitleActive
-                    )}
-                  >
-                    {t(tab.titleKey)}
-                  </span>
-
-                  <span className={styles.tabSubtitle}>
-                    {t(tab.subtitleKey)}
-                  </span>
-
-                  {isActive && <span className={styles.tabUnderline} />}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className={styles.content}>
-            {activeTab === 'profile' && <ProfileTab />}
-            {activeTab === 'security' && <SecurityTab />}
-            {activeTab === 'subscription' && <SubscriptionTab />}
-          </div>
-        </section>
-      </div>
-    </div>
+      <Card>
+        <Tabs
+          activeKey={activeTab}
+          onChange={(k) => setActiveTab(k as TabKey)}
+          items={tabs.map((tab) => ({
+            key: tab.key,
+            label: (
+              <div>
+                <div style={{ fontWeight: 600 }}>{t(tab.titleKey)}</div>
+                <div style={{ fontSize: 12, color: '#64748b' }}>{t(tab.subtitleKey)}</div>
+              </div>
+            ),
+            children:
+              tab.key === 'profile' ? (
+                <ProfileTab />
+              ) : tab.key === 'security' ? (
+                <SecurityTab />
+              ) : (
+                <SubscriptionTab />
+              ),
+          }))}
+        />
+      </Card>
+    </PageShell>
   );
 }
 
 function ProfileTab() {
   const { t } = useTranslation('common');
   return (
-    <div className={styles.section}>
-      <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>{t('settings.profile.title')}</h2>
-        <p className={styles.sectionText}>{t('settings.profile.subtitle')}</p>
-      </div>
+    <div>
+      <Typography.Title level={4} style={{ marginTop: 0 }}>
+        {t('settings.profile.title')}
+      </Typography.Title>
+      <Typography.Paragraph type="secondary">
+        {t('settings.profile.subtitle')}
+      </Typography.Paragraph>
 
-      <div className={styles.cards}>
-        <div className={styles.card}>
-          <div className={styles.cardTopRow}>
+      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+        <Card>
+          <Space align="start" style={{ width: '100%', justifyContent: 'space-between' }}>
             <div>
-              <p className={styles.cardLabel}>
+              <Typography.Text type="secondary" style={{ textTransform: 'uppercase' }}>
                 {t('settings.profile.accountSummary.label')}
-              </p>
-              <h3 className={styles.cardName}>Yuliya Russinova</h3>
-              <p className={styles.cardEmail}>juliyapashintseva@gmail.com</p>
-              <p className={styles.cardMeta}>
-                {t('settings.profile.createdOn', { date: 'Feb 7, 2026' })}
-              </p>
+              </Typography.Text>
+              <Typography.Title level={3} style={{ margin: '8px 0 0' }}>
+                Yuliya Russinova
+              </Typography.Title>
+              <Typography.Text>juliyapashintseva@gmail.com</Typography.Text>
+              <div style={{ marginTop: 8 }}>
+                <Typography.Text type="secondary">
+                  {t('settings.profile.createdOn', { date: 'Feb 7, 2026' })}
+                </Typography.Text>
+              </div>
             </div>
+            <Tag color="green">{t('settings.subscription.freePlanName')}</Tag>
+          </Space>
+        </Card>
 
-            <div className={styles.badge}>
-              <span className={styles.badgeDot} />
-              {t('settings.subscription.freePlanName')}
-            </div>
-          </div>
-        </div>
+        <Card
+          title={t('settings.profile.displayName.label')}
+          extra={<Button type="link">{t('settings.actions.edit')}</Button>}
+        >
+          <Descriptions column={1} size="small">
+            <Descriptions.Item label={t('settings.profile.displayName.value')}>
+              Yuliya Russinova
+            </Descriptions.Item>
+          </Descriptions>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.profile.displayName.hint')}
+          </Typography.Paragraph>
+        </Card>
 
-        <div className={styles.card}>
-          <div className={styles.infoRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.profile.displayName.label')}
-              </p>
-              <p className={styles.infoTitle}>
-                {t('settings.profile.displayName.value')}
-              </p>
-              <p className={styles.infoValue}>Yuliya Russinova</p>
-              <p className={styles.infoHint}>
-                {t('settings.profile.displayName.hint')}
-              </p>
-            </div>
-
-            <button type="button" className={styles.linkButton}>
-              {t('settings.actions.edit')}
-            </button>
-          </div>
-        </div>
-
-        <div className={styles.card}>
-          <div className={styles.infoRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.profile.email.label')}
-              </p>
-              <p className={styles.infoTitle}>
-                {t('settings.profile.email.value')}
-              </p>
-              <p className={styles.infoValue}>juliyapashintseva@gmail.com</p>
-              <p className={styles.infoHint}>
-                {t('settings.profile.email.hint')}
-              </p>
-            </div>
-
-            <button type="button" className={styles.linkButton}>
-              {t('settings.actions.change')}
-            </button>
-          </div>
-        </div>
-      </div>
+        <Card
+          title={t('settings.profile.email.label')}
+          extra={<Button type="link">{t('settings.actions.change')}</Button>}
+        >
+          <Descriptions column={1} size="small">
+            <Descriptions.Item label={t('settings.profile.email.value')}>
+              juliyapashintseva@gmail.com
+            </Descriptions.Item>
+          </Descriptions>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.profile.email.hint')}
+          </Typography.Paragraph>
+        </Card>
+      </Space>
     </div>
   );
 }
@@ -175,53 +130,35 @@ function ProfileTab() {
 function SecurityTab() {
   const { t } = useTranslation('common');
   return (
-    <div className={styles.section}>
-      <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>{t('settings.security.title')}</h2>
-        <p className={styles.sectionText}>{t('settings.security.subtitle')}</p>
-      </div>
+    <div>
+      <Typography.Title level={4} style={{ marginTop: 0 }}>
+        {t('settings.security.title')}
+      </Typography.Title>
+      <Typography.Paragraph type="secondary">
+        {t('settings.security.subtitle')}
+      </Typography.Paragraph>
 
-      <div className={styles.cards}>
-        <div className={styles.card}>
-          <div className={styles.infoRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.security.password.label')}
-              </p>
-              <p className={styles.infoTitle}>
-                {t('settings.security.password.value')}
-              </p>
-              <p className={styles.infoHint}>
-                {t('settings.security.password.hint', { days: 30 })}
-              </p>
-            </div>
+      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+        <Card
+          title={t('settings.security.password.label')}
+          extra={<Button type="link">{t('settings.actions.update')}</Button>}
+        >
+          <Typography.Text>{t('settings.security.password.value')}</Typography.Text>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.security.password.hint', { days: 30 })}
+          </Typography.Paragraph>
+        </Card>
 
-            <button type="button" className={styles.linkButton}>
-              {t('settings.actions.update')}
-            </button>
-          </div>
-        </div>
-
-        <div className={styles.card}>
-          <div className={styles.infoRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.security.sessions.label')}
-              </p>
-              <p className={styles.infoTitle}>
-                {t('settings.security.sessions.value')}
-              </p>
-              <p className={styles.infoHint}>
-                {t('settings.security.sessions.hint')}
-              </p>
-            </div>
-
-            <button type="button" className={styles.linkButton}>
-              {t('settings.actions.manage')}
-            </button>
-          </div>
-        </div>
-      </div>
+        <Card
+          title={t('settings.security.sessions.label')}
+          extra={<Button type="link">{t('settings.actions.manage')}</Button>}
+        >
+          <Typography.Text>{t('settings.security.sessions.value')}</Typography.Text>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.security.sessions.hint')}
+          </Typography.Paragraph>
+        </Card>
+      </Space>
     </div>
   );
 }
@@ -229,57 +166,37 @@ function SecurityTab() {
 function SubscriptionTab() {
   const { t } = useTranslation('common');
   return (
-    <div className={styles.section}>
-      <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>
-          {t('settings.subscription.title')}
-        </h2>
-        <p className={styles.sectionText}>
-          {t('settings.subscription.subtitle')}
-        </p>
-      </div>
+    <div>
+      <Typography.Title level={4} style={{ marginTop: 0 }}>
+        {t('settings.subscription.title')}
+      </Typography.Title>
+      <Typography.Paragraph type="secondary">
+        {t('settings.subscription.subtitle')}
+      </Typography.Paragraph>
 
-      <div className={styles.cards}>
-        <div className={styles.card}>
-          <div className={styles.cardTopRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.subscription.currentPlan.label')}
-              </p>
-              <h3 className={styles.cardName}>
-                {t('settings.subscription.freePlanName')}
-              </h3>
-              <p className={styles.infoHint}>
-                {t('settings.subscription.currentPlan.hint')}
-              </p>
-            </div>
+      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+        <Card
+          title={t('settings.subscription.currentPlan.label')}
+          extra={<Button type="primary">{t('settings.actions.upgrade')}</Button>}
+        >
+          <Typography.Title level={3} style={{ marginTop: 0 }}>
+            {t('settings.subscription.freePlanName')}
+          </Typography.Title>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.subscription.currentPlan.hint')}
+          </Typography.Paragraph>
+        </Card>
 
-            <button type="button" className={styles.primaryButton}>
-              {t('settings.actions.upgrade')}
-            </button>
-          </div>
-        </div>
-
-        <div className={styles.card}>
-          <div className={styles.infoRow}>
-            <div>
-              <p className={styles.cardLabel}>
-                {t('settings.subscription.billing.label')}
-              </p>
-              <p className={styles.infoTitle}>
-                {t('settings.subscription.billing.value')}
-              </p>
-              <p className={styles.infoHint}>
-                {t('settings.subscription.billing.hint')}
-              </p>
-            </div>
-
-            <button type="button" className={styles.linkButton}>
-              {t('settings.actions.view')}
-            </button>
-          </div>
-        </div>
-      </div>
+        <Card
+          title={t('settings.subscription.billing.label')}
+          extra={<Button type="link">{t('settings.actions.view')}</Button>}
+        >
+          <Typography.Text>{t('settings.subscription.billing.value')}</Typography.Text>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {t('settings.subscription.billing.hint')}
+          </Typography.Paragraph>
+        </Card>
+      </Space>
     </div>
   );
 }

@@ -4,7 +4,7 @@ export async function requestJson<T>(
 ): Promise<T> {
   const res = await fetch(input, init);
   const rawBody = await res.text();
-  const data = rawBody ? (JSON.parse(rawBody) as any) : null;
+  const data: unknown = rawBody ? JSON.parse(rawBody) : null;
 
   if (res.status === 401) {
     try {
@@ -20,7 +20,11 @@ export async function requestJson<T>(
   }
 
   if (!res.ok) {
-    const message = data?.error || data?.message || 'Request failed';
+    const maybeObj = data as { error?: unknown; message?: unknown } | null;
+    const message =
+      (typeof maybeObj?.error === 'string' ? maybeObj.error : undefined) ||
+      (typeof maybeObj?.message === 'string' ? maybeObj.message : undefined) ||
+      'Request failed';
     throw new Error(message);
   }
 

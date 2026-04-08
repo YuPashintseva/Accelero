@@ -1,28 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { cn } from '../../shared/lib/cn';
-import { Header } from '../../components';
-import { styles } from './styles';
-import { styles as commonStyles } from '../styles';
+import { Card, Tabs } from 'antd';
 import { fetchProducts } from './services';
 import type { Product } from './types';
 import { Alerts } from './components/alerts/Alerts';
 import { ALL_SHOPS_ITEM } from '../../globals';
+import { PageShell } from '../../shared/ui/layout/PageShell';
+import { PageHeader } from '../../shared/ui/layout/PageHeader';
 
 type TabKey = 'alerts'; // | 'security' | 'subscription';
-
-const tabs: Array<{
-  key: TabKey;
-  titleKey: string;
-  subtitleKey: string;
-}> = [
-  {
-    key: 'alerts',
-    titleKey: 'settings.tabs.alerts.title',
-    subtitleKey: 'settings.tabs.alerts.subtitle',
-  },
-];
 
 export function ShopSettingsPage() {
   const { t } = useTranslation('shopSettingsPage');
@@ -60,76 +47,38 @@ export function ShopSettingsPage() {
   }, [id]);
 
   return (
-    <div className={styles.page}>
-      <Header />
-      <div className={styles.container}>
-        <div className={commonStyles.pageHeader.wrapper}>
-          <div className={commonStyles.pageHeader.inner}>
-            <h1 className={commonStyles.pageHeader.title}>
-              {t('header.title')}
-            </h1>
+    <PageShell>
+      <PageHeader
+        title={t('header.title')}
+        subtitle={
+          <>
+            {t('header.subtitle')}
+            {id ? <> (Shop ID: {id})</> : null}
+          </>
+        }
+      />
 
-            <p className={commonStyles.pageHeader.description}>
-              {t('header.subtitle')}
-              {id ? <> (Shop ID: {id})</> : null}
-            </p>
-          </div>
-        </div>
-
-        <section className={styles.panel}>
-          <div className={styles.tabsRow}>
-            {tabs.map((tab, index) => {
-              const isActive = activeTab === tab.key;
-
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={cn(
-                    styles.tabButton,
-                    isActive && styles.tabButtonActive,
-                    index === 0 && styles.tabButtonFirst,
-                    index === tabs.length - 1 && styles.tabButtonLast
-                  )}
-                >
-                  <span
-                    className={cn(
-                      styles.tabTitle,
-                      isActive && styles.tabTitleActive
-                    )}
-                  >
-                    {t(tab.titleKey)}
-                  </span>
-
-                  <span className={styles.tabSubtitle}>
-                    {t(tab.subtitleKey)}
-                  </span>
-
-                  {isActive && <span className={styles.tabUnderline} />}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className={styles.content}>
-            {activeTab === 'alerts' && (
-              <Alerts
-                key={id ?? ''}
-                shopId={id}
-                products={productsList}
-                productsLoading={isProductsLoading}
-                productsError={errorProducts}
-              />
-            )}
-          </div>
-          {/*<div className={styles.content}>
-            {activeTab === 'profile' && <ProfileTab />}
-            {activeTab === 'security' && <SecurityTab />}
-            {activeTab === 'subscription' && <SubscriptionTab />}
-          </div>*/}
-        </section>
-      </div>
-    </div>
+      <Card>
+        <Tabs
+          activeKey={activeTab}
+          onChange={(k) => setActiveTab(k as TabKey)}
+          items={[
+            {
+              key: 'alerts',
+              label: t('settings.tabs.alerts.title'),
+              children: (
+                <Alerts
+                  key={id ?? ''}
+                  shopId={id}
+                  products={productsList}
+                  productsLoading={isProductsLoading}
+                  productsError={errorProducts}
+                />
+              ),
+            },
+          ]}
+        />
+      </Card>
+    </PageShell>
   );
 }

@@ -1,13 +1,13 @@
-import { Header, MainInfo, Pricing, Docs } from '../components';
+import { MainInfo, Pricing, Docs } from '../components';
+import { PageShell } from '../shared/ui/layout/PageShell';
 
 export function MainPage() {
   return (
-    <div className=" bg-slate-50 p-6">
-      <Header />
+    <PageShell>
       <MainInfo />
       <Pricing />
       <Docs />
       {/*<Features />*/}
-    </div>
+    </PageShell>
   );
 }

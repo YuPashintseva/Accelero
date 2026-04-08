@@ -1,53 +1,61 @@
-import { CheckIcon } from '@heroicons/react/20/solid';
 import type { Plan } from '../constants';
 import { useTranslation } from 'react-i18next';
-import { styles } from './styles';
+import { Button, Card, List, Tag, Typography } from 'antd';
+import { CheckOutlined } from '@ant-design/icons';
 
 export function PricingCard({ plan }: { plan: Plan }) {
   const isFeatured = Boolean(plan.featured);
   const { t } = useTranslation('common');
 
   return (
-    <div
-      className={[
-        styles.base,
-        isFeatured ? styles.featured : styles.muted,
-      ].join(' ')}
+    <Card
+      style={{
+        height: '100%',
+        borderRadius: 16,
+        borderColor: isFeatured ? '#c7d2fe' : undefined,
+        boxShadow: isFeatured ? '0 10px 30px rgba(15,23,42,0.08)' : undefined,
+      }}
+      title={
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Typography.Text strong style={{ color: '#4f46e5' }}>
+            {t(plan.nameKey)}
+          </Typography.Text>
+          {isFeatured ? <Tag color="geekblue">Popular</Tag> : null}
+        </div>
+      }
     >
-      <div className={styles.name}>{t(plan.nameKey)}</div>
-
-      <div className={styles.priceRow}>
-        <div className={styles.price}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+        <Typography.Title level={1} style={{ margin: 0 }}>
           {plan.price}
           {t(plan.currencyKey)}
-        </div>
-        <div className={styles.period}>{t(plan.periodKey)}</div>
+        </Typography.Title>
+        <Typography.Text type="secondary">{t(plan.periodKey)}</Typography.Text>
       </div>
 
-      <p className={styles.desc}>{t(plan.descriptionKey)}</p>
+      <Typography.Paragraph type="secondary" style={{ marginTop: 12 }}>
+        {t(plan.descriptionKey)}
+      </Typography.Paragraph>
 
-      <ul className={styles.list}>
-        {plan.featureKeys.map((key) => (
-          <li key={key} className={styles.li}>
-            <span className={styles.iconWrap}>
-              <CheckIcon />
-            </span>
-            <span>{t(key)}</span>
-          </li>
-        ))}
-      </ul>
+      <List
+        size="small"
+        dataSource={plan.featureKeys}
+        renderItem={(key) => (
+          <List.Item>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+              <CheckOutlined style={{ color: '#4f46e5', marginTop: 2 }} />
+              <span>{t(key)}</span>
+            </div>
+          </List.Item>
+        )}
+      />
 
-      <div className={styles.buttonWrap}>
-        <button
-          className={[
-            styles.btnBase,
-            isFeatured ? styles.btnFeatured : styles.btnGhost,
-          ].join(' ')}
-          type="button"
-        >
-          {t(plan.ctaKey)}
-        </button>
-      </div>
-    </div>
+      <Button
+        type={isFeatured ? 'primary' : 'default'}
+        block
+        style={{ marginTop: 14 }}
+      >
+        {t(plan.ctaKey)}
+      </Button>
+    </Card>
   );
 }

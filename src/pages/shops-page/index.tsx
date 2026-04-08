@@ -1,1 +1,1 @@
-export * from './ShopsPage';
+export { ShopsPage } from './ShopsPage';

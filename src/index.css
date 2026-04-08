@@ -1,7 +1,54 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc; /* close to slate-50 */
+}
+
+/* Simple layout helper replacing old Tailwind container utility */
+.app-container {
+  width: 100%;
+  max-width: 80rem; /* ~max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem; /* ~px-6 */
+  padding-right: 1.5rem;
+}
+
+.app-page {
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .app-page {
+    padding: 24px;
+  }
+}
+
+/* Slightly nicer default typography rendering on Windows */
+body,
+button,
+input,
+select,
+textarea {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-hide-mobile {
+  display: none;
+}
+.app-show-mobile {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .app-hide-mobile {
+    display: block;
+  }
+  .app-show-mobile {
+    display: none;
+  }
 }

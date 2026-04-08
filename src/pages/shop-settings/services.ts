@@ -34,7 +34,7 @@ export async function fetchShopAlerts({
     };
   }*/
 
-  const data = await requestJson<any>(
+  const data = await requestJson<unknown>(
     `${API_ROUTE}v1/shops/${shopId}/alerts?limit=${limit}&offset=${offset}`,
     {
       method: 'GET',
@@ -42,13 +42,14 @@ export async function fetchShopAlerts({
     }
   );
 
-  const alerts: Alert[] = Array.isArray(data?.alerts) ? data.alerts : [];
+  const obj = data as { alerts?: unknown; limit?: unknown; offset?: unknown; total?: unknown } | null;
+  const alerts: Alert[] = Array.isArray(obj?.alerts) ? (obj?.alerts as Alert[]) : [];
 
   return {
     alerts,
-    limit: typeof data?.limit === 'number' ? data.limit : limit,
-    offset: typeof data?.offset === 'number' ? data.offset : offset,
-    total: typeof data?.total === 'number' ? data.total : alerts.length,
+    limit: typeof obj?.limit === 'number' ? (obj.limit as number) : limit,
+    offset: typeof obj?.offset === 'number' ? (obj.offset as number) : offset,
+    total: typeof obj?.total === 'number' ? (obj.total as number) : alerts.length,
   };
 }
 

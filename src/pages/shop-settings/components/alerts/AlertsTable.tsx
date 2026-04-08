@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
 import { ALERTS_PAGE_SIZE } from '../../../../globals';
-import { PaginatedTable } from '../../../../components/paginated-table/PaginatedTable';
+import { Alert as AntAlert, Button, Card, Table, Tag } from 'antd';
 import type { Alert, Product } from '../../types';
 import type { AlertsDataState } from './types';
-import { styles } from '../../styles';
 
 type Props = {
   state: AlertsDataState;
@@ -38,9 +37,9 @@ export function AlertsTable({ state, products, page, onPageChange }: Props) {
     }
 
     return (
-      <div className={styles.alerts.productNamesScroll}>
+      <div style={{ maxWidth: 420 }}>
         {normalizedIDs.map((id) => (
-          <div key={id} className={styles.alerts.productNamesItem}>
+          <div key={id} style={{ lineHeight: '20px' }}>
             {productsByID.get(id)?.title ?? id}
           </div>
         ))}
@@ -49,77 +48,72 @@ export function AlertsTable({ state, products, page, onPageChange }: Props) {
   };
 
   return (
-    <div className={styles.alerts.listSection}>
-      <h3 className={styles.alerts.listSectionTitle}>
-        {t(`${DEFAULT_TRANSLATE_FORM}.listTitle`)}
-      </h3>
+    <Card title={t(`${DEFAULT_TRANSLATE_FORM}.listTitle`)}>
+      {state.error ? (
+        <AntAlert
+          type="error"
+          showIcon
+          message={t(`${DEFAULT_TRANSLATE}.error.title`)}
+          description={state.error}
+          style={{ marginBottom: 12 }}
+        />
+      ) : null}
 
-      <PaginatedTable<Alert>
-        items={state.items}
+      <Table<Alert>
+        rowKey={(a) => a.id}
         loading={state.loading}
-        error={state.error}
-        page={page}
-        total={state.total}
-        pageSize={ALERTS_PAGE_SIZE}
-        onPageChange={onPageChange}
-        getKey={(alert) => alert.id}
-        renderHeader={() => (
-          <tr>
-            <th className={styles.alerts.th} scope="col">
-              {t(`${DEFAULT_TRANSLATE_TABLE}.productName`)}
-            </th>
-            <th className={styles.alerts.th} scope="col">
-              {t(`${DEFAULT_TRANSLATE_TABLE}.productMessage`)}
-            </th>
-            <th className={styles.alerts.th} scope="col">
-              {t(`${DEFAULT_TRANSLATE_TABLE}.status`)}
-            </th>
-            <th className={styles.alerts.th} scope="col">
-              {t(`${DEFAULT_TRANSLATE_TABLE}.type`)}
-            </th>
-            <th className={styles.alerts.th} scope="col">
-              {t(`${DEFAULT_TRANSLATE_TABLE}.actions`)}
-            </th>
-          </tr>
-        )}
-        renderRow={(alert) => (
-          <>
-            <td className={styles.alerts.td}>
-              {renderProductNames((alert as any).productId)}
-            </td>
-            <td className={styles.alerts.td}>{alert.message}</td>
-            <td className={styles.alerts.td}>
-              {t(`${DEFAULT_TRANSLATE_TABLE}.statusValue.${alert.status}`)}
-            </td>
-            <td className={styles.alerts.td}>
-              {t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${alert.type}`)}
-            </td>
-            <td className={styles.alerts.td}>
-              <button
-                type="button"
-                className={styles.alerts.modifyBtn}
+        dataSource={state.items}
+        locale={{
+          emptyText: t(`${DEFAULT_TRANSLATE}.empty`),
+        }}
+        pagination={{
+          current: page + 1,
+          pageSize: ALERTS_PAGE_SIZE,
+          total: state.total,
+          onChange: (p) => onPageChange(p - 1),
+          showSizeChanger: false,
+        }}
+        columns={[
+          {
+            title: t(`${DEFAULT_TRANSLATE_TABLE}.productName`),
+            key: 'productId',
+            render: (_: unknown, alert) => renderProductNames(alert.productId),
+          },
+          {
+            title: t(`${DEFAULT_TRANSLATE_TABLE}.productMessage`),
+            dataIndex: 'message',
+            key: 'message',
+          },
+          {
+            title: t(`${DEFAULT_TRANSLATE_TABLE}.status`),
+            dataIndex: 'status',
+            key: 'status',
+            render: (status: Alert['status']) => (
+              <Tag>{t(`${DEFAULT_TRANSLATE_TABLE}.statusValue.${status}`)}</Tag>
+            ),
+          },
+          {
+            title: t(`${DEFAULT_TRANSLATE_TABLE}.type`),
+            dataIndex: 'type',
+            key: 'type',
+            render: (type: Alert['type']) => t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${type}`),
+          },
+          {
+            title: t(`${DEFAULT_TRANSLATE_TABLE}.actions`),
+            key: 'actions',
+            align: 'right',
+            render: () => (
+              <Button
                 onClick={() => {
                   // Placeholder until "modify" flow is implemented
                 }}
               >
                 {t(`${DEFAULT_TRANSLATE_TABLE}.modify`)}
-              </button>
-            </td>
-          </>
-        )}
-        texts={{
-          loading: t(`${DEFAULT_TRANSLATE}.loading`),
-          errorTitle: t(`${DEFAULT_TRANSLATE}.error.title`),
-          empty: t(`${DEFAULT_TRANSLATE}.empty`),
-          pageOf: ({ page: currentPage, totalPages }) =>
-            t(`${DEFAULT_TRANSLATE}.pagination.pageOf`, {
-              page: currentPage,
-              totalPages,
-            }),
-          prev: t(`${DEFAULT_TRANSLATE}.pagination.prev`),
-          next: t(`${DEFAULT_TRANSLATE}.pagination.next`),
-        }}
+              </Button>
+            ),
+          },
+        ]}
       />
-    </div>
+    </Card>
   );
 }

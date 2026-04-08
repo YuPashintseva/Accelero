@@ -1,51 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { googleLogout } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../shared/i18n';
 import rocket from '../../assets/rocket.gif';
 import avatar from '../../assets/avatar.png';
-import { cn } from '../../shared/lib/cn';
-import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { clearToken, getGoogleUser } from '../../shared/auth';
 import { getNavLinks } from './functions';
-import { Icon } from '../../shared/ui/icon';
 import { logout_user } from '../../api/api';
-import { styles } from './styles';
-
-function useEscapeToClose(setOpen: (v: boolean) => void) {
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false);
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [setOpen]);
-}
-
-function useBodyScrollLock(locked: boolean) {
-  useEffect(() => {
-    if (!locked) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [locked]);
-}
+import {
+  Avatar,
+  Button,
+  Drawer,
+  Dropdown,
+  Flex,
+  Layout,
+  Segmented,
+  Space,
+  Typography,
+} from 'antd';
+import { LogoutOutlined, MenuOutlined, SettingOutlined } from '@ant-design/icons';
 
 export function Header() {
   const { t } = useTranslation('common');
   const navLinks = getNavLinks(t);
-  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-
-  useEscapeToClose(setOpen);
-  useBodyScrollLock(open);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const [user, setUser] = useState(getGoogleUser());
-  const [profileOpen, setProfileOpen] = useState(false);
 
   const currentLanguage = i18n.language || 'en';
 
@@ -54,7 +37,9 @@ export function Header() {
     localStorage.setItem('language', lang);
   };
 
-  const handleLogout = async () => {
+  const langValue = currentLanguage.startsWith('ru') ? 'ru' : 'en';
+
+  const handleLogout = useCallback(async () => {
     try {
       await logout_user();
     } catch (e) {
@@ -64,233 +49,185 @@ export function Header() {
       googleLogout();
       clearToken();
       setUser(null);
-      setProfileOpen(false);
+      setMobileOpen(false);
       navigate('/login', { replace: true });
     }
-  };
+  }, [navigate, t]);
+
+  const profileMenuItems = useMemo(
+    () => [
+      {
+        key: 'settings',
+        icon: <SettingOutlined />,
+        label: t('header.settings'),
+        onClick: () => navigate('/settings'),
+      },
+      { type: 'divider' as const },
+      {
+        key: 'logout',
+        icon: <LogoutOutlined />,
+        danger: true,
+        label: t('header.logout'),
+        onClick: () => void handleLogout(),
+      },
+    ],
+    [handleLogout, navigate, t]
+  );
+
+  const navMenuItems = useMemo(
+    () =>
+      navLinks.map((l) => ({
+        key: l.href,
+        label: l.label,
+        onClick: () => {
+          setMobileOpen(false);
+          navigate(l.href);
+        },
+      })),
+    [navLinks, navigate]
+  );
 
   return (
-    <header className={styles.header}>
+    <Layout.Header
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        padding: 0,
+        background: 'rgba(255,255,255,0.86)',
+        backdropFilter: 'blur(10px)',
+        borderBottom: '1px solid #e5e7eb',
+      }}
+    >
       <Container>
-        <div className={styles.row}>
-          <a href="/" className={styles.logo}>
-            <img src={rocket} width={25} height={25} alt="Accellero" />
-            <span>Accellero</span>
+        <Flex align="center" justify="space-between" style={{ height: 64 }}>
+          <a
+            href="/"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}
+          >
+            <img src={rocket} width={28} height={28} alt="Accellero" />
+            <Typography.Text strong style={{ fontSize: 16, color: '#0f172a' }}>
+              Accellero
+            </Typography.Text>
           </a>
 
-          {/* Desktop nav */}
-          <nav className={styles.navDesktop}>
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className={styles.navLink}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Desktop right side */}
-          <div className={styles.desktopRight}>
-            {/* Language switcher */}
-            <div className={styles.langSwitcherWrap}>
-              <button
-                type="button"
-                onClick={() => handleChangeLanguage('en')}
-                className={cn(
-                  styles.langBtnBase,
-                  currentLanguage.startsWith('en')
-                    ? styles.langBtnActive
-                    : styles.langBtnInactive
-                )}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleChangeLanguage('ru')}
-                className={cn(
-                  styles.langBtnBase,
-                  currentLanguage.startsWith('ru')
-                    ? styles.langBtnActive
-                    : styles.langBtnInactive
-                )}
-              >
-                RU
-              </button>
-            </div>
-
-            {!user ? (
-              <div className={styles.ctaDesktop}>
-                <a href="/login" className={styles.signinLink}>
-                  {t('header.signin')}
-                </a>
-                <a
-                  href="/login"
-                  className={styles.flex1}
-                  onClick={() => setOpen(false)}
-                >
-                  <Button fullWidth>{t('header.signup')}</Button>
-                </a>
-              </div>
-            ) : (
-              <div className={styles.profileWrap}>
-                <button
-                  onClick={() => setProfileOpen((v) => !v)}
-                  className={styles.profileBtn}
-                >
-                  <img
-                    src={user?.picture || avatar}
-                    alt="avatar"
-                    className={styles.profileAvatar}
-                    referrerPolicy="no-referrer"
-                  />
-
-                  <div className={styles.profileTextWrap}>
-                    <div className={styles.profileName}>{user.name}</div>
-                    <div className={styles.profileEmail}>{user.email}</div>
-                  </div>
-
-                  <span className={styles.profileArrow}>▾</span>
-                </button>
-
-                {profileOpen && (
-                  <div className={styles.profileDropdown}>
-                    <div className={styles.profileDropdownInner}>
-                      <div className={styles.profileName}>{user.name}</div>
-                      <div className={styles.profileEmail}>{user.email}</div>
-                    </div>
-
-                    <div className={styles.divider} />
-                    <button
-                      onClick={() => navigate('/settings')}
-                      className={styles.profileLogoutBtn}
-                    >
-                      <Icon name="Settings" className={styles.icon} />
-                      <span className={styles.iconText}>
-                        {t('header.settings')}
-                      </span>
-                    </button>
-
-                    <button
-                      onClick={handleLogout}
-                      className={styles.profileLogoutBtn}
-                    >
-                      <Icon name="LogOut" className={styles.icon} />
-                      <span className={styles.iconText}>
-                        {t('header.logout')}
-                      </span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
+          <div className="app-hide-mobile">
+            <Space size={18}>
+              {navLinks.map((l) => (
+                <Button key={l.href} type="text" onClick={() => navigate(l.href)}>
+                  {l.label}
+                </Button>
+              ))}
+            </Space>
           </div>
 
-          {/* Mobile burger */}
-          <button
-            type="button"
-            className={styles.burgerBtn}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className={styles.burgerIconWrap}>
-              <span
-                className={cn(
-                  styles.burgerLineBase,
-                  styles.burgerLine1,
-                  open && 'translate-y-2 rotate-45'
-                )}
-              />
-              <span
-                className={cn(
-                  styles.burgerLineBase,
-                  styles.burgerLine2,
-                  open ? 'opacity-0' : 'opacity-100'
-                )}
-              />
-              <span
-                className={cn(
-                  styles.burgerLineBase,
-                  styles.burgerLine3,
-                  open && '-translate-y-2 -rotate-45'
-                )}
-              />
-            </span>
-          </button>
-        </div>
-      </Container>
+          <Flex align="center" gap={12}>
+            <Segmented
+              size="small"
+              value={langValue}
+              options={[
+                { label: 'EN', value: 'en' },
+                { label: 'RU', value: 'ru' },
+              ]}
+              onChange={(v) => void handleChangeLanguage(v as 'en' | 'ru')}
+            />
 
-      {/* Mobile */}
-      {open && (
-        <>
-          <div className={styles.mobilePanel}>
-            <Container className={styles.mobilePanelInner}>
-              <nav className={styles.mobileNav}>
-                {navLinks.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    className={styles.mobileNavLink}
-                    onClick={() => setOpen(false)}
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-
-              <div className={styles.langSwitcherWrapMobile}>
-                <button
-                  type="button"
-                  onClick={() => handleChangeLanguage('en')}
-                  className={cn(
-                    styles.langBtnBase,
-                    currentLanguage.startsWith('en')
-                      ? styles.langBtnActive
-                      : styles.langBtnInactive
-                  )}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleChangeLanguage('ru')}
-                  className={cn(
-                    styles.langBtnBase,
-                    currentLanguage.startsWith('ru')
-                      ? styles.langBtnActive
-                      : styles.langBtnInactive
-                  )}
-                >
-                  RU
-                </button>
-              </div>
-
-              <div className={styles.mobileCtaRow}>
-                <a
-                  href="/login"
-                  className={styles.flex1}
-                  onClick={() => setOpen(false)}
-                >
-                  <Button variant="outline" fullWidth>
+            <div className="app-hide-mobile">
+              {!user ? (
+                <Space>
+                  <Button type="text" onClick={() => navigate('/login')}>
                     {t('header.signin')}
                   </Button>
-                </a>
-                <a
-                  href="/register"
-                  className={styles.flex1}
-                  onClick={() => setOpen(false)}
+                  <Button type="primary" onClick={() => navigate('/register')}>
+                    {t('header.signup')}
+                  </Button>
+                </Space>
+              ) : (
+                <Dropdown
+                  menu={{ items: profileMenuItems }}
+                  trigger={['click']}
+                  placement="bottomRight"
                 >
-                  <Button fullWidth>{t('header.signup')}</Button>
-                </a>
-              </div>
-            </Container>
-          </div>
+                  <Button type="text">
+                    <Space>
+                      <Avatar
+                        size={32}
+                        src={user?.picture || avatar}
+                        alt="avatar"
+                      />
+                      <span style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {user.name}
+                      </span>
+                    </Space>
+                  </Button>
+                </Dropdown>
+              )}
+            </div>
 
-          <div
-            className={styles.mobileBackdrop}
-            onClick={() => setOpen(false)}
-          />
-        </>
-      )}
-    </header>
+            <Button
+              className="app-show-mobile"
+              icon={<MenuOutlined />}
+              onClick={() => setMobileOpen(true)}
+            />
+          </Flex>
+        </Flex>
+      </Container>
+
+      <Drawer
+        title="Menu"
+        placement="right"
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+      >
+        <div>
+          <Space direction="vertical" style={{ width: '100%' }} size={4}>
+            {navMenuItems.map((item) => (
+              <Button
+                key={String(item.key)}
+                type="text"
+                style={{ textAlign: 'left' }}
+                block
+                onClick={() => item.onClick?.()}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </Space>
+        </div>
+        <div style={{ marginTop: 16 }}>
+          {!user ? (
+            <Space direction="vertical" style={{ width: '100%' }}>
+              <Button block onClick={() => navigate('/login')}>
+                {t('header.signin')}
+              </Button>
+              <Button type="primary" block onClick={() => navigate('/register')}>
+                {t('header.signup')}
+              </Button>
+            </Space>
+          ) : (
+            <Space direction="vertical" style={{ width: '100%' }}>
+              <Button
+                icon={<SettingOutlined />}
+                block
+                onClick={() => {
+                  setMobileOpen(false);
+                  navigate('/settings');
+                }}
+              >
+                {t('header.settings')}
+              </Button>
+              <Button
+                danger
+                icon={<LogoutOutlined />}
+                block
+                onClick={() => void handleLogout()}
+              >
+                {t('header.logout')}
+              </Button>
+            </Space>
+          )}
+        </div>
+      </Drawer>
+    </Layout.Header>
   );
 }

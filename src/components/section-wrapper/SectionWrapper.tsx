@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { styles } from './styles';
+import { Typography } from 'antd';
+import { Container } from '../ui/container';
 
 type SectionWrapperProps = {
   id: string;
@@ -15,30 +16,35 @@ export function SectionWrapper({
   title,
   subtitle,
   children,
-  className,
-  contentClassName,
 }: SectionWrapperProps) {
   return (
     <section
       id={id}
-      className={[styles.section, id ? 'scroll-mt-28' : '', className]
-        .filter(Boolean)
-        .join(' ')}
+      style={{
+        paddingTop: 28,
+        paddingBottom: 28,
+        scrollMarginTop: 112,
+        background: 'transparent',
+      }}
     >
-      <div
-        className={[styles.container, contentClassName]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <Container>
         {(title || subtitle) && (
-          <div className={styles.headerWrap}>
-            {title && <h2 className={styles.title}>{title}</h2>}
-            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
+            {title ? (
+              <Typography.Title level={2} style={{ marginTop: 0 }}>
+                {title}
+              </Typography.Title>
+            ) : null}
+            {subtitle ? (
+              <Typography.Paragraph type="secondary" style={{ marginTop: 6 }}>
+                {subtitle}
+              </Typography.Paragraph>
+            ) : null}
           </div>
         )}
 
-        {children}
-      </div>
+        <div style={{ marginTop: 16 }}>{children}</div>
+      </Container>
     </section>
   );
 }

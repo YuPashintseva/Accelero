@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import {
   memo,
-  type FormEvent,
   useEffect,
   useState,
 } from 'react';
+import { Alert as AntAlert, Button, Card, Flex, Form, InputNumber, Select } from 'antd';
 import { createAlert } from '../../services';
 import {
   ALERT_TYPES,
@@ -12,12 +12,8 @@ import {
   type CreateAlertPayload,
 } from '../../types';
 import type { AlertsProps } from './types';
-import { styles } from '../../styles';
-import { alertComponentStyles } from './styles';
-import { ProductPicker } from './ProductPicker';
 import { AlertsTable } from './AlertsTable';
 import { useAlertsData } from './hooks/useAlertsData';
-import { NumberInput, SelectInput } from '../../../../components';
 
 export const Alerts = memo(function Alerts({
   shopId,
@@ -49,22 +45,7 @@ export const Alerts = memo(function Alerts({
     }
   }, [alertType]);
 
-  const addProduct = (productID: number) => {
-    setSelectedProductIDs((prev) => {
-      const next = new Set(prev);
-      if (productID === 0) next.clear();
-      next.add(productID);
-      return next;
-    });
-  };
-
-  const removeProduct = (productID: number) => {
-    setSelectedProductIDs((prev) => {
-      const next = new Set(prev);
-      next.delete(productID);
-      return next;
-    });
-  };
+  const selectedProductsValue = [...selectedProductIDs];
 
   const formDisabled = !shopId || productsLoading;
   const isStockLowValid =
@@ -81,8 +62,7 @@ export const Alerts = memo(function Alerts({
     isStockLowValid &&
     isPriceDropValid;
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function handleSubmit() {
     if (!canSubmit || !alertType) {
       return;
     }
@@ -148,159 +128,138 @@ export const Alerts = memo(function Alerts({
   }
 
   return (
-    <div className={styles.alerts.container}>
-      <form
-        className={styles.alerts.formSection}
-        onSubmit={handleSubmit}
-        aria-disabled={formDisabled}
-      >
-        <h2 className={styles.alerts.formTitle}>
-          {t('settings.tabs.alerts.form.title')}
-        </h2>
-
-        {!shopId && (
-          <p className={alertComponentStyles.noShopText}>
-            {t('settings.tabs.alerts.form.noShop')}
-          </p>
-        )}
-
-        {submitError && (
-          <div className={alertComponentStyles.productsErrorBox} role="alert">
-            {submitError}
-          </div>
-        )}
-
-        <div className={styles.alerts.formFields}>
-          {/* Alert Types */}
-          <div className={styles.alerts.formField}>
-            <SelectInput
-              id="alert-type"
-              className={styles.alerts.formSelect}
-              classNames={{
-                wrapper: styles.alerts.formField,
-                label: styles.alerts.formLabel,
-              }}
-              label={t('settings.tabs.alerts.form.alertTypeLabel')}
-              placeholder={t('settings.tabs.alerts.form.alertTypePlaceholder')}
-              value={alertType}
-              onChange={(e) =>
-                setAlertType((e.target.value || '') as AlertType | '')
-              }
-              disabled={formDisabled}
-            >
-              {ALERT_TYPES.map((key) => (
-                <option key={key} value={key}>
-                  {t(`settings.tabs.alerts.form.alertTypes.${key}`)}
-                </option>
-              ))}
-            </SelectInput>
-          </div>
-
-          {alertType === 'stock_low' && (
-            <NumberInput
-              id="stock-low-min"
-              className={styles.alerts.productPickerInput}
-              classNames={{
-                wrapper: styles.alerts.formField,
-                label: styles.alerts.formLabel,
-              }}
-              label={t('settings.tabs.alerts.form.stockLowMinLabel')}
-              min={1}
-              step={1}
-              inputMode="numeric"
-              placeholder={t('settings.tabs.alerts.form.stockLowMinPlaceholder')}
-              value={stockLowMin}
-              onChange={(e) => setStockLowMin(e.target.value)}
-              disabled={formDisabled}
-            />
-          )}
-
-          {alertType === 'price_drop' && (
-            <div className={styles.alerts.formField}>
-              <span className={styles.alerts.formLabel}>
-                {t('settings.tabs.alerts.form.priceDropLabel')}
-              </span>
-              <p className={styles.alerts.formHint}>
-                {t('settings.tabs.alerts.form.priceDropHint')}
-              </p>
-
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div>
-                  <NumberInput
-                    id="price-drop-min-amount"
-                    className={styles.alerts.productPickerInput}
-                    classNames={{
-                      label: styles.alerts.formLabel,
-                    }}
-                    label={t('settings.tabs.alerts.form.priceDropMinAmountLabel')}
-                    min={0}
-                    step="0.01"
-                    inputMode="decimal"
-                    placeholder={t(
-                      'settings.tabs.alerts.form.priceDropMinAmountPlaceholder'
-                    )}
-                    value={priceDropMinAmount}
-                    onChange={(e) => setPriceDropMinAmount(e.target.value)}
-                    disabled={formDisabled}
-                  />
-                </div>
-
-                <div>
-                  <NumberInput
-                    id="price-drop-min-percent"
-                    className={styles.alerts.productPickerInput}
-                    classNames={{
-                      label: styles.alerts.formLabel,
-                    }}
-                    label={t('settings.tabs.alerts.form.priceDropMinPercentLabel')}
-                    min={0}
-                    step="0.01"
-                    inputMode="decimal"
-                    placeholder={t(
-                      'settings.tabs.alerts.form.priceDropMinPercentPlaceholder'
-                    )}
-                    value={priceDropMinPercent}
-                    onChange={(e) => setPriceDropMinPercent(e.target.value)}
-                    disabled={formDisabled}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          <ProductPicker
-            products={products}
-            selectedProductIDs={selectedProductIDs}
-            disabled={formDisabled}
-            productsLoading={productsLoading}
-            productsError={productsError}
-            label={t('settings.tabs.alerts.form.productsLabel')}
-            hint={t('settings.tabs.alerts.form.productsHint')}
-            loadingText={t('settings.tabs.alerts.form.productsLoading')}
-            emptyText={t('settings.tabs.alerts.form.productsEmpty')}
-            allSelectedText={t('settings.tabs.alerts.form.productsAllSelected')}
-            noMatchesText={t('settings.tabs.alerts.form.productsNoMatches')}
-            removeAriaLabel={(title) =>
-              t('settings.tabs.alerts.form.removeProductAria', { title })
-            }
-            searchPlaceholder={t(
-              'settings.tabs.alerts.form.productsSearchPlaceholder'
-            )}
-            onAdd={addProduct}
-            onRemove={removeProduct}
+    <div>
+      <Card title={t('settings.tabs.alerts.form.title')} style={{ marginBottom: 16 }}>
+        {!shopId ? (
+          <AntAlert
+            type="warning"
+            showIcon
+            message={t('settings.tabs.alerts.form.noShop')}
+            style={{ marginBottom: 12 }}
           />
+        ) : null}
 
-          <div className={styles.alerts.formSubmitRow}>
-            <button
-              type="submit"
-              className={styles.alerts.formSubmit}
-              disabled={!canSubmit || isSubmitting}
-            >
-              {t('settings.tabs.alerts.form.submit')}
-            </button>
-          </div>
-        </div>
-      </form>
+        {productsError ? (
+          <AntAlert
+            type="error"
+            showIcon
+            message="Products error"
+            description={productsError}
+            style={{ marginBottom: 12 }}
+          />
+        ) : null}
+
+        {submitError ? (
+          <AntAlert
+            type="error"
+            showIcon
+            message="Error"
+            description={submitError}
+            style={{ marginBottom: 12 }}
+          />
+        ) : null}
+
+        <Form layout="vertical" onFinish={() => void handleSubmit()}>
+          <Form.Item label={t('settings.tabs.alerts.form.alertTypeLabel')}>
+            <Select
+              placeholder={String(t('settings.tabs.alerts.form.alertTypePlaceholder'))}
+              value={alertType || undefined}
+              onChange={(v) => setAlertType((v || '') as AlertType | '')}
+              disabled={formDisabled}
+              options={ALERT_TYPES.map((key) => ({
+                value: key,
+                label: t(`settings.tabs.alerts.form.alertTypes.${key}`),
+              }))}
+            />
+          </Form.Item>
+
+          {alertType === 'stock_low' ? (
+            <Form.Item label={t('settings.tabs.alerts.form.stockLowMinLabel')}>
+              <InputNumber
+                min={1}
+                step={1}
+                style={{ width: '100%' }}
+                placeholder={String(t('settings.tabs.alerts.form.stockLowMinPlaceholder'))}
+                value={stockLowMin === '' ? null : Number(stockLowMin)}
+                onChange={(v) => setStockLowMin(v == null ? '' : String(v))}
+                disabled={formDisabled}
+              />
+            </Form.Item>
+          ) : null}
+
+          {alertType === 'price_drop' ? (
+            <Card size="small" title={t('settings.tabs.alerts.form.priceDropLabel')}>
+              <div style={{ marginBottom: 8, color: '#64748b' }}>
+                {t('settings.tabs.alerts.form.priceDropHint')}
+              </div>
+              <Flex gap={12} wrap>
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <Form.Item label={t('settings.tabs.alerts.form.priceDropMinAmountLabel')}>
+                    <InputNumber
+                      min={0}
+                      step={0.01}
+                      style={{ width: '100%' }}
+                      placeholder={String(
+                        t('settings.tabs.alerts.form.priceDropMinAmountPlaceholder')
+                      )}
+                      value={priceDropMinAmount === '' ? null : Number(priceDropMinAmount)}
+                      onChange={(v) => setPriceDropMinAmount(v == null ? '' : String(v))}
+                      disabled={formDisabled}
+                    />
+                  </Form.Item>
+                </div>
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <Form.Item label={t('settings.tabs.alerts.form.priceDropMinPercentLabel')}>
+                    <InputNumber
+                      min={0}
+                      step={0.01}
+                      style={{ width: '100%' }}
+                      placeholder={String(
+                        t('settings.tabs.alerts.form.priceDropMinPercentPlaceholder')
+                      )}
+                      value={priceDropMinPercent === '' ? null : Number(priceDropMinPercent)}
+                      onChange={(v) => setPriceDropMinPercent(v == null ? '' : String(v))}
+                      disabled={formDisabled}
+                    />
+                  </Form.Item>
+                </div>
+              </Flex>
+            </Card>
+          ) : null}
+
+          <Form.Item label={t('settings.tabs.alerts.form.productsLabel')}>
+            <Select
+              mode="multiple"
+              value={selectedProductsValue}
+              onChange={(values) => {
+                const next = new Set<number>(
+                  values.map((v) => (typeof v === 'number' ? v : Number(v))).filter(Number.isFinite)
+                );
+                if (next.has(0)) {
+                  setSelectedProductIDs(new Set([0]));
+                } else {
+                  setSelectedProductIDs(next);
+                }
+              }}
+              placeholder={String(t('settings.tabs.alerts.form.productsSearchPlaceholder'))}
+              disabled={formDisabled}
+              options={products.map((p) => ({ value: p.id, label: p.title }))}
+            />
+            <div style={{ marginTop: 6, color: '#64748b', fontSize: 12 }}>
+              {t('settings.tabs.alerts.form.productsHint')}
+            </div>
+          </Form.Item>
+
+          <Button
+            type="primary"
+            htmlType="submit"
+            disabled={!canSubmit || isSubmitting}
+            loading={isSubmitting}
+          >
+            {t('settings.tabs.alerts.form.submit')}
+          </Button>
+        </Form>
+      </Card>
 
       <AlertsTable
         state={alertsState}

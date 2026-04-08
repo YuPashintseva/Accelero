@@ -57,7 +57,7 @@ export type CreateAlertResponse = {
   aiRecommendationId: number;
   id: number;
   message: string;
-  payload: any;
+  payload: unknown;
   productId: number;
   productSizeId: number;
   resolvedAt: string;

@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Cog6ToothIcon,
-  InformationCircleIcon,
-} from '@heroicons/react/20/solid';
-import { Header } from '../../components';
-import { SelectInput, TextInput } from '../../components';
-import { PaginatedTable } from '../../components/paginated-table/PaginatedTable';
+  Alert,
+  Button,
+  Card,
+  Form,
+  Input,
+  Select,
+  Space,
+  Table,
+  Tag,
+  Tooltip,
+  Typography,
+} from 'antd';
+import { SettingOutlined } from '@ant-design/icons';
 import { createShop, fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop, CreateShopPayload } from './types';
-import { styles as commonStyles } from '../styles';
-import { styles } from './styles';
+import { PageShell } from '../../shared/ui/layout/PageShell';
+import { PageHeader } from '../../shared/ui/layout/PageHeader';
 
 export function ShopsPage() {
   const { t } = useTranslation('shopsPage');
@@ -27,9 +34,6 @@ export function ShopsPage() {
     name: '',
   });
   const [formError, setFormError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<
-    Partial<Record<keyof CreateShopPayload, string>>
-  >({});
 
   useEffect(() => {
     async function load() {
@@ -59,19 +63,8 @@ export function ShopsPage() {
     });
   }, [shops.length]);
 
-  const validate = () => {
-    const next: Partial<Record<keyof CreateShopPayload, string>> = {};
-    if (!form.apiToken.trim()) next.apiToken = t('form.required');
-    if (!form.marketplace.trim()) next.marketplace = t('form.required');
-    if (!form.name.trim()) next.name = t('form.required');
-    setFieldErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     setFormError(null);
-    if (!validate()) return;
 
     try {
       setSubmitting(true);
@@ -93,234 +86,151 @@ export function ShopsPage() {
   );
 
   return (
-    <div className={styles.page}>
-      <Header />
-      <div className={styles.container}>
-        <div className={commonStyles.pageHeader.wrapper}>
-          <div className={commonStyles.pageHeader.inner}>
-            <h1 className={commonStyles.pageHeader.title}>
-              {t('header.title')}
-            </h1>
+    <PageShell>
+      <PageHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-            <p className={commonStyles.pageHeader.description}>
-              {t('header.subtitle')}
-            </p>
-          </div>
-        </div>
+      <Card title={t('table.title')} style={{ marginBottom: 18 }}>
+        {error ? (
+          <Alert
+            type="error"
+            showIcon
+            message="Error"
+            description={error}
+            style={{ marginBottom: 12 }}
+          />
+        ) : null}
 
-        <div className={styles.content}>
-          <section className={styles.formCard}>
-            <div className={styles.formHeader}>
-              <h2 className={styles.formTitle}>{t('table.title')}</h2>
-            </div>
+        <Table<Shop>
+          rowKey={(shop) => shop.id}
+          loading={loading}
+          dataSource={visibleShops}
+          locale={{
+            emptyText: t('table.empty'),
+          }}
+          pagination={{
+            current: page + 1,
+            pageSize: SHOPS_PAGE_SIZE,
+            total: shops.length,
+            onChange: (p) => setPage(p - 1),
+            showSizeChanger: false,
+          }}
+          columns={[
+            { title: t('table.name'), dataIndex: 'name', key: 'name' },
+            {
+              title: t('table.marketplace'),
+              dataIndex: 'marketplace',
+              key: 'marketplace',
+            },
+            {
+              title: t('table.active'),
+              dataIndex: 'isActive',
+              key: 'isActive',
+              render: (isActive: boolean) =>
+                isActive ? (
+                  <Tag color="green">{t('table.statusActive')}</Tag>
+                ) : (
+                  <Tag>{t('table.statusInactive')}</Tag>
+                ),
+            },
+            {
+              title: t('table.settingsButton'),
+              key: 'settings',
+              align: 'right',
+              render: (_: unknown, shop) => (
+                <Tooltip title={t('table.settingsButton')}>
+                  <Button
+                    icon={<SettingOutlined />}
+                    onClick={() => {
+                      const url = `/shops/${shop.id}`;
+                      const win = window.open(url, '_blank');
+                      if (win) win.opener = null;
+                    }}
+                  >
+                    {t('table.settingsButton')}
+                  </Button>
+                </Tooltip>
+              ),
+            },
+          ]}
+        />
+      </Card>
 
-            <PaginatedTable
-              items={visibleShops}
-              loading={loading}
-              error={error}
-              page={page}
-              total={shops.length}
-              pageSize={SHOPS_PAGE_SIZE}
-              onPageChange={setPage}
-              getKey={(shop) => shop.id}
-              renderHeader={() => (
-                <tr>
-                  <th className={styles.th} scope="col">
-                    {t('table.name')}
-                  </th>
-                  <th className={styles.th} scope="col">
-                    {t('table.marketplace')}
-                  </th>
-                  <th className={styles.th} scope="col">
-                    {t('table.active')}
-                  </th>
-                  <th className={styles.th} scope="col">
-                    <span className="sr-only">{t('table.settings')}</span>
-                  </th>
-                </tr>
-              )}
-              renderRow={(shop) => (
-                <>
-                  <td className={styles.td}>{shop.name}</td>
-                  <td className={styles.td}>{shop.marketplace}</td>
-                  <td className={styles.td}>
-                    <span
-                      className={
-                        shop.isActive
-                          ? styles.badgeActive
-                          : styles.badgeInactive
-                      }
-                    >
-                      {shop.isActive
-                        ? t('table.statusActive')
-                        : t('table.statusInactive')}
-                    </span>
-                  </td>
-                  <td className={styles.td}>
-                    <button
-                      type="button"
-                      className={styles.settingsBtn}
-                      aria-label={t('table.settings')}
-                      onClick={() => {
-                        const url = `/shops/${shop.id}`;
-                        const win = window.open(url, '_blank');
-                        if (win) win.opener = null;
-                      }}
-                    >
-                      <Cog6ToothIcon
-                        className={styles.settingsIcon}
-                        aria-hidden
-                      />
-                      {t('table.settingsButton')}
-                    </button>
-                  </td>
-                </>
-              )}
-              texts={{
-                loading: 'Loading...',
-                errorTitle: 'Error',
-                empty: t('table.empty'),
-                pageOf: ({ page: currentPage, totalPages }) =>
-                  `${currentPage} / ${totalPages}`,
-                prev: 'Prev',
-                next: 'Next',
-              }}
+      <Card
+        title={t('form.title')}
+        extra={<Typography.Text type="secondary">{t('form.subtitle')}</Typography.Text>}
+      >
+        {formError ? (
+          <Alert
+            type="error"
+            showIcon
+            message={t('form.errorTitle')}
+            description={formError}
+            style={{ marginBottom: 12 }}
+          />
+        ) : null}
+
+        <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+          <Form.Item
+            label={
+              <Space size={6}>
+                <span>{t('form.apiToken.label')}</span>
+                <Tooltip title={t('form.apiToken.help')}>
+                  <Typography.Text type="secondary">(?)</Typography.Text>
+                </Tooltip>
+              </Space>
+            }
+            rules={[{ required: true, message: t('form.required') }]}
+          >
+            <Input
+              value={form.apiToken}
+              onChange={(e) => setForm((p) => ({ ...p, apiToken: e.target.value }))}
+              placeholder={t('form.apiToken.placeholder')}
             />
-          </section>
-        </div>
+          </Form.Item>
 
-        <div className={styles.content}>
-          <section className={styles.formCard}>
-            <div className={styles.formHeader}>
-              <h2 className={styles.formTitle}>{t('form.title')}</h2>
-              <p className={styles.formSubtitle}>{t('form.subtitle')}</p>
-            </div>
+          <Form.Item
+            label={
+              <Space size={6}>
+                <span>{t('form.marketplace.label')}</span>
+                <Tooltip title={t('form.marketplace.help')}>
+                  <Typography.Text type="secondary">(?)</Typography.Text>
+                </Tooltip>
+              </Space>
+            }
+            rules={[{ required: true, message: t('form.required') }]}
+          >
+            <Select
+              value={form.marketplace}
+              onChange={(value) =>
+                setForm((p) => ({ ...p, marketplace: value as 'wildberries' }))
+              }
+              options={[{ value: 'wildberries', label: 'wildberries' }]}
+            />
+          </Form.Item>
 
-            {loading && <div className={styles.loading}>Loading...</div>}
+          <Form.Item
+            label={
+              <Space size={6}>
+                <span>{t('form.name.label')}</span>
+                <Tooltip title={t('form.name.help')}>
+                  <Typography.Text type="secondary">(?)</Typography.Text>
+                </Tooltip>
+              </Space>
+            }
+            rules={[{ required: true, message: t('form.required') }]}
+          >
+            <Input
+              value={form.name}
+              onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+              placeholder={t('form.name.placeholder')}
+            />
+          </Form.Item>
 
-            {!loading && error && (
-              <div className={styles.errorBox} role="alert">
-                <div className={styles.errorTitle}>Error</div>
-                <div className={styles.errorText}>{error}</div>
-              </div>
-            )}
-            <form className={styles.form} onSubmit={handleSubmit}>
-              {formError && (
-                <div className={styles.errorBox} role="alert">
-                  <div className={styles.errorTitle}>
-                    {t('form.errorTitle')}
-                  </div>
-                  <div className={styles.errorText}>{formError}</div>
-                </div>
-              )}
-
-              <TextInput
-                id="create-shop-apiToken"
-                className={styles.input}
-                classNames={{
-                  wrapper: styles.field,
-                  label: styles.label,
-                  error: styles.fieldError,
-                }}
-                label={
-                  <>
-                    <span className={styles.labelText}>
-                      {t('form.apiToken.label')}
-                    </span>
-                    <span className={`${styles.infoWrap} group`}>
-                      <InformationCircleIcon className={styles.infoIcon} />
-                      <span className={styles.tooltip}>
-                        {t('form.apiToken.help')}
-                      </span>
-                    </span>
-                  </>
-                }
-                value={form.apiToken}
-                onChange={(e) =>
-                  setForm((p) => ({ ...p, apiToken: e.target.value }))
-                }
-                placeholder={t('form.apiToken.placeholder')}
-                required
-                error={fieldErrors.apiToken}
-              />
-
-              <SelectInput
-                id="create-shop-marketplace"
-                className={styles.select}
-                classNames={{
-                  wrapper: styles.field,
-                  label: styles.label,
-                  error: styles.fieldError,
-                }}
-                label={
-                  <>
-                    <span className={styles.labelText}>
-                      {t('form.marketplace.label')}
-                    </span>
-                    <span className={`${styles.infoWrap} group`}>
-                      <InformationCircleIcon className={styles.infoIcon} />
-                      <span className={styles.tooltip}>
-                        {t('form.marketplace.help')}
-                      </span>
-                    </span>
-                  </>
-                }
-                value={form.marketplace}
-                onChange={(e) =>
-                  setForm((p) => ({
-                    ...p,
-                    marketplace: e.target.value as 'wildberries',
-                  }))
-                }
-                required
-                error={fieldErrors.marketplace}
-              >
-                <option value="wildberries">wildberries</option>
-              </SelectInput>
-
-              <TextInput
-                id="create-shop-name"
-                className={styles.input}
-                classNames={{
-                  wrapper: styles.field,
-                  label: styles.label,
-                  error: styles.fieldError,
-                }}
-                label={
-                  <>
-                    <span className={styles.labelText}>
-                      {t('form.name.label')}
-                    </span>
-                    <span className={`${styles.infoWrap} group`}>
-                      <InformationCircleIcon className={styles.infoIcon} />
-                      <span className={styles.tooltip}>
-                        {t('form.name.help')}
-                      </span>
-                    </span>
-                  </>
-                }
-                value={form.name}
-                onChange={(e) =>
-                  setForm((p) => ({ ...p, name: e.target.value }))
-                }
-                placeholder={t('form.name.placeholder')}
-                required
-                error={fieldErrors.name}
-              />
-
-              <div className={styles.formActions}>
-                <button
-                  type="submit"
-                  className={styles.submitBtn}
-                  disabled={submitting}
-                >
-                  {submitting ? t('form.submitting') : t('form.submit')}
-                </button>
-              </div>
-            </form>
-          </section>
-        </div>
-      </div>
-    </div>
+          <Button type="primary" htmlType="submit" loading={submitting}>
+            {submitting ? t('form.submitting') : t('form.submit')}
+          </Button>
+        </Form>
+      </Card>
+    </PageShell>
   );
 }

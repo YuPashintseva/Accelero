@@ -6,7 +6,7 @@ type Props = React.HTMLAttributes<HTMLDivElement>;
 export function Container({ className, ...props }: Props) {
   return (
     <div
-      className={cn('mx-auto w-full max-w-7xl px-6', className)}
+      className={cn('app-container', className)}
       {...props}
     />
   );

@@ -1,87 +1,92 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Alert, Button, Flex, Form, Input, Layout, Typography } from 'antd';
 import { register_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
-import { TextInput } from '../../components';
-import { styles } from './styles';
+import { AuthCard } from '../../shared/ui/auth/AuthCard';
 
 export function RegistrationPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const handleSubmit = async (values: { email: string; password: string }) => {
     try {
       setError(null);
-      const data = await register_user(email, password);
+      setSubmitting(true);
+      const data = await register_user(values.email, values.password);
       localStorage.setItem('token', data.accessToken);
       navigate('/');
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Error occurred';
       console.log(err);
-      setError(err?.message || 'Error occured');
+      setError(message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        {/* Logo */}
-        <div className={styles.logoRow}>
-          <img src={rocket} alt="Accellero logo" className={styles.logoImage} />
-          <span className={styles.brandText}>Sale Help</span>
-        </div>
+    <Layout style={{ minHeight: '100vh', background: '#f8fafc' }}>
+      <Layout.Content style={{ padding: 24 }}>
+        <Flex align="center" justify="center" style={{ minHeight: 'calc(100vh - 48px)' }}>
+          <AuthCard
+            logoSrc={rocket}
+            brand="Sale Help"
+            title="Create account"
+            subtitle="Start using Sale Help in minutes"
+          >
+            {error ? (
+              <Alert
+                type="error"
+                showIcon
+                message="Registration failed"
+                description={error}
+                style={{ marginBottom: 16 }}
+              />
+            ) : null}
 
-        {/* Title */}
-        <h1 className={styles.title}>Sign in</h1>
-        <p className={styles.subtitle}>Sign in to continue</p>
+            <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+              <Form.Item
+                name="email"
+                label="Email"
+                rules={[
+                  { required: true, message: 'Please enter your email' },
+                  { type: 'email', message: 'Please enter a valid email' },
+                ]}
+              >
+                <Input size="large" placeholder="name@company.com" autoComplete="email" />
+              </Form.Item>
 
-        {/* FORM */}
-        <form className={styles.form} onSubmit={handleSubmit}>
-          {error && <div className={styles.errorText}>{error}</div>}
-          <div className={styles.inputGroup}>
-            <TextInput
-              id="register-email"
-              type="email"
-              label="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={styles.input}
-              required
-            />
-          </div>
+              <Form.Item
+                name="password"
+                label="Password"
+                rules={[
+                  { required: true, message: 'Please create a password' },
+                  { min: 6, message: 'Use at least 6 characters' },
+                ]}
+              >
+                <Input.Password
+                  size="large"
+                  placeholder="Password"
+                  autoComplete="new-password"
+                />
+              </Form.Item>
 
-          <div className={styles.inputGroup}>
-            <TextInput
-              id="register-password"
-              type="password"
-              label="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={styles.input}
-              required
-            />
-          </div>
+              <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
+                Create account
+              </Button>
+            </Form>
 
-          <button type="submit" className={styles.submitBtn}>
-            Sign in
-          </button>
-        </form>
-
-        {/* Divider */}
-        <div className={styles.dividerRow}>
-          <div className={styles.dividerLine} />
-          <span className={styles.dividerText}>or</span>
-          <div className={styles.dividerLine} />
-        </div>
-
-        {/* Footer text */}
-        <p className={styles.footerText}>
-          By continuing, you agree to our Terms & Privacy Policy.
-        </p>
-      </div>
-    </div>
+            <Typography.Paragraph
+              type="secondary"
+              style={{ marginTop: 16, marginBottom: 0, textAlign: 'center', fontSize: 12 }}
+            >
+              By continuing, you agree to our Terms &amp; Privacy Policy.
+            </Typography.Paragraph>
+          </AuthCard>
+        </Flex>
+      </Layout.Content>
+    </Layout>
   );
 }

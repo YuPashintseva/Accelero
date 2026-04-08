@@ -2,7 +2,7 @@ import { plans } from './constants';
 import { PricingCard } from './components/PricingCard';
 import { SectionWrapper } from '../section-wrapper';
 import { useTranslation } from 'react-i18next';
-import { styles } from './styles';
+import { Col, Row } from 'antd';
 
 export function Pricing() {
   const { t } = useTranslation('common');
@@ -13,11 +13,13 @@ export function Pricing() {
       title={t('pricing.title')}
       subtitle={t('pricing.subtitle')}
       children={
-        <div className={styles.grid}>
+        <Row gutter={[16, 16]} align="stretch">
           {plans.map((p) => (
-            <PricingCard key={p.nameKey} plan={p} />
+            <Col key={p.nameKey} xs={24} md={12}>
+              <PricingCard plan={p} />
+            </Col>
           ))}
-        </div>
+        </Row>
       }
     />
   );
