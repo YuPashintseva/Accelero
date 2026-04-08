@@ -1,0 +1,20 @@
+.wrap {
+  margin-bottom: 18px;
+  margin-top: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+}

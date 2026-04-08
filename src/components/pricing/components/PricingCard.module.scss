@@ -1,0 +1,48 @@
+.card {
+  height: 100%;
+  border-radius: 16px;
+}
+
+.featured {
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.planName {
+  color: #4f46e5;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price {
+  margin: 0;
+}
+
+.description {
+  margin-top: 12px;
+}
+
+.featureRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.checkIcon {
+  color: #4f46e5;
+  margin-top: 2px;
+}
+
+.cta {
+  margin-top: 14px;
+}

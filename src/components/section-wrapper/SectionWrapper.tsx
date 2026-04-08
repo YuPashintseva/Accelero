@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Typography } from 'antd';
 import { Container } from '../ui/container';
+import { cn } from '../../shared/lib/cn';
+import styles from './SectionWrapper.module.scss';
 
 type SectionWrapperProps = {
   id: string;
@@ -16,34 +18,31 @@ export function SectionWrapper({
   title,
   subtitle,
   children,
+  className,
+  contentClassName,
 }: SectionWrapperProps) {
   return (
     <section
       id={id}
-      style={{
-        paddingTop: 28,
-        paddingBottom: 28,
-        scrollMarginTop: 112,
-        background: 'transparent',
-      }}
+      className={cn(styles.section, className)}
     >
       <Container>
         {(title || subtitle) && (
-          <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
+          <div className={styles.header}>
             {title ? (
-              <Typography.Title level={2} style={{ marginTop: 0 }}>
+              <Typography.Title level={2} className={styles.title}>
                 {title}
               </Typography.Title>
             ) : null}
             {subtitle ? (
-              <Typography.Paragraph type="secondary" style={{ marginTop: 6 }}>
+              <Typography.Paragraph type="secondary" className={styles.subtitle}>
                 {subtitle}
               </Typography.Paragraph>
             ) : null}
           </div>
         )}
 
-        <div style={{ marginTop: 16 }}>{children}</div>
+        <div className={cn(styles.content, contentClassName)}>{children}</div>
       </Container>
     </section>
   );

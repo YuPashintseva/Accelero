@@ -19,6 +19,7 @@ import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop, CreateShopPayload } from './types';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
+import styles from './ShopsPage.module.scss';
 
 export function ShopsPage() {
   const { t } = useTranslation('shopsPage');
@@ -89,14 +90,14 @@ export function ShopsPage() {
     <PageShell>
       <PageHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-      <Card title={t('table.title')} style={{ marginBottom: 18 }}>
+      <Card title={t('table.title')} className={styles.mb18}>
         {error ? (
           <Alert
             type="error"
             showIcon
             message="Error"
             description={error}
-            style={{ marginBottom: 12 }}
+            className={styles.mb12}
           />
         ) : null}
 
@@ -165,7 +166,7 @@ export function ShopsPage() {
             showIcon
             message={t('form.errorTitle')}
             description={formError}
-            style={{ marginBottom: 12 }}
+            className={styles.mb12}
           />
         ) : null}
 

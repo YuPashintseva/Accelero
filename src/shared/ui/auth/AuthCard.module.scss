@@ -1,0 +1,31 @@
+.card {
+  width: 100%;
+  max-width: 420px;
+
+  :global(.ant-card-body) {
+    padding: 28px;
+  }
+}
+
+.logo {
+  object-fit: contain;
+}
+
+.brandTitle {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+
+.heading {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+}
+
+.content {
+  margin-top: 22px;
+}

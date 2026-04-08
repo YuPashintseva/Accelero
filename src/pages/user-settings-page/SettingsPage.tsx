@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button, Card, Descriptions, Space, Tabs, Tag, Typography } from 'antd';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
+import styles from './SettingsPage.module.scss';
 
 type TabKey = 'profile' | 'security' | 'subscription';
 
@@ -44,8 +45,8 @@ export function SettingsPage() {
             key: tab.key,
             label: (
               <div>
-                <div style={{ fontWeight: 600 }}>{t(tab.titleKey)}</div>
-                <div style={{ fontSize: 12, color: '#64748b' }}>{t(tab.subtitleKey)}</div>
+                <div className={styles.tabLabelTitle}>{t(tab.titleKey)}</div>
+                <div className={styles.tabLabelSubtitle}>{t(tab.subtitleKey)}</div>
               </div>
             ),
             children:
@@ -67,25 +68,25 @@ function ProfileTab() {
   const { t } = useTranslation('common');
   return (
     <div>
-      <Typography.Title level={4} style={{ marginTop: 0 }}>
+      <Typography.Title level={4} className={styles.sectionTitle}>
         {t('settings.profile.title')}
       </Typography.Title>
       <Typography.Paragraph type="secondary">
         {t('settings.profile.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+      <Space direction="vertical" size={12} className={styles.fullWidth}>
         <Card>
-          <Space align="start" style={{ width: '100%', justifyContent: 'space-between' }}>
+          <Space align="start" className={styles.summaryRow}>
             <div>
-              <Typography.Text type="secondary" style={{ textTransform: 'uppercase' }}>
+              <Typography.Text type="secondary" className={styles.uppercase}>
                 {t('settings.profile.accountSummary.label')}
               </Typography.Text>
-              <Typography.Title level={3} style={{ margin: '8px 0 0' }}>
+              <Typography.Title level={3} className={styles.summaryName}>
                 Yuliya Russinova
               </Typography.Title>
               <Typography.Text>juliyapashintseva@gmail.com</Typography.Text>
-              <div style={{ marginTop: 8 }}>
+              <div className={styles.mt8}>
                 <Typography.Text type="secondary">
                   {t('settings.profile.createdOn', { date: 'Feb 7, 2026' })}
                 </Typography.Text>
@@ -104,7 +105,7 @@ function ProfileTab() {
               Yuliya Russinova
             </Descriptions.Item>
           </Descriptions>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.profile.displayName.hint')}
           </Typography.Paragraph>
         </Card>
@@ -118,7 +119,7 @@ function ProfileTab() {
               juliyapashintseva@gmail.com
             </Descriptions.Item>
           </Descriptions>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.profile.email.hint')}
           </Typography.Paragraph>
         </Card>
@@ -131,20 +132,20 @@ function SecurityTab() {
   const { t } = useTranslation('common');
   return (
     <div>
-      <Typography.Title level={4} style={{ marginTop: 0 }}>
+      <Typography.Title level={4} className={styles.sectionTitle}>
         {t('settings.security.title')}
       </Typography.Title>
       <Typography.Paragraph type="secondary">
         {t('settings.security.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+      <Space direction="vertical" size={12} className={styles.fullWidth}>
         <Card
           title={t('settings.security.password.label')}
           extra={<Button type="link">{t('settings.actions.update')}</Button>}
         >
           <Typography.Text>{t('settings.security.password.value')}</Typography.Text>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.security.password.hint', { days: 30 })}
           </Typography.Paragraph>
         </Card>
@@ -154,7 +155,7 @@ function SecurityTab() {
           extra={<Button type="link">{t('settings.actions.manage')}</Button>}
         >
           <Typography.Text>{t('settings.security.sessions.value')}</Typography.Text>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.security.sessions.hint')}
           </Typography.Paragraph>
         </Card>
@@ -167,22 +168,22 @@ function SubscriptionTab() {
   const { t } = useTranslation('common');
   return (
     <div>
-      <Typography.Title level={4} style={{ marginTop: 0 }}>
+      <Typography.Title level={4} className={styles.sectionTitle}>
         {t('settings.subscription.title')}
       </Typography.Title>
       <Typography.Paragraph type="secondary">
         {t('settings.subscription.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} style={{ width: '100%' }}>
+      <Space direction="vertical" size={12} className={styles.fullWidth}>
         <Card
           title={t('settings.subscription.currentPlan.label')}
           extra={<Button type="primary">{t('settings.actions.upgrade')}</Button>}
         >
-          <Typography.Title level={3} style={{ marginTop: 0 }}>
+          <Typography.Title level={3} className={styles.titleNoMt}>
             {t('settings.subscription.freePlanName')}
           </Typography.Title>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.subscription.currentPlan.hint')}
           </Typography.Paragraph>
         </Card>
@@ -192,7 +193,7 @@ function SubscriptionTab() {
           extra={<Button type="link">{t('settings.actions.view')}</Button>}
         >
           <Typography.Text>{t('settings.subscription.billing.value')}</Typography.Text>
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+          <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
             {t('settings.subscription.billing.hint')}
           </Typography.Paragraph>
         </Card>

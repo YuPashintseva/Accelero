@@ -1,4 +1,4 @@
-import { styles } from './styles';
+import styles from './styles.module.scss';
 import type { PaginatedTableProps } from './types';
 
 export function PaginatedTable<T>({

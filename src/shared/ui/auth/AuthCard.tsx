@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Card, Flex, Typography } from 'antd';
+import styles from './AuthCard.module.scss';
 
 type Props = {
   logoSrc: string;
@@ -11,25 +12,25 @@ type Props = {
 
 export function AuthCard({ logoSrc, brand, title, subtitle, children }: Props) {
   return (
-    <Card style={{ width: '100%', maxWidth: 420 }} styles={{ body: { padding: 28 } }}>
+    <Card className={styles.card}>
       <Flex align="center" justify="center" gap={10}>
         <img
           src={logoSrc}
           alt={`${brand} logo`}
           width={40}
           height={40}
-          style={{ objectFit: 'contain' }}
+          className={styles.logo}
         />
         <Typography.Title
           level={3}
-          style={{ margin: 0, lineHeight: 1.1, letterSpacing: -0.3 }}
+          className={styles.brandTitle}
         >
           {brand}
         </Typography.Title>
       </Flex>
 
-      <div style={{ marginTop: 18, textAlign: 'center' }}>
-        <Typography.Title level={2} style={{ margin: 0 }}>
+      <div className={styles.heading}>
+        <Typography.Title level={2} className={styles.title}>
           {title}
         </Typography.Title>
         {subtitle ? (
@@ -37,7 +38,7 @@ export function AuthCard({ logoSrc, brand, title, subtitle, children }: Props) {
         ) : null}
       </div>
 
-      <div style={{ marginTop: 22 }}>{children}</div>
+      <div className={styles.content}>{children}</div>
     </Card>
   );
 }

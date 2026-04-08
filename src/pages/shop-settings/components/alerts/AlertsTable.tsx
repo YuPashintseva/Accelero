@@ -4,6 +4,7 @@ import { ALERTS_PAGE_SIZE } from '../../../../globals';
 import { Alert as AntAlert, Button, Card, Table, Tag } from 'antd';
 import type { Alert, Product } from '../../types';
 import type { AlertsDataState } from './types';
+import styles from './AlertsTable.module.scss';
 
 type Props = {
   state: AlertsDataState;
@@ -37,9 +38,9 @@ export function AlertsTable({ state, products, page, onPageChange }: Props) {
     }
 
     return (
-      <div style={{ maxWidth: 420 }}>
+      <div className={styles.productsWrap}>
         {normalizedIDs.map((id) => (
-          <div key={id} style={{ lineHeight: '20px' }}>
+          <div key={id} className={styles.productLine}>
             {productsByID.get(id)?.title ?? id}
           </div>
         ))}
@@ -55,7 +56,7 @@ export function AlertsTable({ state, products, page, onPageChange }: Props) {
           showIcon
           message={t(`${DEFAULT_TRANSLATE}.error.title`)}
           description={state.error}
-          style={{ marginBottom: 12 }}
+          className={styles.mb12}
         />
       ) : null}
 

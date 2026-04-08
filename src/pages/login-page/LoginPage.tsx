@@ -5,6 +5,7 @@ import { Alert, Button, Divider, Flex, Form, Input, Layout, Typography } from 'a
 import { login_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
+import styles from './LoginPage.module.scss';
 
 type Props = {
   onGoogleSuccess: (idToken: string) => void;
@@ -32,9 +33,9 @@ export function LoginPage({ onGoogleSuccess }: Props) {
   };
 
   return (
-    <Layout style={{ minHeight: '100vh', background: '#f8fafc' }}>
-      <Layout.Content style={{ padding: 24 }}>
-        <Flex align="center" justify="center" style={{ minHeight: 'calc(100vh - 48px)' }}>
+    <Layout className={styles.layout}>
+      <Layout.Content className={styles.content}>
+        <Flex align="center" justify="center" className={styles.center}>
           <AuthCard
             logoSrc={rocket}
             brand="Sale Help"
@@ -47,7 +48,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
                 showIcon
                 message="Sign in failed"
                 description={error}
-                style={{ marginBottom: 16 }}
+                className={styles.errorAlert}
               />
             ) : null}
 
@@ -80,7 +81,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
               </Button>
             </Form>
 
-            <Divider style={{ margin: '18px 0' }}>or</Divider>
+            <Divider className={styles.divider}>or</Divider>
 
             <Flex justify="center">
               <GoogleLogin
@@ -98,7 +99,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
 
             <Typography.Paragraph
               type="secondary"
-              style={{ marginTop: 16, marginBottom: 0, textAlign: 'center', fontSize: 12 }}
+              className={styles.footerText}
             >
               By continuing, you agree to our Terms &amp; Privacy Policy.
             </Typography.Paragraph>

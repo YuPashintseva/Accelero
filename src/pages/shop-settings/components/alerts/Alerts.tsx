@@ -14,6 +14,7 @@ import {
 import type { AlertsProps } from './types';
 import { AlertsTable } from './AlertsTable';
 import { useAlertsData } from './hooks/useAlertsData';
+import styles from './Alerts.module.scss';
 
 export const Alerts = memo(function Alerts({
   shopId,
@@ -129,13 +130,13 @@ export const Alerts = memo(function Alerts({
 
   return (
     <div>
-      <Card title={t('settings.tabs.alerts.form.title')} style={{ marginBottom: 16 }}>
+      <Card title={t('settings.tabs.alerts.form.title')} className={styles.formCard}>
         {!shopId ? (
           <AntAlert
             type="warning"
             showIcon
             message={t('settings.tabs.alerts.form.noShop')}
-            style={{ marginBottom: 12 }}
+            className={styles.mb12}
           />
         ) : null}
 
@@ -145,7 +146,7 @@ export const Alerts = memo(function Alerts({
             showIcon
             message="Products error"
             description={productsError}
-            style={{ marginBottom: 12 }}
+            className={styles.mb12}
           />
         ) : null}
 
@@ -155,7 +156,7 @@ export const Alerts = memo(function Alerts({
             showIcon
             message="Error"
             description={submitError}
-            style={{ marginBottom: 12 }}
+            className={styles.mb12}
           />
         ) : null}
 
@@ -178,7 +179,7 @@ export const Alerts = memo(function Alerts({
               <InputNumber
                 min={1}
                 step={1}
-                style={{ width: '100%' }}
+                className={styles.fullWidth}
                 placeholder={String(t('settings.tabs.alerts.form.stockLowMinPlaceholder'))}
                 value={stockLowMin === '' ? null : Number(stockLowMin)}
                 onChange={(v) => setStockLowMin(v == null ? '' : String(v))}
@@ -189,16 +190,16 @@ export const Alerts = memo(function Alerts({
 
           {alertType === 'price_drop' ? (
             <Card size="small" title={t('settings.tabs.alerts.form.priceDropLabel')}>
-              <div style={{ marginBottom: 8, color: '#64748b' }}>
+              <div className={styles.hintText}>
                 {t('settings.tabs.alerts.form.priceDropHint')}
               </div>
               <Flex gap={12} wrap>
-                <div style={{ flex: 1, minWidth: 220 }}>
+                <div className={styles.flexField}>
                   <Form.Item label={t('settings.tabs.alerts.form.priceDropMinAmountLabel')}>
                     <InputNumber
                       min={0}
                       step={0.01}
-                      style={{ width: '100%' }}
+                      className={styles.fullWidth}
                       placeholder={String(
                         t('settings.tabs.alerts.form.priceDropMinAmountPlaceholder')
                       )}
@@ -208,12 +209,12 @@ export const Alerts = memo(function Alerts({
                     />
                   </Form.Item>
                 </div>
-                <div style={{ flex: 1, minWidth: 220 }}>
+                <div className={styles.flexField}>
                   <Form.Item label={t('settings.tabs.alerts.form.priceDropMinPercentLabel')}>
                     <InputNumber
                       min={0}
                       step={0.01}
-                      style={{ width: '100%' }}
+                      className={styles.fullWidth}
                       placeholder={String(
                         t('settings.tabs.alerts.form.priceDropMinPercentPlaceholder')
                       )}
@@ -245,7 +246,7 @@ export const Alerts = memo(function Alerts({
               disabled={formDisabled}
               options={products.map((p) => ({ value: p.id, label: p.title }))}
             />
-            <div style={{ marginTop: 6, color: '#64748b', fontSize: 12 }}>
+            <div className={styles.productsHint}>
               {t('settings.tabs.alerts.form.productsHint')}
             </div>
           </Form.Item>

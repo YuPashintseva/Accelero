@@ -4,6 +4,7 @@ import { Alert, Button, Flex, Form, Input, Layout, Typography } from 'antd';
 import { register_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
+import styles from './RegistrationPage.module.scss';
 
 export function RegistrationPage() {
   const navigate = useNavigate();
@@ -27,9 +28,9 @@ export function RegistrationPage() {
   };
 
   return (
-    <Layout style={{ minHeight: '100vh', background: '#f8fafc' }}>
-      <Layout.Content style={{ padding: 24 }}>
-        <Flex align="center" justify="center" style={{ minHeight: 'calc(100vh - 48px)' }}>
+    <Layout className={styles.layout}>
+      <Layout.Content className={styles.content}>
+        <Flex align="center" justify="center" className={styles.center}>
           <AuthCard
             logoSrc={rocket}
             brand="Sale Help"
@@ -42,7 +43,7 @@ export function RegistrationPage() {
                 showIcon
                 message="Registration failed"
                 description={error}
-                style={{ marginBottom: 16 }}
+                className={styles.errorAlert}
               />
             ) : null}
 
@@ -80,7 +81,7 @@ export function RegistrationPage() {
 
             <Typography.Paragraph
               type="secondary"
-              style={{ marginTop: 16, marginBottom: 0, textAlign: 'center', fontSize: 12 }}
+              className={styles.footerText}
             >
               By continuing, you agree to our Terms &amp; Privacy Policy.
             </Typography.Paragraph>

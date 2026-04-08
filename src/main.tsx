@@ -7,7 +7,7 @@ import { router } from './app/router';
 import { CLIENT_ID } from './globals';
 import './shared/i18n';
 import 'antd/dist/reset.css';
-import './index.css';
+import './index.scss';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <GoogleOAuthProvider clientId={CLIENT_ID}>

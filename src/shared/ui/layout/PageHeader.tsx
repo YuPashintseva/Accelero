@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Typography } from 'antd';
+import styles from './PageHeader.module.scss';
 
 type Props = {
   title: ReactNode;
@@ -9,22 +10,14 @@ type Props = {
 
 export function PageHeader({ title, subtitle, extra }: Props) {
   return (
-    <div style={{ marginBottom: 18, marginTop: 6 }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: 16,
-          flexWrap: 'wrap',
-        }}
-      >
+    <div className={styles.wrap}>
+      <div className={styles.row}>
         <div>
-          <Typography.Title level={2} style={{ margin: 0 }}>
+          <Typography.Title level={2} className={styles.title}>
             {title}
           </Typography.Title>
           {subtitle ? (
-            <Typography.Paragraph type="secondary" style={{ margin: '6px 0 0' }}>
+            <Typography.Paragraph type="secondary" className={styles.subtitle}>
               {subtitle}
             </Typography.Paragraph>
           ) : null}

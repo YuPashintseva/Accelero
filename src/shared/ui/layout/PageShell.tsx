@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Layout } from 'antd';
 import { Header } from '../../../components/header/Header';
 import { Container } from '../../../components/ui/container';
+import styles from './PageShell.module.scss';
 
 type Props = {
   children: ReactNode;
@@ -9,7 +10,7 @@ type Props = {
 
 export function PageShell({ children }: Props) {
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout className={styles.layout}>
       <Header />
       <Layout.Content className="app-page">
         <Container>{children}</Container>

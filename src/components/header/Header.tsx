@@ -21,6 +21,7 @@ import {
   Typography,
 } from 'antd';
 import { LogoutOutlined, MenuOutlined, SettingOutlined } from '@ant-design/icons';
+import styles from './Header.module.scss';
 
 export function Header() {
   const { t } = useTranslation('common');
@@ -89,24 +90,13 @@ export function Header() {
 
   return (
     <Layout.Header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        padding: 0,
-        background: 'rgba(255,255,255,0.86)',
-        backdropFilter: 'blur(10px)',
-        borderBottom: '1px solid #e5e7eb',
-      }}
+      className={styles.header}
     >
       <Container>
-        <Flex align="center" justify="space-between" style={{ height: 64 }}>
-          <a
-            href="/"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}
-          >
+        <Flex align="center" justify="space-between" className={styles.row}>
+          <a href="/" className={styles.brandLink}>
             <img src={rocket} width={28} height={28} alt="Accellero" />
-            <Typography.Text strong style={{ fontSize: 16, color: '#0f172a' }}>
+            <Typography.Text strong className={styles.brandText}>
               Accellero
             </Typography.Text>
           </a>
@@ -155,7 +145,7 @@ export function Header() {
                         src={user?.picture || avatar}
                         alt="avatar"
                       />
-                      <span style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <span className={styles.userName}>
                         {user.name}
                       </span>
                     </Space>
@@ -180,12 +170,12 @@ export function Header() {
         onClose={() => setMobileOpen(false)}
       >
         <div>
-          <Space direction="vertical" style={{ width: '100%' }} size={4}>
+          <Space direction="vertical" className={styles.fullWidth} size={4}>
             {navMenuItems.map((item) => (
               <Button
                 key={String(item.key)}
                 type="text"
-                style={{ textAlign: 'left' }}
+                className={styles.menuItemButton}
                 block
                 onClick={() => item.onClick?.()}
               >
@@ -194,9 +184,9 @@ export function Header() {
             ))}
           </Space>
         </div>
-        <div style={{ marginTop: 16 }}>
+        <div className={styles.drawerActions}>
           {!user ? (
-            <Space direction="vertical" style={{ width: '100%' }}>
+            <Space direction="vertical" className={styles.fullWidth}>
               <Button block onClick={() => navigate('/login')}>
                 {t('header.signin')}
               </Button>
@@ -205,7 +195,7 @@ export function Header() {
               </Button>
             </Space>
           ) : (
-            <Space direction="vertical" style={{ width: '100%' }}>
+            <Space direction="vertical" className={styles.fullWidth}>
               <Button
                 icon={<SettingOutlined />}
                 block
