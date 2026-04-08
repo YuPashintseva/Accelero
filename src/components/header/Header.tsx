@@ -11,6 +11,7 @@ import { Container } from '../ui/container';
 import { clearToken, getGoogleUser } from '../../shared/auth';
 import { getNavLinks } from './functions';
 import { Icon } from '../../shared/ui/icon';
+import { logout_user } from '../../api/api';
 import { styles } from './styles';
 
 function useEscapeToClose(setOpen: (v: boolean) => void) {
@@ -53,11 +54,19 @@ export function Header() {
     localStorage.setItem('language', lang);
   };
 
-  const handleLogout = () => {
-    googleLogout();
-    clearToken();
-    setUser(null);
-    navigate('/login', { replace: true });
+  const handleLogout = async () => {
+    try {
+      await logout_user();
+    } catch (e) {
+      const message = e instanceof Error ? e.message : t('errors.unknown');
+      console.log(message);
+    } finally {
+      googleLogout();
+      clearToken();
+      setUser(null);
+      setProfileOpen(false);
+      navigate('/login', { replace: true });
+    }
   };
 
   return (

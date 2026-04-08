@@ -31,3 +31,18 @@ export async function login_user(email: string, password: string) {
   }
   return data;
 }
+
+export async function logout_user() {
+  const res = await fetch(`${API_ROUTE}v1/auth/logout`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw {
+      status: res.status,
+      message: data?.error || 'Request failed',
+    };
+  }
+  return data;
+}

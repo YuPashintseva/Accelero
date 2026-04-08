@@ -19,10 +19,10 @@ export const styles = {
   footerText: 'mt-6 text-center text-xs text-slate-400',
 
   form: 'mt-6 flex flex-col gap-4',
-  inputGroup: 'flex flex-col gap-1',
+  inputGroup: 'flex w-full min-w-0 flex-col gap-1',
   label: 'text-sm font-medium text-slate-700',
   input:
-    'rounded-xl border border-slate-200 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500',
+    'w-full min-w-0 rounded-xl border border-slate-200 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500',
   submitBtn:
     'mt-2 w-full rounded-xl bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition',
   errorText:
