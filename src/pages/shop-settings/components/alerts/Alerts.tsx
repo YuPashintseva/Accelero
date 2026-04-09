@@ -1,10 +1,14 @@
 import { useTranslation } from 'react-i18next';
+import { memo, useEffect, useState } from 'react';
 import {
-  memo,
-  useEffect,
-  useState,
-} from 'react';
-import { Alert as AntAlert, Button, Card, Flex, Form, InputNumber, Select } from 'antd';
+  Alert as AntAlert,
+  Button,
+  Card,
+  Flex,
+  Form,
+  InputNumber,
+  Select,
+} from 'antd';
 import { createAlert } from '../../services';
 import {
   ALERT_TYPES,
@@ -12,7 +16,7 @@ import {
   type CreateAlertPayload,
 } from '../../types';
 import type { AlertsProps } from './types';
-import { AlertsTable } from './AlertsTable';
+import { AlertsTable } from '../alertsTable';
 import { useAlertsData } from './hooks/useAlertsData';
 import styles from './Alerts.module.scss';
 
@@ -33,8 +37,12 @@ export const Alerts = memo(function Alerts({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const { page, setPage, state: alertsState, resetToFirstPageAndReload } =
-    useAlertsData(shopId);
+  const {
+    page,
+    setPage,
+    state: alertsState,
+    resetToFirstPageAndReload,
+  } = useAlertsData(shopId);
 
   useEffect(() => {
     if (alertType !== 'stock_low') {
@@ -50,7 +58,8 @@ export const Alerts = memo(function Alerts({
 
   const formDisabled = !shopId || productsLoading;
   const isStockLowValid =
-    alertType !== 'stock_low' || (Number(stockLowMin) >= 1 && stockLowMin !== '');
+    alertType !== 'stock_low' ||
+    (Number(stockLowMin) >= 1 && stockLowMin !== '');
   const isPriceDropValid =
     alertType !== 'price_drop' ||
     (Number(priceDropMinAmount) > 0 && priceDropMinAmount !== '') ||
@@ -85,8 +94,8 @@ export const Alerts = memo(function Alerts({
         ...(isAllProducts
           ? {}
           : selectedIDs.length === 1
-            ? { productId: selectedIDs[0]! }
-            : { productId: selectedIDs }),
+          ? { productId: selectedIDs[0]! }
+          : { productId: selectedIDs }),
       };
 
       if (alertType === 'stock_low') {
@@ -128,14 +137,16 @@ export const Alerts = memo(function Alerts({
     }
   }
 
+  const ALERTS_FORM = 'settings.tabs.alerts.form';
+
   return (
     <div>
-      <Card title={t('settings.tabs.alerts.form.title')} className={styles.formCard}>
+      <Card title={t(`${ALERTS_FORM}.title`)} className={styles.formCard}>
         {!shopId ? (
           <AntAlert
             type="warning"
             showIcon
-            message={t('settings.tabs.alerts.form.noShop')}
+            message={t(`${ALERTS_FORM}.noShop`)}
             className={styles.mb12}
           />
         ) : null}
@@ -161,26 +172,32 @@ export const Alerts = memo(function Alerts({
         ) : null}
 
         <Form layout="vertical" onFinish={() => void handleSubmit()}>
-          <Form.Item label={t('settings.tabs.alerts.form.alertTypeLabel')}>
+          <Form.Item
+            name="alertType"
+            label={t(`${ALERTS_FORM}.alertTypeLabel`)}
+          >
             <Select
-              placeholder={String(t('settings.tabs.alerts.form.alertTypePlaceholder'))}
+              placeholder={String(t(`${ALERTS_FORM}.alertTypePlaceholder`))}
               value={alertType || undefined}
               onChange={(v) => setAlertType((v || '') as AlertType | '')}
               disabled={formDisabled}
               options={ALERT_TYPES.map((key) => ({
                 value: key,
-                label: t(`settings.tabs.alerts.form.alertTypes.${key}`),
+                label: t(`${ALERTS_FORM}.alertTypes.${key}`),
               }))}
             />
           </Form.Item>
 
           {alertType === 'stock_low' ? (
-            <Form.Item label={t('settings.tabs.alerts.form.stockLowMinLabel')}>
+            <Form.Item
+              name="stockLowMin"
+              label={t(`${ALERTS_FORM}.stockLowMinLabel`)}
+            >
               <InputNumber
                 min={1}
                 step={1}
                 className={styles.fullWidth}
-                placeholder={String(t('settings.tabs.alerts.form.stockLowMinPlaceholder'))}
+                placeholder={String(t(`${ALERTS_FORM}.stockLowMinPlaceholder`))}
                 value={stockLowMin === '' ? null : Number(stockLowMin)}
                 onChange={(v) => setStockLowMin(v == null ? '' : String(v))}
                 disabled={formDisabled}
@@ -189,37 +206,55 @@ export const Alerts = memo(function Alerts({
           ) : null}
 
           {alertType === 'price_drop' ? (
-            <Card size="small" title={t('settings.tabs.alerts.form.priceDropLabel')}>
+            <Card size="small" title={t(`${ALERTS_FORM}.priceDropLabel`)}>
               <div className={styles.hintText}>
-                {t('settings.tabs.alerts.form.priceDropHint')}
+                {t(`${ALERTS_FORM}.priceDropHint`)}
               </div>
               <Flex gap={12} wrap>
                 <div className={styles.flexField}>
-                  <Form.Item label={t('settings.tabs.alerts.form.priceDropMinAmountLabel')}>
+                  <Form.Item
+                    name="priceDropMinAmount"
+                    label={t(`${ALERTS_FORM}.priceDropMinAmountLabel`)}
+                  >
                     <InputNumber
                       min={0}
                       step={0.01}
                       className={styles.fullWidth}
                       placeholder={String(
-                        t('settings.tabs.alerts.form.priceDropMinAmountPlaceholder')
+                        t(`${ALERTS_FORM}.priceDropMinAmountPlaceholder`)
                       )}
-                      value={priceDropMinAmount === '' ? null : Number(priceDropMinAmount)}
-                      onChange={(v) => setPriceDropMinAmount(v == null ? '' : String(v))}
+                      value={
+                        priceDropMinAmount === ''
+                          ? null
+                          : Number(priceDropMinAmount)
+                      }
+                      onChange={(v) =>
+                        setPriceDropMinAmount(v == null ? '' : String(v))
+                      }
                       disabled={formDisabled}
                     />
                   </Form.Item>
                 </div>
                 <div className={styles.flexField}>
-                  <Form.Item label={t('settings.tabs.alerts.form.priceDropMinPercentLabel')}>
+                  <Form.Item
+                    name="priceDropMinPercent"
+                    label={t(`${ALERTS_FORM}.priceDropMinPercentLabel`)}
+                  >
                     <InputNumber
                       min={0}
                       step={0.01}
                       className={styles.fullWidth}
                       placeholder={String(
-                        t('settings.tabs.alerts.form.priceDropMinPercentPlaceholder')
+                        t(`${ALERTS_FORM}.priceDropMinPercentPlaceholder`)
                       )}
-                      value={priceDropMinPercent === '' ? null : Number(priceDropMinPercent)}
-                      onChange={(v) => setPriceDropMinPercent(v == null ? '' : String(v))}
+                      value={
+                        priceDropMinPercent === ''
+                          ? null
+                          : Number(priceDropMinPercent)
+                      }
+                      onChange={(v) =>
+                        setPriceDropMinPercent(v == null ? '' : String(v))
+                      }
                       disabled={formDisabled}
                     />
                   </Form.Item>
@@ -228,13 +263,15 @@ export const Alerts = memo(function Alerts({
             </Card>
           ) : null}
 
-          <Form.Item label={t('settings.tabs.alerts.form.productsLabel')}>
+          <Form.Item label={t(`${ALERTS_FORM}.productsLabel`)}>
             <Select
               mode="multiple"
               value={selectedProductsValue}
               onChange={(values) => {
                 const next = new Set<number>(
-                  values.map((v) => (typeof v === 'number' ? v : Number(v))).filter(Number.isFinite)
+                  values
+                    .map((v) => (typeof v === 'number' ? v : Number(v)))
+                    .filter(Number.isFinite)
                 );
                 if (next.has(0)) {
                   setSelectedProductIDs(new Set([0]));
@@ -242,23 +279,26 @@ export const Alerts = memo(function Alerts({
                   setSelectedProductIDs(next);
                 }
               }}
-              placeholder={String(t('settings.tabs.alerts.form.productsSearchPlaceholder'))}
+              placeholder={String(
+                t(`${ALERTS_FORM}.productsSearchPlaceholder`)
+              )}
               disabled={formDisabled}
               options={products.map((p) => ({ value: p.id, label: p.title }))}
             />
             <div className={styles.productsHint}>
-              {t('settings.tabs.alerts.form.productsHint')}
+              {t(`${ALERTS_FORM}.productsHint`)}
             </div>
           </Form.Item>
-
-          <Button
-            type="primary"
-            htmlType="submit"
-            disabled={!canSubmit || isSubmitting}
-            loading={isSubmitting}
-          >
-            {t('settings.tabs.alerts.form.submit')}
-          </Button>
+          <div className={styles.buttonWrapper}>
+            <Button
+              type="primary"
+              htmlType="submit"
+              disabled={!canSubmit || isSubmitting}
+              loading={isSubmitting}
+            >
+              {t(`${ALERTS_FORM}.submit`)}
+            </Button>
+          </div>
         </Form>
       </Card>
 

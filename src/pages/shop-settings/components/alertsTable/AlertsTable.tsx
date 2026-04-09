@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { ALERTS_PAGE_SIZE } from '../../../../globals';
 import { Alert as AntAlert, Button, Card, Table, Tag } from 'antd';
 import type { Alert, Product } from '../../types';
-import type { AlertsDataState } from './types';
+import type { AlertsDataState } from '../alerts/types';
 import styles from './AlertsTable.module.scss';
 
 type Props = {
@@ -97,7 +97,8 @@ export function AlertsTable({ state, products, page, onPageChange }: Props) {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.type`),
             dataIndex: 'type',
             key: 'type',
-            render: (type: Alert['type']) => t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${type}`),
+            render: (type: Alert['type']) =>
+              t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${type}`),
           },
           {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.actions`),

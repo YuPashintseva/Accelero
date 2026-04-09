@@ -158,7 +158,11 @@ export function ShopsPage() {
 
       <Card
         title={t('form.title')}
-        extra={<Typography.Text type="secondary">{t('form.subtitle')}</Typography.Text>}
+        extra={
+          <Typography.Text type="secondary">
+            {t('form.subtitle')}
+          </Typography.Text>
+        }
       >
         {formError ? (
           <Alert
@@ -172,30 +176,30 @@ export function ShopsPage() {
 
         <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
           <Form.Item
+            name="shopToken"
             label={
               <Space size={6}>
                 <span>{t('form.apiToken.label')}</span>
-                <Tooltip title={t('form.apiToken.help')}>
-                  <Typography.Text type="secondary">(?)</Typography.Text>
-                </Tooltip>
+                <Tooltip title={t('form.apiToken.help')} />
               </Space>
             }
             rules={[{ required: true, message: t('form.required') }]}
           >
             <Input
               value={form.apiToken}
-              onChange={(e) => setForm((p) => ({ ...p, apiToken: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, apiToken: e.target.value }))
+              }
               placeholder={t('form.apiToken.placeholder')}
             />
           </Form.Item>
 
           <Form.Item
+            name="shopMarketPlace"
             label={
               <Space size={6}>
                 <span>{t('form.marketplace.label')}</span>
-                <Tooltip title={t('form.marketplace.help')}>
-                  <Typography.Text type="secondary">(?)</Typography.Text>
-                </Tooltip>
+                <Tooltip title={t('form.marketplace.help')} />
               </Space>
             }
             rules={[{ required: true, message: t('form.required') }]}
@@ -210,12 +214,11 @@ export function ShopsPage() {
           </Form.Item>
 
           <Form.Item
+            name="shopName"
             label={
               <Space size={6}>
                 <span>{t('form.name.label')}</span>
-                <Tooltip title={t('form.name.help')}>
-                  <Typography.Text type="secondary">(?)</Typography.Text>
-                </Tooltip>
+                <Tooltip title={t('form.name.help')} />
               </Space>
             }
             rules={[{ required: true, message: t('form.required') }]}
@@ -226,10 +229,11 @@ export function ShopsPage() {
               placeholder={t('form.name.placeholder')}
             />
           </Form.Item>
-
-          <Button type="primary" htmlType="submit" loading={submitting}>
-            {submitting ? t('form.submitting') : t('form.submit')}
-          </Button>
+          <div className={styles.buttonWrapper}>
+            <Button type="primary" htmlType="submit" loading={submitting}>
+              {submitting ? t('form.submitting') : t('form.submit')}
+            </Button>
+          </div>
         </Form>
       </Card>
     </PageShell>

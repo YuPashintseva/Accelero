@@ -24,7 +24,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             fontSize: 14,
             lineHeight: 1.5,
             fontFamily:
-              "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif",
+              "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
           },
           components: {
             Button: {
