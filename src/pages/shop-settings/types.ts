@@ -4,16 +4,17 @@ export type AlertType = (typeof ALERT_TYPES)[number];
 export type Alert = {
   id: number;
   shopId: number;
-  productId: number;
+  productId: number | number[] | null;
   productSizeId: number;
-  type: string;
+  type: AlertType | string;
   severity: string;
   status: string;
   message: string;
   payload: {
-    mode: string;
-    percent: number;
-  };
+    mode?: string;
+    percent?: number;
+    amount?: number;
+  } | null;
   scope: string;
   triggeredAt: string;
   resolvedAt: string;

@@ -78,3 +78,22 @@ export async function createAlert(
     }
   );
 }
+
+export async function updateAlert({
+  shopId,
+  alertId,
+  payload,
+}: {
+  shopId: number;
+  alertId: number;
+  payload: CreateAlertPayload;
+}): Promise<CreateAlertResponse> {
+  return await requestJson<CreateAlertResponse>(
+    `${API_ROUTE}v1/shops/${shopId}/alerts/${alertId}`,
+    {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload),
+    }
+  );
+}
