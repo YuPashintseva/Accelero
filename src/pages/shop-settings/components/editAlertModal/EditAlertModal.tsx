@@ -35,7 +35,7 @@ export function EditAlertModal({
       title={t(`${DEFAULT_TRANSLATE_TABLE}.modify`)}
       onCancel={onClose}
       footer={null}
-      destroyOnClose
+      destroyOnHidden
     >
       <AlertForm
         shopId={shopId}

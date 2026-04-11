@@ -185,9 +185,12 @@ export function AlertsTable({
         onOk={async () => {
           if (!shopId || !selectedAlertToDelete?.id) return;
           await deleteAlert({
-            shopId: shopId,
-            alertId: selectedAlertToDelete?.id,
+            shopId,
+            alertId: selectedAlertToDelete.id,
           });
+          await onUpdated();
+          setDeleteAlertModalOpen(false);
+          setSelectedAlertToDelete(null);
         }}
         mainContent={
           <div>{t(`${DEFAULT_TRANSLATE_TABLE}.deleteAlertConfirmation`)}</div>
