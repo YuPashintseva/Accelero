@@ -27,8 +27,11 @@
           },
           "type": "Type",
           "actions": "Actions",
+          "deleteAlert": "Delete this alert",
+          "modifyAlert": "Modify this alert",
           "modify": "Modify",
-          "allProducts": "All Products"
+          "allProducts": "All Products",
+          "deleteAlertConfirmation": "Are you sure you want to delete this alert?"
         },
         "pagination": {
           "pageOf": "Page {{page}} of {{totalPages}}",

@@ -15,7 +15,7 @@ export async function fetchShopAlerts({
   limit,
   offset,
 }: {
-  shopId: string;
+  shopId: number;
   limit: number;
   offset: number;
 }): Promise<AlertsApiResponse> {
@@ -42,14 +42,22 @@ export async function fetchShopAlerts({
     }
   );
 
-  const obj = data as { alerts?: unknown; limit?: unknown; offset?: unknown; total?: unknown } | null;
-  const alerts: Alert[] = Array.isArray(obj?.alerts) ? (obj?.alerts as Alert[]) : [];
+  const obj = data as {
+    alerts?: unknown;
+    limit?: unknown;
+    offset?: unknown;
+    total?: unknown;
+  } | null;
+  const alerts: Alert[] = Array.isArray(obj?.alerts)
+    ? (obj?.alerts as Alert[])
+    : [];
 
   return {
     alerts,
     limit: typeof obj?.limit === 'number' ? (obj.limit as number) : limit,
     offset: typeof obj?.offset === 'number' ? (obj.offset as number) : offset,
-    total: typeof obj?.total === 'number' ? (obj.total as number) : alerts.length,
+    total:
+      typeof obj?.total === 'number' ? (obj.total as number) : alerts.length,
   };
 }
 
@@ -91,9 +99,25 @@ export async function updateAlert({
   return await requestJson<CreateAlertResponse>(
     `${API_ROUTE}v1/shops/${shopId}/alerts/${alertId}`,
     {
-      method: 'PATCH',
+      method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(payload),
+    }
+  );
+}
+
+export async function deleteAlert({
+  shopId,
+  alertId,
+}: {
+  shopId: number;
+  alertId: number;
+}): Promise<CreateAlertResponse> {
+  return await requestJson<CreateAlertResponse>(
+    `${API_ROUTE}v1/shops/${shopId}/alerts/${alertId}`,
+    {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
     }
   );
 }

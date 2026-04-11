@@ -7,7 +7,7 @@ import { AlertForm, getInitialAlertFormValues } from '../alerts/AlertForm';
 type Props = {
   open: boolean;
   alert: Alert | null;
-  shopId?: string;
+  shopId: number;
   products: Product[];
   productsLoading: boolean;
   productsError: string | null;

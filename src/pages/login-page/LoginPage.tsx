@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import { Alert, Button, Divider, Flex, Form, Input, Layout, Typography } from 'antd';
+import {
+  Alert,
+  Button,
+  Divider,
+  Flex,
+  Form,
+  Input,
+  Layout,
+  Typography,
+} from 'antd';
 import { login_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
@@ -38,7 +47,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
         <Flex align="center" justify="center" className={styles.center}>
           <AuthCard
             logoSrc={rocket}
-            brand="Sale Help"
+            brand="Accellero"
             title="Sign in"
             subtitle="Sign in to continue"
           >
@@ -52,7 +61,11 @@ export function LoginPage({ onGoogleSuccess }: Props) {
               />
             ) : null}
 
-            <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+            <Form
+              layout="vertical"
+              onFinish={handleSubmit}
+              requiredMark="optional"
+            >
               <Form.Item
                 name="email"
                 label="Email"
@@ -61,13 +74,19 @@ export function LoginPage({ onGoogleSuccess }: Props) {
                   { type: 'email', message: 'Please enter a valid email' },
                 ]}
               >
-                <Input size="large" placeholder="name@company.com" autoComplete="email" />
+                <Input
+                  size="large"
+                  placeholder="name@company.com"
+                  autoComplete="email"
+                />
               </Form.Item>
 
               <Form.Item
                 name="password"
                 label="Password"
-                rules={[{ required: true, message: 'Please enter your password' }]}
+                rules={[
+                  { required: true, message: 'Please enter your password' },
+                ]}
               >
                 <Input.Password
                   size="large"
@@ -76,7 +95,13 @@ export function LoginPage({ onGoogleSuccess }: Props) {
                 />
               </Form.Item>
 
-              <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                block
+                loading={submitting}
+              >
                 Sign in
               </Button>
             </Form>

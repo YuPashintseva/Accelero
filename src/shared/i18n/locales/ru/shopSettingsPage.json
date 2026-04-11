@@ -28,7 +28,10 @@
           "type": "Тип",
           "modify": "Изменить",
           "actions": "Действия",
-          "allProducts": "Все продукты"
+          "deleteAlert": "Удалить этот алерт",
+          "modifyAlert": "Редактировать этот алерт",
+          "allProducts": "Все продукты",
+          "deleteAlertConfirmation": "Вы уверены, что хотите удалить этот алерт?"
         },
         "pagination": {
           "pageOf": "Страница {{page}} из {{totalPages}}",

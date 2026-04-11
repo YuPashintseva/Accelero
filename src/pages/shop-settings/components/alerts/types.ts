@@ -1,7 +1,7 @@
 import type { Product, Alert } from '../../types';
 
 export type AlertsProps = {
-  shopId?: string;
+  shopId: number;
   products: Product[];
   productsLoading: boolean;
   productsError: string | null;

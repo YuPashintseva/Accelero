@@ -129,7 +129,7 @@ export function buildAlertPayloadFromForm(
 }
 
 type Props = {
-  shopId?: string;
+  shopId?: number;
   products: Product[];
   productsLoading: boolean;
   productsError: string | null;
@@ -165,8 +165,6 @@ export function AlertForm({
     };
   }, [initialValues]);
 
-  console.log('formInitialValues', formInitialValues);
-
   const alertType = Form.useWatch('alertType', form);
   const productIds = Form.useWatch('productIds', form);
   const stockLowMin = Form.useWatch('stockLowMin', form);
@@ -174,10 +172,10 @@ export function AlertForm({
   const priceDropMinPercent = Form.useWatch('priceDropMinPercent', form);
 
   useEffect(() => {
-    if (alertType !== 'stock_low') {
+    if (alertType != null && alertType !== 'stock_low') {
       form.setFieldValue('stockLowMin', null);
     }
-    if (alertType !== 'price_drop') {
+    if (alertType != null && alertType !== 'price_drop') {
       form.setFieldValue('priceDropMinAmount', null);
       form.setFieldValue('priceDropMinPercent', null);
     }

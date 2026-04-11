@@ -1,10 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { useMemo, useState } from 'react';
 import { ALERTS_PAGE_SIZE } from '../../../../globals';
-import { Alert as AntAlert, Button, Card, Table, Tag } from 'antd';
+import { Alert as AntAlert, Button, Card, Table, Tag, Tooltip } from 'antd';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import type { Alert, Product } from '../../types';
 import type { AlertsDataState } from '../alerts/types';
-import { EditAlertModal } from '../editAlertModal/editAlertModal';
+import { EditAlertModal } from '../editAlertModal/EditAlertModal';
+import { ConfirmationModal } from '../confirmationModal';
+import { deleteAlert } from '../../services';
+
 import styles from './AlertsTable.module.scss';
 
 type Props = {
@@ -12,7 +16,7 @@ type Props = {
   products: Product[];
   page: number;
   onPageChange: (page: number) => void;
-  shopId?: string;
+  shopId: number;
   productsLoading: boolean;
   productsError: string | null;
   onUpdated: () => Promise<void> | void;
@@ -34,7 +38,10 @@ export function AlertsTable({
   const DEFAULT_TRANSLATE_TABLE = `${DEFAULT_TRANSLATE}.table`;
 
   const [editOpen, setEditOpen] = useState(false);
+  const [deleteAlertModalOpen, setDeleteAlertModalOpen] = useState(false);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const [selectedAlertToDelete, setSelectedAlertToDelete] =
+    useState<Alert | null>(null);
 
   const productsByID = useMemo(() => {
     return new Map(products.map((p) => [p.id, p] as const));
@@ -122,14 +129,30 @@ export function AlertsTable({
             key: 'actions',
             align: 'right',
             render: (_: unknown, alert) => (
-              <Button
-                onClick={() => {
-                  setSelectedAlert(alert);
-                  setEditOpen(true);
-                }}
-              >
-                {t(`${DEFAULT_TRANSLATE_TABLE}.modify`)}
-              </Button>
+              <div>
+                <Tooltip title={t(`${DEFAULT_TRANSLATE_TABLE}.modifyAlert`)}>
+                  <Button
+                    type="text"
+                    shape="circle"
+                    icon={<EditOutlined />}
+                    onClick={() => {
+                      setSelectedAlert(alert);
+                      setEditOpen(true);
+                    }}
+                  />
+                </Tooltip>
+                <Tooltip title={t(`${DEFAULT_TRANSLATE_TABLE}.deleteAlert`)}>
+                  <Button
+                    type="text"
+                    shape="circle"
+                    icon={<DeleteOutlined />}
+                    onClick={() => {
+                      setSelectedAlertToDelete(alert);
+                      setDeleteAlertModalOpen(true);
+                    }}
+                  />
+                </Tooltip>
+              </div>
             ),
           },
         ]}
@@ -151,6 +174,24 @@ export function AlertsTable({
           setSelectedAlert(null);
           await onUpdated();
         }}
+      />
+
+      <ConfirmationModal
+        open={deleteAlertModalOpen}
+        onClose={() => {
+          setDeleteAlertModalOpen(false);
+          setSelectedAlertToDelete(null);
+        }}
+        onOk={async () => {
+          if (!shopId || !selectedAlertToDelete?.id) return;
+          await deleteAlert({
+            shopId: shopId,
+            alertId: selectedAlertToDelete?.id,
+          });
+        }}
+        mainContent={
+          <div>{t(`${DEFAULT_TRANSLATE_TABLE}.deleteAlertConfirmation`)}</div>
+        }
       />
     </Card>
   );

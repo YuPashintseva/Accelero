@@ -3,7 +3,7 @@ import { ALERTS_PAGE_SIZE } from '../../../../../globals';
 import { fetchShopAlerts } from '../../../services';
 import type { AlertsDataState } from '../types';
 
-export function useAlertsData(shopId: string | undefined) {
+export function useAlertsData(shopId: number | undefined) {
   const [page, setPage] = useState(0);
   const [state, setState] = useState<AlertsDataState>({
     loading: true,
@@ -66,4 +66,3 @@ export function useAlertsData(shopId: string | undefined) {
     resetToFirstPageAndReload,
   };
 }
-

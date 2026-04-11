@@ -33,9 +33,9 @@ export function RegistrationPage() {
         <Flex align="center" justify="center" className={styles.center}>
           <AuthCard
             logoSrc={rocket}
-            brand="Sale Help"
+            brand="Accellero"
             title="Create account"
-            subtitle="Start using Sale Help in minutes"
+            subtitle="Start using Accellero in minutes"
           >
             {error ? (
               <Alert
@@ -47,7 +47,11 @@ export function RegistrationPage() {
               />
             ) : null}
 
-            <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
+            <Form
+              layout="vertical"
+              onFinish={handleSubmit}
+              requiredMark="optional"
+            >
               <Form.Item
                 name="email"
                 label="Email"
@@ -56,7 +60,11 @@ export function RegistrationPage() {
                   { type: 'email', message: 'Please enter a valid email' },
                 ]}
               >
-                <Input size="large" placeholder="name@company.com" autoComplete="email" />
+                <Input
+                  size="large"
+                  placeholder="name@company.com"
+                  autoComplete="email"
+                />
               </Form.Item>
 
               <Form.Item
@@ -74,7 +82,13 @@ export function RegistrationPage() {
                 />
               </Form.Item>
 
-              <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
+              <Button
+                type="primary"
+                htmlType="submit"
+                size="large"
+                block
+                loading={submitting}
+              >
                 Create account
               </Button>
             </Form>
