@@ -3,6 +3,7 @@ import { googleLogout } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../shared/i18n';
+import { isUserAuthorized } from '../../shared/auth';
 import rocket from '../../assets/rocket.gif';
 import avatar from '../../assets/avatar.png';
 import { Container } from '../ui/container';
@@ -20,12 +21,16 @@ import {
   Space,
   Typography,
 } from 'antd';
-import { LogoutOutlined, MenuOutlined, SettingOutlined } from '@ant-design/icons';
+import {
+  LogoutOutlined,
+  MenuOutlined,
+  SettingOutlined,
+} from '@ant-design/icons';
 import styles from './Header.module.scss';
 
 export function Header() {
   const { t } = useTranslation('common');
-  const navLinks = getNavLinks(t);
+  const navLinks = getNavLinks(t, isUserAuthorized());
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -75,23 +80,36 @@ export function Header() {
     [handleLogout, navigate, t]
   );
 
+  const handleNavClick = useCallback(
+    (href: string) => {
+      setMobileOpen(false);
+
+      if (href.startsWith('#')) {
+        navigate({ pathname: '/', hash: href });
+        return;
+      }
+
+      const path = href.startsWith('/') ? href : `/${href}`;
+      const url = `${window.location.origin}${path}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    },
+    [navigate]
+  );
+
   const navMenuItems = useMemo(
     () =>
       navLinks.map((l) => ({
         key: l.href,
         label: l.label,
         onClick: () => {
-          setMobileOpen(false);
-          navigate({ pathname: '/', hash: l.href });
+          handleNavClick(l.href);
         },
       })),
-    [navLinks, navigate]
+    [handleNavClick, navLinks]
   );
 
   return (
-    <Layout.Header
-      className={styles.header}
-    >
+    <Layout.Header className={styles.header}>
       <Container>
         <Flex align="center" justify="space-between" className={styles.row}>
           <a href="/" className={styles.brandLink}>
@@ -107,7 +125,7 @@ export function Header() {
                 <Button
                   key={l.href}
                   type="text"
-                  onClick={() => navigate({ pathname: '/', hash: l.href })}
+                  onClick={() => handleNavClick(l.href)}
                 >
                   {l.label}
                 </Button>
@@ -149,9 +167,7 @@ export function Header() {
                         src={user?.picture || avatar}
                         alt="avatar"
                       />
-                      <span className={styles.userName}>
-                        {user.name}
-                      </span>
+                      <span className={styles.userName}>{user.name}</span>
                     </Space>
                   </Button>
                 </Dropdown>
@@ -194,7 +210,11 @@ export function Header() {
               <Button block onClick={() => navigate('/login')}>
                 {t('header.signin')}
               </Button>
-              <Button type="primary" block onClick={() => navigate('/register')}>
+              <Button
+                type="primary"
+                block
+                onClick={() => navigate('/register')}
+              >
                 {t('header.signup')}
               </Button>
             </Space>

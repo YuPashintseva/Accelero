@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom';
-//import { RequireAuth } from './requireAuth';
+import { RequireAuth } from './requireAuth';
 import { MainPage } from '../pages';
 import {
   NotFoundPage,
@@ -21,23 +21,31 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
-    element: (
-      // <RequireAuth>
-      <MainPage />
-      // </RequireAuth>
-    ),
+    element: <MainPage />,
   },
   { path: '*', element: <NotFoundPage /> },
   {
     path: '/settings',
-    element: <SettingsPage />,
+    element: (
+      <RequireAuth>
+        <SettingsPage />
+      </RequireAuth>
+    ),
   },
   {
     path: '/shops',
-    element: <ShopsPage />,
+    element: (
+      <RequireAuth>
+        <ShopsPage />
+      </RequireAuth>
+    ),
   },
   {
     path: '/shops/:id',
-    element: <ShopSettingsPage />,
+    element: (
+      <RequireAuth>
+        <ShopSettingsPage />
+      </RequireAuth>
+    ),
   },
 ]);
