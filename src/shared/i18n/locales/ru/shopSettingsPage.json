@@ -67,6 +67,40 @@
           "noShop": "Выберите магазин для настройки алертов.",
           "listTitle": "Текущие алерты"
         }
+      },
+      "aiResponses": {
+        "title": "AI Ответы",
+        "empty": "AI ответы не найдены.",
+        "form": {
+          "title": "Создать AI ответ",
+          "brandNameLabel": "Бренд",
+          "brandNamePlaceholder": "например, Nike",
+          "customRulesLabel": "Пользовательские правила",
+          "customRulesPlaceholder": "Опишите пользовательские правила…",
+          "toneOfVoiceLabel": "Тон общения",
+          "toneOfVoicePlaceholder": "Выберите тон общения",
+          "tones": {
+            "standard": "Нейтральный",
+            "friendly": "Дружелюбный",
+            "official": "Официальный",
+            "empathic": "Эмпатичный",
+            "minimalist": "Минималистичный"
+          },
+          "isActiveLabel": "Активный",
+          "submit": "Отправить",
+          "noShop": "Выберите магазин для настройки AI ответов.",
+          "listTitle": "Текущие AI ответы"
+        },
+        "table": {
+          "brandName": "Бренд",
+          "customRules": "Пользовательские правила",
+          "toneOfVoice": "Тон общения",
+          "isActive": "Активный",
+          "isActiveValue": {
+            "active": "Да",
+            "inactive": "Нет"
+          }
+        }
       }
     }
   }

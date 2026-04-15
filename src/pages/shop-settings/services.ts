@@ -10,6 +10,23 @@ import type {
   CreateAlertResponse,
 } from './types';
 
+export type ShopAiSettings = {
+  brandName: string;
+  createdAt?: string;
+  customRules: string;
+  isActive: boolean;
+  shopId: number;
+  toneOfVoice: string;
+  updatedAt?: string;
+};
+
+export type UpsertShopAiSettingsPayload = {
+  brandName: string;
+  customRules: string;
+  isActive: boolean;
+  toneOfVoice: string;
+};
+
 export async function fetchShopAlerts({
   shopId,
   limit,
@@ -118,6 +135,54 @@ export async function deleteAlert({
     {
       method: 'DELETE',
       headers: getAuthHeaders(),
+    }
+  );
+}
+
+export async function fetchShopAiSettings(
+  shopId: number
+): Promise<ShopAiSettings | null> {
+  const res = await fetch(`${API_ROUTE}v1/shops/${shopId}/ai-settings`, {
+    method: 'GET',
+    headers: getAuthHeaders(),
+  });
+
+  if (res.status === 404) return null;
+
+  const rawBody = await res.text();
+  const data: unknown = rawBody ? JSON.parse(rawBody) : null;
+
+  if (!res.ok) {
+    const maybeObj = data as { error?: unknown; message?: unknown } | null;
+    const message =
+      (typeof maybeObj?.error === 'string' ? maybeObj.error : undefined) ||
+      (typeof maybeObj?.message === 'string' ? maybeObj.message : undefined) ||
+      'Request failed';
+    throw new Error(message);
+  }
+
+  const obj = data as Partial<ShopAiSettings> | null;
+  return {
+    brandName: typeof obj?.brandName === 'string' ? obj.brandName : '',
+    createdAt: typeof obj?.createdAt === 'string' ? obj.createdAt : undefined,
+    customRules: typeof obj?.customRules === 'string' ? obj.customRules : '',
+    isActive: typeof obj?.isActive === 'boolean' ? obj.isActive : true,
+    shopId: typeof obj?.shopId === 'number' ? obj.shopId : shopId,
+    toneOfVoice: typeof obj?.toneOfVoice === 'string' ? obj.toneOfVoice : '',
+    updatedAt: typeof obj?.updatedAt === 'string' ? obj.updatedAt : undefined,
+  };
+}
+
+export async function upsertShopAiSettings(
+  shopId: number,
+  payload: UpsertShopAiSettingsPayload
+): Promise<ShopAiSettings> {
+  return await requestJson<ShopAiSettings>(
+    `${API_ROUTE}v1/shops/${shopId}/ai-settings`,
+    {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload),
     }
   );
 }

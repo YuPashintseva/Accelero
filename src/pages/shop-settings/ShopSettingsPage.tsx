@@ -5,11 +5,12 @@ import { Card, Tabs } from 'antd';
 import { fetchProducts } from './services';
 import type { Product } from './types';
 import { Alerts } from './components/alerts/Alerts';
+import { AIResponses } from './components/aiResponses';
 import { ALL_SHOPS_ITEM } from '../../globals';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
 
-type TabKey = 'alerts'; // | 'security' | 'subscription';
+type TabKey = 'alerts' | 'aiResponses'; // | 'security' | 'subscription';
 
 export function ShopSettingsPage() {
   const { t } = useTranslation('shopSettingsPage');
@@ -69,7 +70,20 @@ export function ShopSettingsPage() {
               children: (
                 <Alerts
                   key={id ?? ''}
-                  shopId={id}
+                  shopId={Number(id)}
+                  products={productsList}
+                  productsLoading={isProductsLoading}
+                  productsError={errorProducts}
+                />
+              ),
+            },
+            {
+              key: 'aiResponses',
+              label: t('settings.tabs.aiResponses.title'),
+              children: (
+                <AIResponses
+                  key={id ?? ''}
+                  shopId={Number(id)}
                   products={productsList}
                   productsLoading={isProductsLoading}
                   productsError={errorProducts}

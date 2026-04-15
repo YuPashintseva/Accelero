@@ -67,6 +67,40 @@
           "noShop": "Select a shop to configure alerts.",
           "listTitle": "Existing alerts"
         }
+      },
+      "aiResponses": {
+        "title": "AI Responses",
+        "empty": "No AI responses found.",
+        "form": {
+          "title": "Create AI response",
+          "brandNameLabel": "Brand name",
+          "brandNamePlaceholder": "e.g. Nike",
+          "customRulesLabel": "Custom rules",
+          "customRulesPlaceholder": "Write your custom rules…",
+          "toneOfVoiceLabel": "Tone of voice",
+          "toneOfVoicePlaceholder": "Select tone of voice",
+          "tones": {
+            "standard": "Standard",
+            "friendly": "Friendly",
+            "official": "Official",
+            "empathic": "Empathic",
+            "minimalist": "Minimalist"
+          },
+          "isActiveLabel": "Active",
+          "submit": "Submit",
+          "noShop": "Select a shop to configure AI responses.",
+          "listTitle": "Existing AI responses"
+        },
+        "table": {
+          "brandName": "Brand name",
+          "customRules": "Custom rules",
+          "toneOfVoice": "Tone of voice",
+          "isActive": "Active",
+          "isActiveValue": {
+            "active": "Active",
+            "inactive": "Inactive"
+          }
+        }
       }
     }
   }
