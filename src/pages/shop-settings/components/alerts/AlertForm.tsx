@@ -11,122 +11,12 @@ import {
 } from 'antd';
 import {
   ALERT_TYPES,
-  type AlertType,
   type CreateAlertPayload,
   type Product,
 } from '../../types';
+import type { AlertFormValues } from './AlertForm.types';
+import { buildAlertPayloadFromForm } from './AlertForm.utils';
 import styles from './Alerts.module.scss';
-
-export type AlertFormValues = {
-  alertType?: AlertType;
-  stockLowMin?: number | null;
-  priceDropMinAmount?: number | null;
-  priceDropMinPercent?: number | null;
-  productIds?: number[];
-};
-
-export function getInitialAlertFormValues(params: {
-  type?: unknown;
-  productId?: unknown;
-  payload?: unknown;
-}): AlertFormValues {
-  const alertType =
-    params.type === 'stock_zero' ||
-    params.type === 'stock_low' ||
-    params.type === 'price_drop'
-      ? (params.type as AlertType)
-      : undefined;
-
-  const productIdRaw = params.productId;
-  const productIds: number[] =
-    productIdRaw == null
-      ? [0]
-      : Array.isArray(productIdRaw)
-      ? productIdRaw
-          .map((v) => (typeof v === 'number' ? v : Number(v)))
-          .filter((v) => Number.isFinite(v))
-      : [
-          typeof productIdRaw === 'number'
-            ? productIdRaw
-            : Number(productIdRaw),
-        ].filter((v) => Number.isFinite(v));
-
-  const payloadObj = (params.payload ?? null) as
-    | { amount?: unknown; percent?: unknown }
-    | null
-    | undefined;
-
-  const amount =
-    payloadObj && typeof payloadObj.amount === 'number' && payloadObj.amount > 0
-      ? payloadObj.amount
-      : null;
-  const percent =
-    payloadObj &&
-    typeof payloadObj.percent === 'number' &&
-    payloadObj.percent > 0
-      ? payloadObj.percent
-      : null;
-
-  return {
-    alertType,
-    stockLowMin: alertType === 'stock_low' ? amount : null,
-    priceDropMinAmount: alertType === 'price_drop' ? amount : null,
-    priceDropMinPercent: alertType === 'price_drop' ? percent : null,
-    productIds: productIds.length ? productIds : [0],
-  };
-}
-
-export function buildAlertPayloadFromForm(
-  values: AlertFormValues
-): CreateAlertPayload | null {
-  const {
-    alertType,
-    stockLowMin,
-    priceDropMinAmount,
-    priceDropMinPercent,
-    productIds,
-  } = values;
-
-  if (!alertType) return null;
-  if (!productIds || productIds.length === 0) return null;
-
-  const isAllProducts = productIds.includes(0);
-  const selectedIDs = productIds.filter((id) => id !== 0);
-
-  const payload: CreateAlertPayload = {
-    type: alertType,
-    ...(isAllProducts
-      ? {}
-      : selectedIDs.length === 1
-      ? { productId: selectedIDs[0]! }
-      : { productId: selectedIDs }),
-  };
-
-  if (alertType === 'stock_low') {
-    const amountNumber = typeof stockLowMin === 'number' ? stockLowMin : NaN;
-    if (!Number.isFinite(amountNumber) || amountNumber < 1) return null;
-    payload.payload = { amount: amountNumber, mode: 'any' };
-  }
-
-  if (alertType === 'price_drop') {
-    const amount =
-      typeof priceDropMinAmount === 'number' && priceDropMinAmount > 0
-        ? priceDropMinAmount
-        : undefined;
-    const percent =
-      typeof priceDropMinPercent === 'number' && priceDropMinPercent > 0
-        ? priceDropMinPercent
-        : undefined;
-    if (amount == null && percent == null) return null;
-    payload.payload = {
-      ...(amount != null ? { amount } : {}),
-      ...(percent != null ? { percent } : {}),
-      mode: 'any',
-    };
-  }
-
-  return payload;
-}
 
 type Props = {
   shopId?: number;
@@ -203,7 +93,7 @@ export function AlertForm({
 
     const shopIdNumber = Number(shopId);
     if (!Number.isFinite(shopIdNumber)) {
-      setSubmitError('Invalid shop id');
+      setSubmitError(t(`${ALERTS_FORM}.errors.invalidShopId`));
       return;
     }
 
@@ -217,7 +107,7 @@ export function AlertForm({
       await onSubmit(payloadOrNull, shopIdNumber);
       onAfterSubmit?.();
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : 'Error');
+      setSubmitError(e instanceof Error ? e.message : t(`${ALERTS_FORM}.errors.submitTitle`));
     } finally {
       setIsSubmitting(false);
     }
@@ -240,7 +130,7 @@ export function AlertForm({
         <AntAlert
           type="error"
           showIcon
-          message="Products error"
+          message={t(`${ALERTS_FORM}.errors.productsTitle`)}
           description={productsError}
           className={styles.mb12}
         />
@@ -250,7 +140,7 @@ export function AlertForm({
         <AntAlert
           type="error"
           showIcon
-          message="Error"
+          message={t(`${ALERTS_FORM}.errors.submitTitle`)}
           description={submitError}
           className={styles.mb12}
         />
@@ -286,7 +176,7 @@ export function AlertForm({
                 validator: async (_, value) => {
                   if (alertType !== 'stock_low') return;
                   if (typeof value === 'number' && value >= 1) return;
-                  throw new Error('Required');
+                  throw new Error(t(`${ALERTS_FORM}.validation.required`));
                 },
               },
             ]}
@@ -326,7 +216,7 @@ export function AlertForm({
                           typeof values.priceDropMinPercent === 'number' &&
                           values.priceDropMinPercent > 0;
                         if (hasAmount || hasPercent) return;
-                        throw new Error('Required');
+                        throw new Error(t(`${ALERTS_FORM}.validation.required`));
                       },
                     },
                   ]}
@@ -367,7 +257,7 @@ export function AlertForm({
                           typeof values.priceDropMinPercent === 'number' &&
                           values.priceDropMinPercent > 0;
                         if (hasAmount || hasPercent) return;
-                        throw new Error('Required');
+                        throw new Error(t(`${ALERTS_FORM}.validation.required`));
                       },
                     },
                   ]}
@@ -400,10 +290,10 @@ export function AlertForm({
         >
           <Select
             mode="multiple"
-            onChange={(values) => {
+            onChange={(values: Array<number | string>) => {
               const next = new Set<number>(
                 values
-                  .map((v: any) => (typeof v === 'number' ? v : Number(v)))
+                  .map((v) => (typeof v === 'number' ? v : Number(v)))
                   .filter(Number.isFinite)
               );
               if (next.has(0)) {

@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from 'antd';
 import type { Alert, Product } from '../../types';
 import { updateAlert } from '../../services';
-import { AlertForm, getInitialAlertFormValues } from '../alerts/AlertForm';
+import { AlertForm } from '../alerts/AlertForm';
+import { getInitialAlertFormValues } from '../alerts/AlertForm.utils';
 
 type Props = {
   open: boolean;

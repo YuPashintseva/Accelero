@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Alert, Button, Flex, Form, Input, Layout, Typography } from 'antd';
 import { register_user } from '../../api/api';
 import rocket from '../../assets/rocket.gif';
@@ -8,18 +9,28 @@ import styles from './RegistrationPage.module.scss';
 
 export function RegistrationPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation('auth');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (values: { email: string; password: string }) => {
+  const handleSubmit = async (values: {
+    email: string;
+    password: string;
+    confirmPassword: string;
+  }) => {
+    const { email, password, confirmPassword } = values;
+    if (password.trim() !== confirmPassword.trim()) {
+      setError(t('validation.passwordsNoMatch'));
+      return;
+    }
     try {
       setError(null);
       setSubmitting(true);
-      const data = await register_user(values.email, values.password);
+      const data = await register_user(email, password);
       localStorage.setItem('token', data.accessToken);
       navigate('/');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Error occurred';
+      const message = err instanceof Error ? err.message : t('errors.occurred');
       console.log(err);
       setError(message);
     } finally {
@@ -34,14 +45,14 @@ export function RegistrationPage() {
           <AuthCard
             logoSrc={rocket}
             brand="Accellero"
-            title="Create account"
-            subtitle="Start using Accellero in minutes"
+            title={t('register.title')}
+            subtitle={t('register.subtitle')}
           >
             {error ? (
               <Alert
                 type="error"
                 showIcon
-                message="Registration failed"
+                message={t('register.errorTitle')}
                 description={error}
                 className={styles.errorAlert}
               />
@@ -54,30 +65,44 @@ export function RegistrationPage() {
             >
               <Form.Item
                 name="email"
-                label="Email"
+                label={t('fields.email.label')}
                 rules={[
-                  { required: true, message: 'Please enter your email' },
-                  { type: 'email', message: 'Please enter a valid email' },
+                  { required: true, message: t('validation.emailRequired') },
+                  { type: 'email', message: t('validation.emailInvalid') },
                 ]}
               >
                 <Input
                   size="large"
-                  placeholder="name@company.com"
+                  placeholder={t('fields.email.placeholder')}
                   autoComplete="email"
                 />
               </Form.Item>
 
               <Form.Item
                 name="password"
-                label="Password"
+                label={t('fields.password.label')}
                 rules={[
-                  { required: true, message: 'Please create a password' },
-                  { min: 6, message: 'Use at least 6 characters' },
+                  { required: true, message: t('validation.passwordCreateRequired') },
+                  { min: 8, message: t('validation.passwordMin') },
                 ]}
               >
                 <Input.Password
                   size="large"
-                  placeholder="Password"
+                  placeholder={t('fields.password.placeholder')}
+                  autoComplete="new-password"
+                />
+              </Form.Item>
+              <Form.Item
+                name="confirmPassword"
+                label={t('fields.confirmPassword.label')}
+                rules={[
+                  { required: true, message: t('validation.passwordCreateRequired') },
+                  { min: 8, message: t('validation.passwordMin') },
+                ]}
+              >
+                <Input.Password
+                  size="large"
+                  placeholder={t('fields.confirmPassword.placeholder')}
                   autoComplete="new-password"
                 />
               </Form.Item>
@@ -89,7 +114,7 @@ export function RegistrationPage() {
                 block
                 loading={submitting}
               >
-                Create account
+                {t('actions.createAccount')}
               </Button>
             </Form>
 
@@ -97,7 +122,7 @@ export function RegistrationPage() {
               type="secondary"
               className={styles.footerText}
             >
-              By continuing, you agree to our Terms &amp; Privacy Policy.
+              {t('register.terms')}
             </Typography.Paragraph>
           </AuthCard>
         </Flex>

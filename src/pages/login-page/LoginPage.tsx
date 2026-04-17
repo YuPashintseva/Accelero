@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
+import { useTranslation } from 'react-i18next';
 import {
   Alert,
   Button,
@@ -22,6 +23,7 @@ type Props = {
 
 export function LoginPage({ onGoogleSuccess }: Props) {
   const navigate = useNavigate();
+  const { t } = useTranslation('auth');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -33,7 +35,7 @@ export function LoginPage({ onGoogleSuccess }: Props) {
       localStorage.setItem('token', data.accessToken);
       navigate('/shops');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Error occurred';
+      const message = err instanceof Error ? err.message : t('errors.occurred');
       console.log(err);
       setError(message);
     } finally {
@@ -48,14 +50,14 @@ export function LoginPage({ onGoogleSuccess }: Props) {
           <AuthCard
             logoSrc={rocket}
             brand="Accellero"
-            title="Sign in"
-            subtitle="Sign in to continue"
+            title={t('header.title')}
+            subtitle={t('login.subtitle')}
           >
             {error ? (
               <Alert
                 type="error"
                 showIcon
-                message="Sign in failed"
+                message={t('login.errorTitle')}
                 description={error}
                 className={styles.errorAlert}
               />
@@ -68,29 +70,29 @@ export function LoginPage({ onGoogleSuccess }: Props) {
             >
               <Form.Item
                 name="email"
-                label="Email"
+                label={t('fields.email.label')}
                 rules={[
-                  { required: true, message: 'Please enter your email' },
-                  { type: 'email', message: 'Please enter a valid email' },
+                  { required: true, message: t('validation.emailRequired') },
+                  { type: 'email', message: t('validation.emailInvalid') },
                 ]}
               >
                 <Input
                   size="large"
-                  placeholder="name@company.com"
+                  placeholder={t('fields.email.placeholder')}
                   autoComplete="email"
                 />
               </Form.Item>
 
               <Form.Item
                 name="password"
-                label="Password"
+                label={t('fields.password.label')}
                 rules={[
-                  { required: true, message: 'Please enter your password' },
+                  { required: true, message: t('validation.passwordRequired') },
                 ]}
               >
                 <Input.Password
                   size="large"
-                  placeholder="Password"
+                  placeholder={t('fields.password.placeholder')}
                   autoComplete="current-password"
                 />
               </Form.Item>
@@ -102,11 +104,11 @@ export function LoginPage({ onGoogleSuccess }: Props) {
                 block
                 loading={submitting}
               >
-                Sign in
+                {t('actions.submit')}
               </Button>
             </Form>
 
-            <Divider className={styles.divider}>or</Divider>
+            <Divider className={styles.divider}>{t('login.dividerOr')}</Divider>
 
             <Flex justify="center">
               <GoogleLogin
@@ -126,7 +128,8 @@ export function LoginPage({ onGoogleSuccess }: Props) {
               type="secondary"
               className={styles.footerText}
             >
-              By continuing, you agree to our Terms &amp; Privacy Policy.
+              {t('login.footer.noAccount')}{' '}
+              <a href="/register">{t('login.footer.signUp')}</a>
             </Typography.Paragraph>
           </AuthCard>
         </Flex>

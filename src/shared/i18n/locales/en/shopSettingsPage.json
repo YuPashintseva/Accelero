@@ -42,6 +42,14 @@
           "title": "Create alert",
           "alertTypeLabel": "Alert type",
           "alertTypePlaceholder": "Select alert type",
+          "validation": {
+            "required": "Required"
+          },
+          "errors": {
+            "productsTitle": "Products error",
+            "submitTitle": "Error",
+            "invalidShopId": "Invalid shop id"
+          },
           "alertTypes": {
             "stock_zero": "Stock zero",
             "stock_low": "Stock low",

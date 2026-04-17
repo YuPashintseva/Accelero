@@ -42,6 +42,14 @@
           "title": "Создать алерт",
           "alertTypeLabel": "Тип алерта",
           "alertTypePlaceholder": "Выберите тип",
+          "validation": {
+            "required": "Обязательно"
+          },
+          "errors": {
+            "productsTitle": "Ошибка загрузки товаров",
+            "submitTitle": "Ошибка",
+            "invalidShopId": "Некорректный id магазина"
+          },
           "alertTypes": {
             "stock_zero": "Нулевой остаток",
             "stock_low": "Низкий остаток",

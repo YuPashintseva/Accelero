@@ -14,6 +14,7 @@
     "myShops": "My Shops",
     "signin": "SignIn",
     "signup": "SignUp",
+    "menu": "Menu",
     "logout": "Log out",
     "settings": "Settings"
   },
@@ -75,7 +76,8 @@
   },
   "features": {
     "title": "Features",
-    "subtitle": "Tools that help you manage your business quickly and flexibly."
+    "subtitle": "Tools that help you manage your business quickly and flexibly.",
+    "placeholder": "Some features will be here"
   },
   "settings": {
     "page": {

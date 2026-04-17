@@ -10,7 +10,7 @@ export function Features() {
       id="features"
       title={t('features.title')}
       subtitle={t('features.subtitle')}
-      children={<div>Some features will be here</div>}
+      children={<div>{t('features.placeholder')}</div>}
     />
   );
 }
