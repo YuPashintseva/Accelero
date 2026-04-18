@@ -1,5 +1,5 @@
 import Lottie from 'lottie-react';
-import animationData from '../../assets/share.json';
+import animationData from '../../assets/main.json';
 import { useTranslation } from 'react-i18next';
 import { Container } from '../ui/container';
 import { Typography } from 'antd';
