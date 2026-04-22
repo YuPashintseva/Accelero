@@ -1,6 +1,6 @@
 import Lottie from 'lottie-react';
 import animationData from '../../assets/main.json';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Container } from '../ui/container';
 import { Typography } from 'antd';
 import styles from './MainInfo.module.scss';
@@ -17,7 +17,15 @@ export function MainInfo() {
             <div className={styles.highlight}>
               {t('mainInfo.title.highlight')}
             </div>
-            <div>{t('mainInfo.title.after')}</div>
+            <div>
+              <Trans
+                i18nKey="mainInfo.title.after"
+                t={t}
+                components={{
+                  wb: <span className={styles.wildberries} />,
+                }}
+              />
+            </div>
           </Typography.Title>
 
           <Typography.Paragraph type="secondary" className={styles.description}>

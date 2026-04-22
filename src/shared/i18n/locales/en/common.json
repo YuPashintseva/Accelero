@@ -21,8 +21,8 @@
   "mainInfo": {
     "title": {
       "before": "Smart alerts and analytics",
-      "highlight": "for growth",
-      "after": "of your business"
+      "highlight": "to grow",
+      "after": "your <wb>Wildberries</wb> business"
     },
     "description": "Order alerts, warehouse stock updates, customer auto-replies, and more."
   },
@@ -181,8 +181,7 @@
       "submitting": "Registering..."
     },
     "list": {
-      "title": "Your shops",
-      "empty": "No shops yet."
+      "title": "Your shops"
     }
   },
   "notFound": {

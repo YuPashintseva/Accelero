@@ -27,7 +27,7 @@
   },
   "table": {
     "title": "Your shops",
-    "empty": "No shops yet",
+    "empty": "No store yet? No problem! Connect your Wildberries store in 3 quick steps.",
     "name": "Name",
     "marketplace": "Marketplace",
     "active": "Status",

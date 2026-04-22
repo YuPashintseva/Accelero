@@ -10,3 +10,22 @@
   display: flex;
   justify-content: flex-end;
 }
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.emptyAnimation {
+  width: 220px;
+  max-width: 70vw;
+  margin-bottom: 10px;
+}
+
+.emptyTitle {
+  font-size: 14px;
+}

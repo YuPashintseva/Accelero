@@ -14,11 +14,13 @@ import {
   Typography,
 } from 'antd';
 import { SettingOutlined } from '@ant-design/icons';
+import Lottie from 'lottie-react';
 import { createShop, fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop, CreateShopPayload } from './types';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
+import thinkingAnimation from '../../assets/thinking.json';
 import styles from './ShopsPage.module.scss';
 
 export function ShopsPage() {
@@ -86,6 +88,8 @@ export function ShopsPage() {
     (page + 1) * SHOPS_PAGE_SIZE
   );
 
+  const isEmpty = !loading && !error && shops.length === 0;
+
   return (
     <PageShell>
       <PageHeader title={t('header.title')} subtitle={t('header.subtitle')} />
@@ -101,59 +105,68 @@ export function ShopsPage() {
           />
         ) : null}
 
-        <Table<Shop>
-          rowKey={(shop) => shop.id}
-          loading={loading}
-          dataSource={visibleShops}
-          locale={{
-            emptyText: t('table.empty'),
-          }}
-          pagination={{
-            current: page + 1,
-            pageSize: SHOPS_PAGE_SIZE,
-            total: shops.length,
-            onChange: (p) => setPage(p - 1),
-            showSizeChanger: false,
-          }}
-          columns={[
-            { title: t('table.name'), dataIndex: 'name', key: 'name' },
-            {
-              title: t('table.marketplace'),
-              dataIndex: 'marketplace',
-              key: 'marketplace',
-            },
-            {
-              title: t('table.active'),
-              dataIndex: 'isActive',
-              key: 'isActive',
-              render: (isActive: boolean) =>
-                isActive ? (
-                  <Tag color="green">{t('table.statusActive')}</Tag>
-                ) : (
-                  <Tag>{t('table.statusInactive')}</Tag>
+        {isEmpty ? (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyAnimation}>
+              <Lottie animationData={thinkingAnimation} loop autoplay />
+            </div>
+            <Typography.Text className={styles.emptyTitle}>
+              {t('table.empty')}
+            </Typography.Text>
+          </div>
+        ) : (
+          <Table<Shop>
+            rowKey={(shop) => shop.id}
+            loading={loading}
+            dataSource={visibleShops}
+            locale={{ emptyText: t('table.empty') }}
+            pagination={{
+              current: page + 1,
+              pageSize: SHOPS_PAGE_SIZE,
+              total: shops.length,
+              onChange: (p) => setPage(p - 1),
+              showSizeChanger: false,
+            }}
+            columns={[
+              { title: t('table.name'), dataIndex: 'name', key: 'name' },
+              {
+                title: t('table.marketplace'),
+                dataIndex: 'marketplace',
+                key: 'marketplace',
+              },
+              {
+                title: t('table.active'),
+                dataIndex: 'isActive',
+                key: 'isActive',
+                render: (isActive: boolean) =>
+                  isActive ? (
+                    <Tag color="green">{t('table.statusActive')}</Tag>
+                  ) : (
+                    <Tag>{t('table.statusInactive')}</Tag>
+                  ),
+              },
+              {
+                title: t('table.settingsButton'),
+                key: 'settings',
+                align: 'right',
+                render: (_: unknown, shop) => (
+                  <Tooltip title={t('table.settingsButton')}>
+                    <Button
+                      icon={<SettingOutlined />}
+                      onClick={() => {
+                        const url = `/shops/${shop.id}`;
+                        const win = window.open(url, '_blank');
+                        if (win) win.opener = null;
+                      }}
+                    >
+                      {t('table.settingsButton')}
+                    </Button>
+                  </Tooltip>
                 ),
-            },
-            {
-              title: t('table.settingsButton'),
-              key: 'settings',
-              align: 'right',
-              render: (_: unknown, shop) => (
-                <Tooltip title={t('table.settingsButton')}>
-                  <Button
-                    icon={<SettingOutlined />}
-                    onClick={() => {
-                      const url = `/shops/${shop.id}`;
-                      const win = window.open(url, '_blank');
-                      if (win) win.opener = null;
-                    }}
-                  >
-                    {t('table.settingsButton')}
-                  </Button>
-                </Tooltip>
-              ),
-            },
-          ]}
-        />
+              },
+            ]}
+          />
+        )}
       </Card>
 
       <Card
