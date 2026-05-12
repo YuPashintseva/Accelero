@@ -13,4 +13,5 @@ export type CreateShopPayload = {
   apiToken: string;
   marketplace: 'wildberries';
   name: string;
+  wbReportTimezone: string;
 };

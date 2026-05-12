@@ -6,3 +6,4 @@ export * from './registration-page/RegistrationPage';
 export * from './user-settings-page';
 export * from './shops-page';
 export * from './shop-settings';
+export * from './onboarding-page';

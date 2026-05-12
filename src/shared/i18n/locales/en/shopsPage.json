@@ -22,12 +22,18 @@
       "help": "Label your shop as you want",
       "placeholder": "Pet Paradise"
     },
+    "hints": {
+      "title": "Field hints",
+      "apiTokenDescription": "To obtain an API token, go to your account on <wb_link>https://seller.wildberries.ru</wb_link>, in the “API Integrations” section, and generate a token. Learn more <doc_link>here</doc_link>.",
+      "shopNameDescription": "The store name can be anything that is clear and convenient for you. It does not have to match your store name on Wildberries."
+    },
     "submitting": "submitting",
     "submit": "submit"
   },
   "table": {
     "title": "Your shops",
-    "empty": "No store yet? No problem! Connect your Wildberries store in 3 quick steps.",
+    "empty": "No store yet? No problem! Connect your Wildberries store in 2 quick steps.",
+    "connect": "Connect",
     "name": "Name",
     "marketplace": "Marketplace",
     "active": "Status",

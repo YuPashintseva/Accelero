@@ -8,6 +8,7 @@ import {
   SettingsPage,
   ShopsPage,
   ShopSettingsPage,
+  OnboardingPage,
 } from '../pages';
 
 export const router = createBrowserRouter([
@@ -45,6 +46,14 @@ export const router = createBrowserRouter([
     element: (
       <RequireAuth>
         <ShopSettingsPage />
+      </RequireAuth>
+    ),
+  },
+  {
+    path: '/onboarding',
+    element: (
+      <RequireAuth>
+        <OnboardingPage />
       </RequireAuth>
     ),
   },

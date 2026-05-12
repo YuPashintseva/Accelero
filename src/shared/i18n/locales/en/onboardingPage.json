@@ -1,0 +1,42 @@
+{
+  "header": {
+    "title": "Onboarding",
+    "subtitle": "Complete a few quick steps to get started"
+  },
+  "top": {
+    "step": "Step {{current}} of {{total}}"
+  },
+  "buttons": {
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "steps": {
+    "shop": {
+      "title": "Connect your shop",
+      "cardTitle": "Step 1. Create a shop",
+      "submit": "Next",
+      "submitting": "Creating..."
+    },
+    "alerts": {
+      "title": "Create an alert",
+      "cardTitle": "Step 2. Create at least one alert",
+      "hint": "Create at least one alert to continue.",
+      "ready": "Alert created. You can continue.",
+      "submit": "Create alert"
+    },
+    "ai": {
+      "title": "AI responses",
+      "cardTitle": "Step 3. Set up AI responses",
+      "hint": "Save AI settings to continue."
+    },
+    "done": {
+      "title": "All set",
+      "message": "You are all set to profit from our services."
+    }
+  },
+  "errors": {
+    "unknown": "Unknown error"
+  }
+}
+

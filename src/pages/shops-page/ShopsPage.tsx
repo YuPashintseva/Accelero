@@ -1,42 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Alert,
-  Button,
-  Card,
-  Form,
-  Input,
-  Select,
-  Space,
-  Table,
-  Tag,
-  Tooltip,
-  Typography,
-} from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { Alert, Button, Card, Table, Tag, Tooltip, Typography } from 'antd';
 import { SettingOutlined } from '@ant-design/icons';
 import Lottie from 'lottie-react';
-import { createShop, fetchShops } from './services';
+import { fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
-import type { Shop, CreateShopPayload } from './types';
+import type { Shop } from './types';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
 import thinkingAnimation from '../../assets/thinking.json';
+import { ShopCreateForm } from './components/ShopCreateForm';
 import styles from './ShopsPage.module.scss';
 
 export function ShopsPage() {
   const { t } = useTranslation('shopsPage');
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [shops, setShops] = useState<Shop[]>([]);
-  const [submitting, setSubmitting] = useState(false);
   const [page, setPage] = useState(0);
-
-  const [form, setForm] = useState<CreateShopPayload>({
-    apiToken: '',
-    marketplace: 'wildberries',
-    name: '',
-  });
-  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
@@ -66,29 +49,12 @@ export function ShopsPage() {
     });
   }, [shops.length]);
 
-  const handleSubmit = async () => {
-    setFormError(null);
-
-    try {
-      setSubmitting(true);
-      await createShop({
-        apiToken: form.apiToken.trim(),
-        marketplace: 'wildberries',
-        name: form.name.trim(),
-      });
-    } catch (e) {
-      setFormError(e instanceof Error ? e.message : t('errors.unknown'));
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const visibleShops = shops.slice(
     page * SHOPS_PAGE_SIZE,
     (page + 1) * SHOPS_PAGE_SIZE
   );
 
-  const isEmpty = !loading && !error && shops.length === 0;
+  const isEmpty = !loading && !error && shops.length === 3;
 
   return (
     <PageShell>
@@ -110,9 +76,13 @@ export function ShopsPage() {
             <div className={styles.emptyAnimation}>
               <Lottie animationData={thinkingAnimation} loop autoplay />
             </div>
+
             <Typography.Text className={styles.emptyTitle}>
               {t('table.empty')}
             </Typography.Text>
+            <Button type="primary" onClick={() => navigate('/onboarding')}>
+              {t('table.connect')}
+            </Button>
           </div>
         ) : (
           <Table<Shop>
@@ -169,86 +139,34 @@ export function ShopsPage() {
         )}
       </Card>
 
-      <Card
-        title={t('form.title')}
-        extra={
-          <Typography.Text type="secondary">
-            {t('form.subtitle')}
-          </Typography.Text>
-        }
-      >
-        {formError ? (
-          <Alert
-            type="error"
-            showIcon
-            message={t('form.errorTitle')}
-            description={formError}
-            className={styles.mb12}
+      {!isEmpty && (
+        <Card
+          title={t('form.title')}
+          extra={
+            <Typography.Text type="secondary">
+              {t('form.subtitle')}
+            </Typography.Text>
+          }
+        >
+          <ShopCreateForm
+            onCreated={async () => {
+              try {
+                setLoading(true);
+                setError(null);
+                const data = await fetchShops();
+                const normalized = Array.isArray(data)
+                  ? data
+                  : (data as { shops: Shop[] })?.shops ?? [];
+                setShops(normalized);
+              } catch (e) {
+                setError(e instanceof Error ? e.message : 'Error');
+              } finally {
+                setLoading(false);
+              }
+            }}
           />
-        ) : null}
-
-        <Form layout="vertical" onFinish={handleSubmit} requiredMark="optional">
-          <Form.Item
-            name="shopToken"
-            label={
-              <Space size={6}>
-                <span>{t('form.apiToken.label')}</span>
-                <Tooltip title={t('form.apiToken.help')} />
-              </Space>
-            }
-            rules={[{ required: true, message: t('form.required') }]}
-          >
-            <Input
-              value={form.apiToken}
-              onChange={(e) =>
-                setForm((p) => ({ ...p, apiToken: e.target.value }))
-              }
-              placeholder={t('form.apiToken.placeholder')}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="shopMarketPlace"
-            label={
-              <Space size={6}>
-                <span>{t('form.marketplace.label')}</span>
-                <Tooltip title={t('form.marketplace.help')} />
-              </Space>
-            }
-            rules={[{ required: true, message: t('form.required') }]}
-          >
-            <Select
-              value={form.marketplace}
-              onChange={(value) =>
-                setForm((p) => ({ ...p, marketplace: value as 'wildberries' }))
-              }
-              options={[{ value: 'wildberries', label: 'wildberries' }]}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="shopName"
-            label={
-              <Space size={6}>
-                <span>{t('form.name.label')}</span>
-                <Tooltip title={t('form.name.help')} />
-              </Space>
-            }
-            rules={[{ required: true, message: t('form.required') }]}
-          >
-            <Input
-              value={form.name}
-              onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-              placeholder={t('form.name.placeholder')}
-            />
-          </Form.Item>
-          <div className={styles.buttonWrapper}>
-            <Button type="primary" htmlType="submit" loading={submitting}>
-              {submitting ? t('form.submitting') : t('form.submit')}
-            </Button>
-          </div>
-        </Form>
-      </Card>
+        </Card>
+      )}
     </PageShell>
   );
 }

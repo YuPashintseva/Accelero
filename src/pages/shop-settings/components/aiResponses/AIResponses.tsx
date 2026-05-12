@@ -9,7 +9,7 @@ import {
   Select,
   Switch,
 } from 'antd';
-import type { AlertsProps } from '../alerts/types';
+//import type { AlertsProps } from '../alerts/types';
 import { fetchShopAiSettings, upsertShopAiSettings } from '../../services';
 import styles from '../alerts/Alerts.module.scss';
 
@@ -20,7 +20,14 @@ type FormValues = {
   isActive?: boolean;
 };
 
-export const AIResponses = memo(function AIResponses({ shopId }: AlertsProps) {
+type Props = { shopId: number } & {
+  onAfterSubmit?: () => void | Promise<void>;
+};
+
+export const AIResponses = memo(function AIResponses({
+  shopId,
+  onAfterSubmit,
+}: Props) {
   const { t } = useTranslation('shopSettingsPage');
   const [form] = Form.useForm<FormValues>();
 
@@ -113,6 +120,7 @@ export const AIResponses = memo(function AIResponses({ shopId }: AlertsProps) {
             setSubmitError(null);
             try {
               await upsertShopAiSettings(shopId, payload);
+              await onAfterSubmit?.();
             } catch (e) {
               setSubmitError(e instanceof Error ? e.message : 'Error');
             } finally {
