@@ -9,6 +9,7 @@ import {
   ShopsPage,
   ShopSettingsPage,
   OnboardingPage,
+  TokenInstructionsPage,
 } from '../pages';
 
 export const router = createBrowserRouter([
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainPage />,
+  },
+  {
+    path: '/instructions/token',
+    element: <TokenInstructionsPage />,
   },
   { path: '*', element: <NotFoundPage /> },
   {

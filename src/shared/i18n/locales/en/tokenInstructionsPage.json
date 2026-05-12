@@ -1,0 +1,29 @@
+{
+  "header": {
+    "title": "Creating a Wildberries API token",
+    "subtitle": "Complete these steps in your WB Partners seller account at seller.wildberries.ru."
+  },
+  "stepTitle": "Step {{n}}",
+  "steps": {
+    "1": {
+      "description": "Open your profile menu and select «API integrations».",
+      "imageAlt": "Profile menu with API integrations highlighted"
+    },
+    "2": {
+      "description": "On the «API integrations» page, click «+ Create token».",
+      "imageAlt": "API integrations page with create token button"
+    },
+    "3": {
+      "description": "In the dialog, open the «Manual integration» tab, choose «Base token», and enter a name for the token.",
+      "imageAlt": "Token creation: manual integration and base token"
+    },
+    "4": {
+      "description": "Select the access categories and data access level you need, then click «Create token».",
+      "imageAlt": "Token permissions and create button"
+    },
+    "5": {
+      "description": "Copy the token and store it in a safe place — it will not be shown again. Paste it into the API Token field in our app.",
+      "imageAlt": "Generated token and copy action"
+    }
+  }
+}

@@ -7,3 +7,4 @@ export * from './user-settings-page';
 export * from './shops-page';
 export * from './shop-settings';
 export * from './onboarding-page';
+export * from './token-instructions-page';
