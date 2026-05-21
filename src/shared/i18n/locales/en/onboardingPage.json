@@ -32,11 +32,11 @@
     },
     "done": {
       "title": "All set",
-      "message": "You are all set to profit from our services."
+      "message": "You are all set to profit from our services",
+      "telegramLink": "To access the Telegram bot with notifications and broadcasts, click <tg_link>here</tg_link>"
     }
   },
   "errors": {
     "unknown": "Unknown error"
   }
 }
-

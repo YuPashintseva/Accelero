@@ -32,11 +32,11 @@
     },
     "done": {
       "title": "Готово",
-      "message": "You are all set to profit from our services."
+      "message": "Все готово чтобы пользоваться нашими сервисами",
+      "telegramLink": "Чтобы получить доступ к телеграм боту с рассылками и уведомлениями нажмите <tg_link>тут</tg_link>"
     }
   },
   "errors": {
     "unknown": "Неизвестная ошибка"
   }
 }
-

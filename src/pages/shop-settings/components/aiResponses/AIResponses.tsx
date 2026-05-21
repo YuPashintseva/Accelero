@@ -5,31 +5,49 @@ import {
   Button,
   Card,
   Form,
-  Input,
+  //Input,
   Select,
-  Switch,
+  Typography,
 } from 'antd';
-//import type { AlertsProps } from '../alerts/types';
+import type { FormInstance } from 'antd/es/form';
 import { fetchShopAiSettings, upsertShopAiSettings } from '../../services';
+import {
+  getTonesList,
+  getResponseLengthList,
+  getAddressingTypeList,
+  getEmojiModeList,
+} from './constants';
 import styles from '../alerts/Alerts.module.scss';
+import layoutStyles from './AIResponses.module.scss';
 
-type FormValues = {
-  brandName?: string;
-  customRules?: string;
+export type AIResponsesFormValues = {
   toneOfVoice?: string;
+  responseLength?: string;
+  addressing?: string;
+  emojiMode?: string;
   isActive?: boolean;
 };
 
-type Props = { shopId: number } & {
+type Props = {
+  shopId: number;
+  form?: FormInstance<AIResponsesFormValues>;
+  loadExistingSettings?: boolean;
+  showSubmitButton?: boolean;
   onAfterSubmit?: () => void | Promise<void>;
+  onBusyChange?: (busy: boolean) => void;
 };
 
 export const AIResponses = memo(function AIResponses({
   shopId,
+  form: externalForm,
+  loadExistingSettings = true,
+  showSubmitButton = true,
   onAfterSubmit,
+  onBusyChange,
 }: Props) {
   const { t } = useTranslation('shopSettingsPage');
-  const [form] = Form.useForm<FormValues>();
+  const [internalForm] = Form.useForm<AIResponsesFormValues>();
+  const form = externalForm ?? internalForm;
 
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -38,14 +56,22 @@ export const AIResponses = memo(function AIResponses({
 
   const AI_RESPONSES = 'settings.tabs.aiResponses';
   const AI_RESPONSES_FORM = `${AI_RESPONSES}.form`;
+  const AI_RESPONSES_HINTS = `${AI_RESPONSES_FORM}.hints`;
 
   const formDisabled = !shopId || isLoading || isSubmitting;
+  const busy = isLoading || isSubmitting;
 
   useEffect(() => {
-    const defaults: FormValues = {
-      brandName: '',
-      customRules: '',
+    onBusyChange?.(busy);
+    return () => onBusyChange?.(false);
+  }, [busy, onBusyChange]);
+
+  useEffect(() => {
+    const defaults: AIResponsesFormValues = {
       toneOfVoice: undefined,
+      responseLength: undefined,
+      addressing: undefined, // ты или вы
+      emojiMode: undefined,
       isActive: true,
     };
 
@@ -54,6 +80,11 @@ export const AIResponses = memo(function AIResponses({
       setSubmitError(null);
 
       if (!shopId) {
+        form.setFieldsValue(defaults);
+        return;
+      }
+
+      if (!loadExistingSettings) {
         form.setFieldsValue(defaults);
         return;
       }
@@ -67,9 +98,10 @@ export const AIResponses = memo(function AIResponses({
         }
 
         form.setFieldsValue({
-          brandName: data.brandName ?? '',
-          customRules: data.customRules ?? '',
-          toneOfVoice: data.toneOfVoice || undefined,
+          toneOfVoice: data.toneOfVoice ?? '',
+          responseLength: data.responseLength ?? '',
+          addressing: data.addressing ?? '',
+          emojiMode: data.emojiMode ?? '',
           isActive: typeof data.isActive === 'boolean' ? data.isActive : true,
         });
       } catch (e) {
@@ -81,7 +113,7 @@ export const AIResponses = memo(function AIResponses({
     }
 
     void load();
-  }, [form, shopId]);
+  }, [form, shopId, loadExistingSettings]);
 
   return (
     <div>
@@ -95,141 +127,188 @@ export const AIResponses = memo(function AIResponses({
           />
         ) : null}
 
-        <Form<FormValues>
-          form={form}
-          layout="vertical"
-          initialValues={{ isActive: true }}
-          onFinish={async (values) => {
-            if (!shopId) return;
+        <div className={layoutStyles.createFormGrid}>
+          <div>
+            <Form<AIResponsesFormValues>
+              form={form}
+              layout="vertical"
+              requiredMark="optional"
+              initialValues={{ isActive: true }}
+              onFinish={async (values) => {
+                if (!shopId) return;
 
-            const payload = {
-              brandName: String(values.brandName ?? '').trim(),
-              customRules: String(values.customRules ?? '').trim(),
-              toneOfVoice: String(values.toneOfVoice ?? '').trim(),
-              isActive: Boolean(values.isActive),
-            };
-            if (
-              !payload.brandName ||
-              !payload.customRules ||
-              !payload.toneOfVoice
-            ) {
-              return;
-            }
+                const payload = {
+                  toneOfVoice: String(values.toneOfVoice ?? '').trim(),
+                  responseLength: String(values.responseLength ?? '').trim(),
+                  addressing: String(values.addressing ?? '').trim(),
+                  emojiMode: String(values.emojiMode ?? '').trim(),
+                  isActive: true,
+                };
+                if (
+                  !payload.toneOfVoice ||
+                  !payload.responseLength ||
+                  !payload.addressing ||
+                  !payload.emojiMode
+                ) {
+                  return;
+                }
 
-            setIsSubmitting(true);
-            setSubmitError(null);
-            try {
-              await upsertShopAiSettings(shopId, payload);
-              await onAfterSubmit?.();
-            } catch (e) {
-              setSubmitError(e instanceof Error ? e.message : 'Error');
-            } finally {
-              setIsSubmitting(false);
-            }
-          }}
-        >
-          {loadError ? (
-            <AntAlert
-              type="error"
-              showIcon
-              message={t('settings.tabs.alerts.error.title')}
-              description={loadError}
-              className={styles.mb12}
-            />
-          ) : null}
-
-          {submitError ? (
-            <AntAlert
-              type="error"
-              showIcon
-              message={t('settings.tabs.alerts.error.title')}
-              description={submitError}
-              className={styles.mb12}
-            />
-          ) : null}
-
-          <Form.Item
-            name="brandName"
-            label={t(`${AI_RESPONSES_FORM}.brandNameLabel`)}
-            rules={[{ required: true }]}
-          >
-            <Input
-              placeholder={String(
-                t(`${AI_RESPONSES_FORM}.brandNamePlaceholder`)
-              )}
-              disabled={formDisabled}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="customRules"
-            label={t(`${AI_RESPONSES_FORM}.customRulesLabel`)}
-            rules={[{ required: true }]}
-          >
-            <Input.TextArea
-              rows={4}
-              placeholder={String(
-                t(`${AI_RESPONSES_FORM}.customRulesPlaceholder`)
-              )}
-              disabled={formDisabled}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="toneOfVoice"
-            label={t(`${AI_RESPONSES_FORM}.toneOfVoiceLabel`)}
-            rules={[{ required: true }]}
-          >
-            <Select
-              disabled={formDisabled}
-              placeholder={String(
-                t(`${AI_RESPONSES_FORM}.toneOfVoicePlaceholder`)
-              )}
-              options={[
-                {
-                  value: 'standard',
-                  label: t(`${AI_RESPONSES_FORM}.tones.standard`),
-                },
-                {
-                  value: 'friendly',
-                  label: t(`${AI_RESPONSES_FORM}.tones.friendly`),
-                },
-                {
-                  value: 'official',
-                  label: t(`${AI_RESPONSES_FORM}.tones.official`),
-                },
-
-                {
-                  value: 'empathic',
-                  label: t(`${AI_RESPONSES_FORM}.tones.empathic`),
-                },
-                {
-                  value: 'minimalist',
-                  label: t(`${AI_RESPONSES_FORM}.tones.minimalist`),
-                },
-              ]}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="isActive"
-            label={t(`${AI_RESPONSES_FORM}.isActiveLabel`)}
-            valuePropName="checked"
-          >
-            <Switch disabled={formDisabled} />
-          </Form.Item>
-
-          <div className={styles.buttonWrapper}>
-            <Button
-              type="primary"
-              htmlType="submit"
-              disabled={formDisabled}
-              loading={isSubmitting}
+                setIsSubmitting(true);
+                setSubmitError(null);
+                try {
+                  await upsertShopAiSettings(shopId, payload);
+                  await onAfterSubmit?.();
+                } catch (e) {
+                  setSubmitError(e instanceof Error ? e.message : 'Error');
+                } finally {
+                  setIsSubmitting(false);
+                }
+              }}
             >
-              {t(`${AI_RESPONSES_FORM}.submit`)}
-            </Button>
+              {loadError ? (
+                <AntAlert
+                  type="error"
+                  showIcon
+                  message={t('settings.tabs.alerts.error.title')}
+                  description={loadError}
+                  className={styles.mb12}
+                />
+              ) : null}
+
+              {submitError ? (
+                <AntAlert
+                  type="error"
+                  showIcon
+                  message={t('settings.tabs.alerts.error.title')}
+                  description={submitError}
+                  className={styles.mb12}
+                />
+              ) : null}
+              <Form.Item
+                name="toneOfVoice"
+                label={t(`${AI_RESPONSES_FORM}.toneOfVoiceLabel`)}
+                rules={[{ required: true }]}
+              >
+                <Select
+                  disabled={formDisabled}
+                  placeholder={String(
+                    t(`${AI_RESPONSES_FORM}.toneOfVoicePlaceholder`)
+                  )}
+                  options={getTonesList(t, AI_RESPONSES_FORM)}
+                />
+              </Form.Item>
+              <Form.Item
+                name="responseLength"
+                label={t(`${AI_RESPONSES_FORM}.responseLength`)}
+                rules={[{ required: true }]}
+              >
+                <Select
+                  disabled={formDisabled}
+                  placeholder={String(
+                    t(`${AI_RESPONSES_FORM}.responseLengthPlaceholder`)
+                  )}
+                  options={getResponseLengthList(t, AI_RESPONSES_FORM)}
+                />
+              </Form.Item>
+              <Form.Item
+                name="addressing"
+                label={t(`${AI_RESPONSES_FORM}.addressing`)}
+                rules={[{ required: true }]}
+              >
+                <Select
+                  disabled={formDisabled}
+                  placeholder={String(
+                    t(`${AI_RESPONSES_FORM}.addressingPlaceholder`)
+                  )}
+                  options={getAddressingTypeList(t, AI_RESPONSES_FORM)}
+                />
+              </Form.Item>
+              <Form.Item
+                name="emojiMode"
+                label={t(`${AI_RESPONSES_FORM}.emojiMode`)}
+                rules={[{ required: true }]}
+              >
+                <Select
+                  disabled={formDisabled}
+                  placeholder={String(
+                    t(`${AI_RESPONSES_FORM}.emojiModePlaceholder`)
+                  )}
+                  options={getEmojiModeList(t, AI_RESPONSES_FORM)}
+                />
+              </Form.Item>
+              {/*<Form.Item
+                name="customRules"
+                label={t(`${AI_RESPONSES_FORM}.customRulesLabel`)}
+                rules={[{ required: true }]}
+              >
+                <Input.TextArea
+                  rows={4}
+                  placeholder={String(
+                    t(`${AI_RESPONSES_FORM}.customRulesPlaceholder`)
+                  )}
+                  disabled={formDisabled}
+                />
+                  </Form.Item>*/}
+              {showSubmitButton ? (
+                <div className={styles.buttonWrapper}>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    disabled={formDisabled}
+                    loading={isSubmitting}
+                  >
+                    {t(`${AI_RESPONSES_FORM}.submit`)}
+                  </Button>
+                </div>
+              ) : null}
+            </Form>
           </div>
-        </Form>
+
+          <aside className={layoutStyles.createFormHelp}>
+            <Typography.Title
+              level={5}
+              className={layoutStyles.createFormHelpTitle}
+            >
+              {t(`${AI_RESPONSES_HINTS}.title`)}
+            </Typography.Title>
+
+            <div className={layoutStyles.createFormHelpItem}>
+              <Typography.Text strong>
+                {t(`${AI_RESPONSES_FORM}.brandNameLabel`)}
+              </Typography.Text>
+              <Typography.Paragraph
+                type="secondary"
+                className={layoutStyles.mb12}
+              >
+                {t(`${AI_RESPONSES_HINTS}.brandNameDescription`)}
+              </Typography.Paragraph>
+            </div>
+
+            <div className={layoutStyles.createFormHelpItem}>
+              <Typography.Text strong>
+                {t(`${AI_RESPONSES_FORM}.customRulesLabel`)}
+              </Typography.Text>
+              <Typography.Paragraph
+                type="secondary"
+                className={layoutStyles.mb12}
+              >
+                {t(`${AI_RESPONSES_HINTS}.customRulesDescription`)}
+              </Typography.Paragraph>
+            </div>
+
+            <div className={layoutStyles.createFormHelpItem}>
+              <Typography.Text strong>
+                {t(`${AI_RESPONSES_FORM}.toneOfVoiceLabel`)}
+              </Typography.Text>
+              <Typography.Paragraph
+                type="secondary"
+                className={layoutStyles.mb12}
+              >
+                {t(`${AI_RESPONSES_HINTS}.toneOfVoiceDescription`)}
+              </Typography.Paragraph>
+            </div>
+          </aside>
+        </div>
       </Card>
     </div>
   );

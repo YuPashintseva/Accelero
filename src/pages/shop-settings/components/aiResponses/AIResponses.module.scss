@@ -1,0 +1,41 @@
+.mb12 {
+  margin-bottom: 12px;
+}
+
+.createFormGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: 16px;
+  align-items: start;
+}
+
+.createFormHelp {
+  border: 1px solid rgba(155, 18, 177, 0.18);
+  border-radius: 10px;
+  padding: 12px 12px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(203, 17, 171, 0.07) 0%,
+    rgba(155, 18, 177, 0.06) 50%,
+    rgba(72, 17, 115, 0.05) 100%
+  );
+}
+
+.createFormHelpTitle {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.createFormHelpItem {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 860px) {
+  .createFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .createFormHelp {
+    padding-bottom: 4px;
+  }
+}

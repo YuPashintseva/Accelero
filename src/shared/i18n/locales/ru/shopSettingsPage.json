@@ -87,12 +87,38 @@
           "customRulesPlaceholder": "Опишите пользовательские правила…",
           "toneOfVoiceLabel": "Тон общения",
           "toneOfVoicePlaceholder": "Выберите тон общения",
+          "responseLength": "Длина ответа",
+          "responseLengthPlaceholder": "Выберите длину своего ответа",
+          "addressing": "Обращение",
+          "addressingPlaceholder": "Тип обращения",
+          "emojiMode": "Эмоджи",
+          "emojiModePlaceholder": "Как часто использовать эмоджи в ваших ответах",
+          "hints": {
+            "title": "Подсказки по полям",
+            "brandNameDescription": "Название бренда или магазина, которое бот будет использовать в ответах покупателям.",
+            "customRulesDescription": "Ограничения и пожелания: что можно и нельзя обещать, особенности товаров, политика возвратов и т. п.",
+            "toneOfVoiceDescription": "Стиль формулировок ответов: нейтральный, дружелюбный, официальный и другие варианты."
+          },
           "tones": {
             "standard": "Нейтральный",
             "friendly": "Дружелюбный",
             "official": "Официальный",
             "empathic": "Эмпатичный",
             "minimalist": "Минималистичный"
+          },
+          "responseLengthOptions": {
+            "short": "Короткий (до 200 символов)",
+            "medium": "Средний (до 400 символов)",
+            "long": "Длинный (до 600 символов)"
+          },
+          "addressingOptions": {
+            "ty": "Ты",
+            "vy": "Вы"
+          },
+          "emojiModeOptions": {
+            "none": "Никогда",
+            "minimal": "Минимально",
+            "expressive": "Экспрессивно"
           },
           "isActiveLabel": "Активный",
           "submit": "Отправить",

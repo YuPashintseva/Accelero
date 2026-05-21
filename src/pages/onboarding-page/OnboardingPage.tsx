@@ -1,13 +1,31 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Alert as AntAlert, Button, Card, Flex, Steps, Typography } from 'antd';
+import { Trans, useTranslation } from 'react-i18next';
+import {
+  Alert as AntAlert,
+  Button,
+  Card,
+  Flex,
+  Form,
+  Steps,
+  Spin,
+  Typography,
+} from 'antd';
+import Lottie from 'lottie-react';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
-import { ShopCreateForm } from '../shops-page/components/ShopCreateForm';
-import { AIResponses } from '../shop-settings/components/aiResponses';
-import { fetchShopAiSettings } from '../shop-settings/services';
+import {
+  ShopCreateForm,
+  type ShopCreateFormValues,
+} from '../shops-page/components/ShopCreateForm';
+import {
+  AIResponses,
+  type AIResponsesFormValues,
+} from '../shop-settings/components/aiResponses';
+import { createTelegramLink } from '../shops-page/services';
+import successAnimation from '../../assets/champion.json';
+import styles from './OnboardingPage.module.scss';
 
-type StepKey = 'shop' | 'alerts' | 'ai' | 'done';
+type StepKey = 'shop' | 'ai' | 'done';
 
 export function OnboardingPage() {
   const { t } = useTranslation('onboardingPage');
@@ -23,35 +41,50 @@ export function OnboardingPage() {
   );
 
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
+  const [linkIsLoading, setLinkIsLoading] = useState(false);
+  const [telegramLinkError, setTelegramLinkError] = useState<string | null>(
+    null
+  );
+  const [telegramLinkValue, setTelegramLinkValue] = useState<string | null>(
+    null
+  );
   const activeStep = steps[activeStepIdx]?.key ?? ('shop' as StepKey);
   const [shopId, setShopId] = useState<number | null>(null);
   const [isAiSaved, setIsAiSaved] = useState(false);
+  const [shopFormBusy, setShopFormBusy] = useState(false);
+  const [aiFormBusy, setAiFormBusy] = useState(false);
+  const [shopForm] = Form.useForm<ShopCreateFormValues>();
+  const [aiForm] = Form.useForm<AIResponsesFormValues>();
   const totalMainSteps = 3;
 
-  // Step 3 gating: AI settings are saved (either already exist, or saved now)
-  useEffect(() => {
-    async function checkAiSettings() {
-      if (activeStep !== 'ai' || !shopId) return;
-      try {
-        const existing = await fetchShopAiSettings(shopId);
-        setIsAiSaved(Boolean(existing));
-      } catch {
-        setIsAiSaved(false);
-      }
-    }
-
-    void checkAiSettings();
-  }, [activeStep, shopId]);
-
-  const canGoBack = activeStepIdx > 0;
   const canGoNext =
     activeStep === 'done'
       ? false
       : activeStep === 'shop'
-      ? Boolean(shopId)
+      ? !shopFormBusy
       : activeStep === 'ai'
-      ? Boolean(shopId) && isAiSaved
+      ? Boolean(shopId) && !aiFormBusy
       : false;
+
+  useEffect(() => {
+    if (activeStep === 'done') handleCreateTelegramLink();
+  }, [activeStep]);
+
+  const handleCreateTelegramLink = async () => {
+    try {
+      setTelegramLinkError(null);
+      setTelegramLinkValue(null);
+      setLinkIsLoading(true);
+      const telegramLink = await createTelegramLink();
+      setTelegramLinkValue(telegramLink?.deepLink);
+    } catch (e) {
+      setTelegramLinkError(
+        e instanceof Error ? e.message : t('errors.unknown')
+      );
+    } finally {
+      setLinkIsLoading(false);
+    }
+  };
 
   return (
     <PageShell>
@@ -79,26 +112,32 @@ export function OnboardingPage() {
             items={steps.map((s) => ({ title: s.title }))}
             style={{ flex: 1, minWidth: 280 }}
           />
-          <Button
-            onClick={() => setActiveStepIdx((p) => Math.max(0, p - 1))}
-            disabled={!canGoBack}
-          >
-            {t('buttons.back')}
-          </Button>
         </Flex>
       </Card>
 
       {activeStep === 'shop' ? (
         <Card title={t('steps.shop.cardTitle')}>
           <ShopCreateForm
-            submitLabel={t('steps.shop.submit')}
-            submittingLabel={t('steps.shop.submitting')}
+            form={shopForm}
+            showSubmitButton={false}
+            onBusyChange={setShopFormBusy}
             onCreated={async (shop) => {
               setShopId(shop.id);
               setIsAiSaved(false);
               setActiveStepIdx(1);
             }}
           />
+
+          <Flex justify="end" style={{ marginTop: 16 }}>
+            <Button
+              type="primary"
+              onClick={() => shopForm.submit()}
+              disabled={!canGoNext}
+              loading={shopFormBusy}
+            >
+              {t('buttons.next')}
+            </Button>
+          </Flex>
         </Card>
       ) : null}
 
@@ -114,19 +153,23 @@ export function OnboardingPage() {
           ) : null}
 
           <AIResponses
+            form={aiForm}
             shopId={shopId ?? 0}
+            loadExistingSettings={false}
+            showSubmitButton={false}
+            onBusyChange={setAiFormBusy}
             onAfterSubmit={() => {
               setIsAiSaved(true);
+              setActiveStepIdx((p) => Math.min(steps.length - 1, p + 1));
             }}
           />
 
           <Flex justify="end" style={{ marginTop: 16 }}>
             <Button
               type="primary"
-              onClick={() =>
-                setActiveStepIdx((p) => Math.min(steps.length - 1, p + 1))
-              }
+              onClick={() => aiForm.submit()}
               disabled={!canGoNext}
+              loading={aiFormBusy}
             >
               {t('buttons.next')}
             </Button>
@@ -136,7 +179,33 @@ export function OnboardingPage() {
 
       {activeStep === 'done' ? (
         <Card title={t('steps.done.title')}>
-          <Typography.Text>{t('steps.done.message')}</Typography.Text>
+          {linkIsLoading ? (
+            <div className={styles.loader}>
+              <Spin size="large" />
+            </div>
+          ) : (
+            <div>
+              <div className={styles.massageText}>
+                <Typography.Title level={2} className={styles.title}>
+                  {t('steps.done.message')}
+                </Typography.Title>
+                {telegramLinkValue && !telegramLinkError && (
+                  <Typography.Title level={3}>
+                    <Trans
+                      i18nKey="steps.done.telegramLink"
+                      t={t}
+                      components={{
+                        tg_link: <a href={telegramLinkValue} target="_blank" />,
+                      }}
+                    />
+                  </Typography.Title>
+                )}
+              </div>
+              <div className={styles.animation}>
+                <Lottie animationData={successAnimation} loop autoplay />
+              </div>
+            </div>
+          )}
         </Card>
       ) : null}
     </PageShell>

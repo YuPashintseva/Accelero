@@ -87,12 +87,38 @@
           "customRulesPlaceholder": "Write your custom rules…",
           "toneOfVoiceLabel": "Tone of voice",
           "toneOfVoicePlaceholder": "Select tone of voice",
+          "responseLength": "Response length",
+          "responseLengthPlaceholder": "Select length of your response",
+          "addressing": "Addressing",
+          "addressingPlaceholder": "Addressing type",
+          "emojiMode": "Emoji mode",
+          "emojiModePlaceholder": "How often use emoji in your response",
+          "hints": {
+            "title": "Field hints",
+            "brandNameDescription": "Brand or store name the assistant should use when replying to customers.",
+            "customRulesDescription": "Constraints and guidance: what can or cannot be promised, product specifics, returns policy, etc.",
+            "toneOfVoiceDescription": "How replies should sound: neutral, friendly, formal, and other presets."
+          },
           "tones": {
             "standard": "Standard",
             "friendly": "Friendly",
             "official": "Official",
             "empathic": "Empathic",
             "minimalist": "Minimalist"
+          },
+          "responseLengthOptions": {
+            "short": "Short (less than 200 symbols)",
+            "medium": "Medium (less than 400 symbols)",
+            "long": "Long (less than 600 symbols)"
+          },
+          "addressingOptions": {
+            "ty": "Ty",
+            "vy": "Vy"
+          },
+          "emojiModeOptions": {
+            "none": "None",
+            "minimal": "Minimal",
+            "expressive": "Expressive"
           },
           "isActiveLabel": "Active",
           "submit": "Submit",

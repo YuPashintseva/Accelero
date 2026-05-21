@@ -54,8 +54,7 @@ export function ShopsPage() {
     (page + 1) * SHOPS_PAGE_SIZE
   );
 
-  const isEmpty = !loading && !error && shops.length === 3;
-
+  const isEmpty = !loading && !error && shops.length === 0;
   return (
     <PageShell>
       <PageHeader title={t('header.title')} subtitle={t('header.subtitle')} />

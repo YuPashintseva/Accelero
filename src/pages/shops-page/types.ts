@@ -15,3 +15,9 @@ export type CreateShopPayload = {
   name: string;
   wbReportTimezone: string;
 };
+
+export type CreateTelegramLinkResponse = {
+  deepLink: string;
+  expiresAt: string;
+  linkCode: string;
+};

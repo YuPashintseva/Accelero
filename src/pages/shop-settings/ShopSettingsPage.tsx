@@ -81,13 +81,7 @@ export function ShopSettingsPage() {
               key: 'aiResponses',
               label: t('settings.tabs.aiResponses.title'),
               children: (
-                <AIResponses
-                  key={id ?? ''}
-                  shopId={Number(id)}
-                  products={productsList}
-                  productsLoading={isProductsLoading}
-                  productsError={errorProducts}
-                />
+                <AIResponses key={id ?? ''} shopId={Number(id)} />
               ),
             },
           ]}

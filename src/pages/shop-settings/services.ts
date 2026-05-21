@@ -11,20 +11,44 @@ import type {
 } from './types';
 
 export type ShopAiSettings = {
+  addressing: string;
+  brandDescription: string;
   brandName: string;
-  createdAt?: string;
-  customRules: string;
+  createdAt: string;
+  emojiMode: string;
+  id: number;
   isActive: boolean;
+  representativeName: string;
+  responseLength: string;
+  rules: [
+    {
+      id: number;
+      orderIndex: number;
+      ruleText: string;
+      ruleType: string;
+    }
+  ];
   shopId: number;
+  signature: string;
+  templates: [
+    {
+      category: string;
+      customPrompt: string;
+      enabled: boolean;
+      id: number;
+      toneVoiceOverride: string;
+    }
+  ];
   toneOfVoice: string;
-  updatedAt?: string;
+  updatedAt: string;
 };
 
 export type UpsertShopAiSettingsPayload = {
-  brandName: string;
-  customRules: string;
-  isActive: boolean;
   toneOfVoice: string;
+  responseLength: string;
+  addressing: string;
+  emojiMode: string;
+  isActive: boolean;
 };
 
 export async function fetchShopAlerts({
@@ -36,21 +60,6 @@ export async function fetchShopAlerts({
   limit: number;
   offset: number;
 }): Promise<AlertsApiResponse> {
-  //fix
-  /*if (shopId === DEFAULT_SHOP_ID) {
-    const mock = getMockShopAlertsApiResponse({ shopId, limit, offset });
-    return {
-      ...mock,
-      alerts: mock.alerts.map((a) => ({
-        id: a.id,
-        productId: a.productId,
-        productSizeId: a.productSizeId,
-        status: a.status,
-        type: a.type,
-      })),
-    };
-  }*/
-
   const data = await requestJson<unknown>(
     `${API_ROUTE}v1/shops/${shopId}/alerts?limit=${limit}&offset=${offset}`,
     {
@@ -161,16 +170,7 @@ export async function fetchShopAiSettings(
     throw new Error(message);
   }
 
-  const obj = data as Partial<ShopAiSettings> | null;
-  return {
-    brandName: typeof obj?.brandName === 'string' ? obj.brandName : '',
-    createdAt: typeof obj?.createdAt === 'string' ? obj.createdAt : undefined,
-    customRules: typeof obj?.customRules === 'string' ? obj.customRules : '',
-    isActive: typeof obj?.isActive === 'boolean' ? obj.isActive : true,
-    shopId: typeof obj?.shopId === 'number' ? obj.shopId : shopId,
-    toneOfVoice: typeof obj?.toneOfVoice === 'string' ? obj.toneOfVoice : '',
-    updatedAt: typeof obj?.updatedAt === 'string' ? obj.updatedAt : undefined,
-  };
+  return data as ShopAiSettings | null;
 }
 
 export async function upsertShopAiSettings(
