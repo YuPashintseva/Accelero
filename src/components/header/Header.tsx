@@ -49,8 +49,16 @@ export function Header() {
     try {
       await logout_user();
     } catch (e) {
-      const message = e instanceof Error ? e.message : t('errors.unknown');
-      console.log(message);
+      const message =
+        e instanceof Error
+          ? e.message
+          : typeof e === 'object' &&
+              e !== null &&
+              'message' in e &&
+              typeof (e as { message: unknown }).message === 'string'
+            ? (e as { message: string }).message
+            : t('errors.unknown');
+      console.warn(message);
     } finally {
       googleLogout();
       clearToken();
