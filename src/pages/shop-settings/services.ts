@@ -10,6 +10,16 @@ import type {
   CreateAlertResponse,
 } from './types';
 
+export type ShopAiTemplateCategory = 'positive' | 'neutral' | 'negative';
+
+export type ShopAiTemplate = {
+  category: ShopAiTemplateCategory;
+  customPrompt: string;
+  enabled: boolean;
+  id: number;
+  toneVoiceOverride: string;
+};
+
 export type ShopAiSettings = {
   addressing: string;
   brandDescription: string;
@@ -30,15 +40,7 @@ export type ShopAiSettings = {
   ];
   shopId: number;
   signature: string;
-  templates: [
-    {
-      category: string;
-      customPrompt: string;
-      enabled: boolean;
-      id: number;
-      toneVoiceOverride: string;
-    }
-  ];
+  templates: ShopAiTemplate[];
   toneOfVoice: string;
   updatedAt: string;
 };
@@ -49,6 +51,16 @@ export type UpsertShopAiSettingsPayload = {
   addressing: string;
   emojiMode: string;
   isActive: boolean;
+  brandName: string;
+  brandDescription: string;
+  representativeName: string;
+  signature: string;
+};
+
+export type UpsertShopAiTemplatePayload = {
+  customPrompt: string;
+  enabled: boolean;
+  toneVoiceOverride: string;
 };
 
 export async function fetchShopAlerts({
@@ -179,6 +191,21 @@ export async function upsertShopAiSettings(
 ): Promise<ShopAiSettings> {
   return await requestJson<ShopAiSettings>(
     `${API_ROUTE}v1/shops/${shopId}/ai-settings`,
+    {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export async function upsertShopAiTemplate(
+  shopId: number,
+  category: ShopAiTemplateCategory,
+  payload: UpsertShopAiTemplatePayload
+): Promise<ShopAiTemplate> {
+  return await requestJson<ShopAiTemplate>(
+    `${API_ROUTE}v1/shops/${shopId}/ai-settings/templates/${category}`,
     {
       method: 'PUT',
       headers: getAuthHeaders(),

@@ -81,8 +81,25 @@
         "empty": "No AI responses found.",
         "form": {
           "title": "Create AI response",
+          "sections": {
+            "toneAndStyle": "Tone and style",
+            "brand": "Brand"
+          },
           "brandNameLabel": "Brand name",
           "brandNamePlaceholder": "e.g. Nike",
+          "brandNameExtra": "up to 100 characters",
+          "brandDescriptionLabel": "Brand description",
+          "brandDescriptionPlaceholder": "Tell us about your business…",
+          "brandDescriptionExtra": "up to 500 characters; helps AI understand your business context",
+          "representativeNameLabel": "Representative name",
+          "representativeNamePlaceholder": "Anna, store manager",
+          "representativeNameExtra": "who the reply is from; optional",
+          "signatureLabel": "Signature",
+          "signaturePlaceholder": "Best regards, the store team",
+          "signatureExtra": "up to 100 characters; closing line of the reply",
+          "validation": {
+            "maxLength": "No more than {{max}} characters"
+          },
           "customRulesLabel": "Custom rules",
           "customRulesPlaceholder": "Write your custom rules…",
           "toneOfVoiceLabel": "Tone of voice",
@@ -96,10 +113,14 @@
           "hints": {
             "title": "Field hints",
             "brandNameDescription": "Brand or store name the assistant should use when replying to customers.",
+            "brandDescriptionDescription": "Briefly describe your niche, assortment, and positioning so AI can tailor wording.",
+            "representativeNameDescription": "Name and role in the reply signature, e.g. \"Anna, store manager\".",
+            "signatureDescription": "Closing phrase: thanks, contacts, or a short sign-off.",
             "customRulesDescription": "Constraints and guidance: what can or cannot be promised, product specifics, returns policy, etc.",
             "toneOfVoiceDescription": "How replies should sound: neutral, friendly, formal, and other presets."
           },
           "tones": {
+            "useGeneral": "Use general tone",
             "standard": "Standard",
             "friendly": "Friendly",
             "official": "Official",
@@ -134,6 +155,60 @@
             "active": "Active",
             "inactive": "Inactive"
           }
+        }
+      },
+      "aiPremium": {
+        "title": "AI Premium",
+        "badge": "Pro",
+        "form": {
+          "title": "AI response templates",
+          "sections": {
+            "templates": "Review category templates"
+          },
+          "templates": {
+            "intro": "Set extra instructions and reply tone for each review category.",
+            "customPromptLabel": "Additional AI instructions",
+            "customPromptPlaceholder": "e.g. mention the loyalty program",
+            "toneOverrideLabel": "Reply tone",
+            "toneOverridePlaceholder": "Select tone",
+            "categories": {
+              "positive": {
+                "title": "Positive reviews",
+                "rating": "rating 4–5"
+              },
+              "neutral": {
+                "title": "Neutral reviews",
+                "rating": "rating 3"
+              },
+              "negative": {
+                "title": "Negative reviews",
+                "rating": "rating 1–2"
+              }
+            },
+            "hints": {
+              "title": "Template hints",
+              "customPromptDescription": "Specify what the AI should mention or do in replies for this review category.",
+              "toneOverrideDescription": "Override the general tone for this category only, or keep \"Use general tone\".",
+              "categories": {
+                "positive": "Replies to high ratings: thanks, loyalty, and a warm invite to return.",
+                "neutral": "Balanced tone: clarify details and offer help without being overly emotional.",
+                "negative": "Calm and constructive: acknowledge the issue, suggest next steps, avoid confrontation."
+              }
+            }
+          },
+          "validation": {
+            "maxLength": "No more than {{max}} characters"
+          },
+          "tones": {
+            "useGeneral": "Use general tone",
+            "standard": "Standard",
+            "friendly": "Friendly",
+            "official": "Official",
+            "empathic": "Empathic",
+            "minimalist": "Minimalist"
+          },
+          "submit": "Submit",
+          "noShop": "Select a shop to configure AI templates."
         }
       }
     }

@@ -81,8 +81,25 @@
         "empty": "AI ответы не найдены.",
         "form": {
           "title": "Создать AI ответ",
-          "brandNameLabel": "Бренд",
+          "sections": {
+            "toneAndStyle": "Тон и стиль",
+            "brand": "Бренд"
+          },
+          "brandNameLabel": "Название бренда",
           "brandNamePlaceholder": "например, Nike",
+          "brandNameExtra": "до 100 символов",
+          "brandDescriptionLabel": "Описание бренда",
+          "brandDescriptionPlaceholder": "Расскажите о вашем бизнесе…",
+          "brandDescriptionExtra": "до 500 символов, помогает AI понять контекст вашего бизнеса",
+          "representativeNameLabel": "Имя представителя",
+          "representativeNamePlaceholder": "Анна, менеджер магазина X",
+          "representativeNameExtra": "от кого ответ; можно оставить пустым",
+          "signatureLabel": "Подпись",
+          "signaturePlaceholder": "С уважением, команда магазина",
+          "signatureExtra": "до 100 символов, концовка ответа",
+          "validation": {
+            "maxLength": "Не более {{max}} символов"
+          },
           "customRulesLabel": "Пользовательские правила",
           "customRulesPlaceholder": "Опишите пользовательские правила…",
           "toneOfVoiceLabel": "Тон общения",
@@ -96,10 +113,14 @@
           "hints": {
             "title": "Подсказки по полям",
             "brandNameDescription": "Название бренда или магазина, которое бот будет использовать в ответах покупателям.",
+            "brandDescriptionDescription": "Кратко опишите нишу, ассортимент и позиционирование — так AI точнее подберёт формулировки.",
+            "representativeNameDescription": "Имя и роль в подписи ответа, например: «Анна, менеджер магазина X».",
+            "signatureDescription": "Фраза в конце ответа: благодарность, контакты или пожелание.",
             "customRulesDescription": "Ограничения и пожелания: что можно и нельзя обещать, особенности товаров, политика возвратов и т. п.",
             "toneOfVoiceDescription": "Стиль формулировок ответов: нейтральный, дружелюбный, официальный и другие варианты."
           },
           "tones": {
+            "useGeneral": "Использовать общий",
             "standard": "Нейтральный",
             "friendly": "Дружелюбный",
             "official": "Официальный",
@@ -134,6 +155,60 @@
             "active": "Да",
             "inactive": "Нет"
           }
+        }
+      },
+      "aiPremium": {
+        "title": "AI-Премиум",
+        "badge": "Pro",
+        "form": {
+          "title": "Шаблоны AI-ответов",
+          "sections": {
+            "templates": "Шаблоны по категориям отзывов"
+          },
+          "templates": {
+            "intro": "Настройте дополнительные инструкции и тон ответа для каждой категории отзывов.",
+            "customPromptLabel": "Дополнительные инструкции для AI",
+            "customPromptPlaceholder": "Например: упомяни программу лояльности",
+            "toneOverrideLabel": "Тон ответа",
+            "toneOverridePlaceholder": "Выберите тон",
+            "categories": {
+              "positive": {
+                "title": "Позитивные отзывы",
+                "rating": "рейтинг 4–5"
+              },
+              "neutral": {
+                "title": "Нейтральные отзывы",
+                "rating": "рейтинг 3"
+              },
+              "negative": {
+                "title": "Негативные отзывы",
+                "rating": "рейтинг 1–2"
+              }
+            },
+            "hints": {
+              "title": "Подсказки по шаблонам",
+              "customPromptDescription": "Уточните, что AI должен упомянуть или сделать в ответе для этой категории отзывов.",
+              "toneOverrideDescription": "Переопределите общий тон только для выбранной категории или оставьте «Использовать общий».",
+              "categories": {
+                "positive": "Ответы на высокие оценки: благодарность, укрепление лояльности, приглашение вернуться.",
+                "neutral": "Сбалансированный тон: уточнение деталей, предложение помощи без излишней эмоциональности.",
+                "negative": "Спокойный и конструктивный тон: признание проблемы, шаги по решению, без конфронтации."
+              }
+            }
+          },
+          "validation": {
+            "maxLength": "Не более {{max}} символов"
+          },
+          "tones": {
+            "useGeneral": "Использовать общий",
+            "standard": "Нейтральный",
+            "friendly": "Дружелюбный",
+            "official": "Официальный",
+            "empathic": "Эмпатичный",
+            "minimalist": "Минималистичный"
+          },
+          "submit": "Отправить",
+          "noShop": "Выберите магазин для настройки шаблонов AI."
         }
       }
     }

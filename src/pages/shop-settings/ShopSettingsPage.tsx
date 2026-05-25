@@ -2,15 +2,40 @@ import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Card, Tabs } from 'antd';
+import { CrownOutlined } from '@ant-design/icons';
 import { fetchProducts } from './services';
 import type { Product } from './types';
 import { Alerts } from './components/alerts/Alerts';
 import { AIResponses } from './components/aiResponses';
+import { AIPremium } from './components/aiPremium';
 import { ALL_SHOPS_ITEM } from '../../globals';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
+import styles from './ShopSettingsPage.module.scss';
 
-type TabKey = 'alerts' | 'aiResponses'; // | 'security' | 'subscription';
+type TabKey = 'alerts' | 'aiResponses' | 'aiPremium'; // | 'security' | 'subscription';
+
+function AIPremiumTabLabel({
+  title,
+  badge,
+  active,
+}: {
+  title: string;
+  badge: string;
+  active: boolean;
+}) {
+  return (
+    <span
+      className={`${styles.premiumTabLabel} premiumTabLabel ${
+        active ? styles.premiumTabLabelActive : ''
+      }`}
+    >
+      <span className={styles.premiumTabSparkle}>{badge}</span>
+      <span className={styles.premiumTabText}>{title}</span>
+      <CrownOutlined className={styles.premiumTabIcon} aria-hidden />
+    </span>
+  );
+}
 
 export function ShopSettingsPage() {
   const { t } = useTranslation('shopSettingsPage');
@@ -61,6 +86,9 @@ export function ShopSettingsPage() {
 
       <Card>
         <Tabs
+          className={`${styles.settingsTabs} ${
+            activeTab === 'aiPremium' ? styles.settingsTabsPremiumActive : ''
+          }`}
           activeKey={activeTab}
           onChange={(k) => setActiveTab(k as TabKey)}
           items={[
@@ -82,6 +110,19 @@ export function ShopSettingsPage() {
               label: t('settings.tabs.aiResponses.title'),
               children: (
                 <AIResponses key={id ?? ''} shopId={Number(id)} />
+              ),
+            },
+            {
+              key: 'aiPremium',
+              label: (
+                <AIPremiumTabLabel
+                  title={t('settings.tabs.aiPremium.title')}
+                  badge={t('settings.tabs.aiPremium.badge')}
+                  active={activeTab === 'aiPremium'}
+                />
+              ),
+              children: (
+                <AIPremium key={id ?? ''} shopId={Number(id)} />
               ),
             },
           ]}
