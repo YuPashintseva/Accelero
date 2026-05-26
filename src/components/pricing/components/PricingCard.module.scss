@@ -1,6 +1,24 @@
 .card {
   height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  :global(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
 }
 
 .featured {
@@ -43,6 +61,72 @@
   margin-top: 2px;
 }
 
+.billingPeriods {
+  padding: 16px 0px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.billingPeriodsTitle {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.billingPeriodsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.billingPeriodOption {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  margin: 0;
+  line-height: 1.4;
+
+  :global(.ant-radio) {
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+}
+
+.billingPeriodLabel {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.billingPeriodPrices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.billingPeriodOriginal {
+  color: #94a3b8;
+  font-size: 13px;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.billingPeriodWithoutDiscount {
+  font-weight: bold;
+}
+
+.billingPeriodDiscounted {
+  color: #15803d;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.billingPeriodSavings {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
 .cta {
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 14px;
 }

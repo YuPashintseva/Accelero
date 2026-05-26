@@ -30,27 +30,64 @@
     "title": "Pricing",
     "subtitle": "Simple and transparent plans tailored to your business needs.",
     "currency": " ₸",
+    "currencyRub": " ₽",
+    "currencyToggle": {
+      "kzt": "Tenge",
+      "rub": "Rubles"
+    },
     "period": "/month",
+    "billingPeriods": {
+      "title": "Subscription term",
+      "option": "{{months}} mo — {{discount}}% off",
+      "optionPlain": "{{months}} mo",
+      "savings": "Save {{amount}}{{currency}}"
+    },
     "plans": {
       "starter": {
-        "name": "Starter",
-        "description": "A great choice if you're just getting started with our product.",
+        "name": "Start",
+        "description": "Essential alerts and reply settings to get started on the marketplace.",
         "features": [
-          "Auto-replies to customer reviews",
-          "Telegram notifications for order statuses",
-          "Connect up to 3 phone numbers",
-          "Fast and friendly support"
+          "Connect 1 store",
+          "50 AI replies",
+          "Telegram alerts for new orders",
+          "Alerts for purchases and returns",
+          "Price change alerts with quick restore to the previous price",
+          "Basic warehouse stock alerts",
+          "Stock forecast for 3 and 7 days at current sales",
+          "Two reply tones: friendly or formal",
+          "Configurable reply length",
+          "Address customers with informal or formal pronouns"
         ],
         "cta": "Get started today"
       },
-      "turbo": {
-        "name": "Turbo",
-        "description": "A plan that helps your business grow.",
+      "business": {
+        "name": "Business",
+        "description": "Analytics, customer replies, and stock forecasts for a growing store.",
         "features": [
-          "Priority support",
-          "Connect up to 10 phone numbers",
-          "Clear and simple analytics",
-          "Restocking recommendations"
+          "Everything in Start",
+          "Connect 2 stores",
+          "200 AI replies",
+          "Early warehouse stock alerts",
+          "14- and 30-day stock forecasts with replenishment batch sizing",
+          "Customer question alerts and replies via Telegram bot",
+          "Review analytics: top complaints and praise",
+          "Weekly and monthly ABC sales analysis",
+          "Daily digests on cancellations and purchases",
+          "Five reply tones: friendly, formal, empathetic, neutral, minimalist",
+          "Emojis in replies to buyers",
+          "Custom signature at the end of replies"
+        ],
+        "cta": "Get started today"
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Full stock control and flexible replies built for scaling your business.",
+        "features": [
+          "Everything in Business",
+          "Connect up to 5 stores",
+          "800 AI replies",
+          "Customizable warehouse stock alerts",
+          "Separate reply instructions for each star rating"
         ],
         "cta": "Get started today"
       }
@@ -70,7 +107,7 @@
       },
       "addStore": {
         "title": "Add a store",
-        "description": "Connect Wildberries or Ozon."
+        "description": "Connect your Wildberries store."
       }
     }
   },

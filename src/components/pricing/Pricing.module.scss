@@ -1,0 +1,11 @@
+.currencyToggle {
+  margin-bottom: 24px;
+}
+
+.col {
+  display: flex;
+
+  > * {
+    width: 100%;
+  }
+}
