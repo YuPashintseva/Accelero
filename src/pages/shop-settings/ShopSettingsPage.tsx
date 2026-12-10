@@ -46,30 +46,30 @@ export function ShopSettingsPage() {
   const [errorProducts, setErrorProducts] = useState<string | null>(null);
 
   useEffect(() => {
-    async function load() {
+    if (!id) return;
+    const controller = new AbortController();
+
+    async function load(shopId: string) {
       try {
         setIsProductsLoading(true);
         setErrorProducts(null);
 
-        if (!id) {
-          setProductsList([]);
-          setErrorProducts(null);
-          setIsProductsLoading(false);
-          return;
-        }
-
-        const data = await fetchProducts(id);
-        const allShopsItem = ALL_SHOPS_ITEM as Product;
+        setProductsList([]);
+        const data = await fetchProducts(shopId, controller.signal);
+        if (controller.signal.aborted) return;
+        const allShopsItem = ALL_SHOPS_ITEM satisfies Product;
         setProductsList(Array.isArray(data) ? [allShopsItem, ...data] : []);
       } catch (e) {
+        if (controller.signal.aborted) return;
         setErrorProducts(e instanceof Error ? e.message : 'Error');
         setProductsList([]);
       } finally {
-        setIsProductsLoading(false);
+        if (!controller.signal.aborted) setIsProductsLoading(false);
       }
     }
 
-    void load();
+    void load(id);
+    return () => controller.abort();
   }, [id]);
 
   return (

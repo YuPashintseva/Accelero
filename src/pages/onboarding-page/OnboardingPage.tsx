@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   Alert as AntAlert,
@@ -66,17 +66,14 @@ export function OnboardingPage() {
       ? Boolean(shopId) && !aiFormBusy
       : false;
 
-  useEffect(() => {
-    if (activeStep === 'done') handleCreateTelegramLink();
-  }, [activeStep]);
-
   const handleCreateTelegramLink = async () => {
     try {
       setTelegramLinkError(null);
       setTelegramLinkValue(null);
       setLinkIsLoading(true);
       const telegramLink = await createTelegramLink();
-      setTelegramLinkValue(telegramLink?.deepLink);
+      if (!telegramLink?.deepLink) throw new Error(t('errors.unknown'));
+      setTelegramLinkValue(telegramLink.deepLink);
     } catch (e) {
       setTelegramLinkError(
         e instanceof Error ? e.message : t('errors.unknown')
@@ -160,7 +157,8 @@ export function OnboardingPage() {
             onBusyChange={setAiFormBusy}
             onAfterSubmit={() => {
               setIsAiSaved(true);
-              setActiveStepIdx((p) => Math.min(steps.length - 1, p + 1));
+              setActiveStepIdx(2);
+              void handleCreateTelegramLink();
             }}
           />
 
@@ -189,13 +187,25 @@ export function OnboardingPage() {
                 <Typography.Title level={2} className={styles.title}>
                   {t('steps.done.message')}
                 </Typography.Title>
-                {telegramLinkValue && !telegramLinkError && (
+                {telegramLinkError && (
+                  <AntAlert
+                    type="error"
+                    showIcon
+                    message={telegramLinkError}
+                    action={
+                      <Button onClick={() => void handleCreateTelegramLink()}>
+                        {t('buttons.retry')}
+                      </Button>
+                    }
+                  />
+                )}
+                {telegramLinkValue && (
                   <Typography.Title level={3}>
                     <Trans
                       i18nKey="steps.done.telegramLink"
                       t={t}
                       components={{
-                        tg_link: <a href={telegramLinkValue} target="_blank" />,
+                        tg_link: <a href={telegramLinkValue} target="_blank" rel="noopener noreferrer" />,
                       }}
                     />
                   </Typography.Title>

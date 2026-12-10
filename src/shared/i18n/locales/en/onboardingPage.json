@@ -7,6 +7,7 @@
     "step": "Step {{current}} of {{total}}"
   },
   "buttons": {
+    "retry": "Retry",
     "back": "Back",
     "next": "Next",
     "finish": "Finish"

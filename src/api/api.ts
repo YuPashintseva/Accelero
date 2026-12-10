@@ -1,56 +1,45 @@
 import { API_ROUTE } from '../globals';
 import { getToken } from '../shared/auth';
+import { ApiError, requestJson } from '../shared/lib/api/client';
 
-export async function register_user(email: string, password: string) {
-  const res = await fetch(`${API_ROUTE}v1/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw {
-      status: res.status,
-      message: data?.error || 'Request failed',
-    };
+async function authenticate(action: 'login' | 'register' | 'google', credentials: object) {
+  const data = await requestJson<{ accessToken?: unknown } | null>(
+    `${API_ROUTE}v1/auth/${action}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials),
+    }
+  );
+
+  if (typeof data?.accessToken !== 'string' || !data.accessToken.trim()) {
+    throw new Error('Authentication response did not contain an access token');
   }
-  return data;
+  return data.accessToken;
 }
 
-export async function login_user(email: string, password: string) {
-  const res = await fetch(`${API_ROUTE}v1/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw {
-      status: res.status,
-      message: data?.error || 'Request failed',
-    };
-  }
-  return data;
+export function registerUser(email: string, password: string) {
+  return authenticate('register', { email, password });
 }
 
-export async function logout_user() {
+export function loginUser(email: string, password: string) {
+  return authenticate('login', { email, password });
+}
+
+export function loginWithGoogle(idToken: string) {
+  return authenticate('google', { idToken });
+}
+
+export async function logoutUser() {
   const token = getToken();
-  if (!token) return null;
+  if (!token) return;
 
-  const res = await fetch(`${API_ROUTE}v1/auth/logout`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  const data = await res.json().catch(() => null);
-  // Session may already be invalid on the server — still clear local state.
-  if (!res.ok && res.status !== 401) {
-    throw {
-      status: res.status,
-      message: data?.error || 'Request failed',
-    };
+  try {
+    await requestJson<unknown>(`${API_ROUTE}v1/auth/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (error) {
+    if (!(error instanceof ApiError && error.status === 401)) throw error;
   }
-  return data;
 }

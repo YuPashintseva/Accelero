@@ -7,11 +7,15 @@ import type {
   CreateTelegramLinkResponse,
 } from './types';
 
-export async function fetchShops(): Promise<ShopsApiResponse> {
-  return await requestJson<ShopsApiResponse>(`${API_ROUTE}v1/shops`, {
+export async function fetchShops(signal?: AbortSignal): Promise<Shop[]> {
+  const data = await requestJson<ShopsApiResponse>(`${API_ROUTE}v1/shops`, {
     method: 'GET',
     headers: getAuthHeaders(),
+    signal,
   });
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.shops)) return data.shops;
+  throw new Error('Invalid shops response');
 }
 
 export async function createShop(payload: CreateShopPayload): Promise<Shop> {
@@ -23,7 +27,7 @@ export async function createShop(payload: CreateShopPayload): Promise<Shop> {
 }
 
 export async function createTelegramLink(): Promise<CreateTelegramLinkResponse> {
-  return await requestJson<any>(`${API_ROUTE}v1/auth/link-telegram`, {
+  return await requestJson<CreateTelegramLinkResponse>(`${API_ROUTE}v1/auth/link-telegram`, {
     method: 'POST',
     headers: getAuthHeaders(),
   });

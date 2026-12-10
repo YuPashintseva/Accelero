@@ -1,21 +1,39 @@
+import { clearToken, getToken } from '../../auth';
+
+export class ApiError extends Error {
+  constructor(public readonly status: number, message: string) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+function redirectToLogin() {
+  if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+    window.location.assign('/login');
+  }
+}
+
 export async function requestJson<T>(
   input: RequestInfo | URL,
   init: RequestInit
 ): Promise<T> {
   const res = await fetch(input, init);
-  const rawBody = await res.text();
-  const data: unknown = rawBody ? JSON.parse(rawBody) : null;
-
-  if (res.status === 401) {
-    try {
-      localStorage.removeItem('token');
-    } catch {
-      // ignore
+  if (res.status === 401 && !init.signal?.aborted) {
+    const authorization = new Headers(init.headers).get('Authorization');
+    const token = authorization ? getToken() : null;
+    if (token && authorization === `Bearer ${token}`) {
+      clearToken();
+      redirectToLogin();
     }
+  }
 
-    // Avoid redirect loops if we're already on the login page.
-    if (typeof window !== 'undefined' && window.location?.pathname !== '/login') {
-      window.location.assign('/login');
+  const rawBody = await res.text();
+  let data: unknown = null;
+  if (rawBody.trim()) {
+    try {
+      data = JSON.parse(rawBody);
+    } catch {
+      if (res.ok) throw new ApiError(res.status, 'Invalid JSON response');
     }
   }
 
@@ -24,19 +42,17 @@ export async function requestJson<T>(
     const message =
       (typeof maybeObj?.error === 'string' ? maybeObj.error : undefined) ||
       (typeof maybeObj?.message === 'string' ? maybeObj.message : undefined) ||
-      'Request failed';
-    throw new Error(message);
+      `Request failed (${res.status})`;
+    throw new ApiError(res.status, message);
   }
 
   return data as T;
 }
 
 export function getAuthHeaders() {
-  const token = localStorage.getItem('token');
+  const token = getToken();
   if (!token) {
-    if (typeof window !== 'undefined' && window.location?.pathname !== '/login') {
-      window.location.assign('/login');
-    }
+    redirectToLogin();
     throw new Error('Not authenticated');
   }
 

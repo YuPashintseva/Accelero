@@ -12,31 +12,27 @@ import {
   Layout,
   Typography,
 } from 'antd';
-import { login_user } from '../../api/api';
+import { loginUser, loginWithGoogle } from '../../api/api';
+import { setToken } from '../../shared/auth';
 import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
 import styles from './LoginPage.module.scss';
 
-type Props = {
-  onGoogleSuccess: (idToken: string) => void;
-};
-
-export function LoginPage({ onGoogleSuccess }: Props) {
+export function LoginPage() {
   const navigate = useNavigate();
   const { t } = useTranslation('auth');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (values: { email: string; password: string }) => {
+  const signIn = async (requestToken: () => Promise<string>) => {
+    if (submitting) return;
     try {
       setError(null);
       setSubmitting(true);
-      const data = await login_user(values.email, values.password);
-      localStorage.setItem('token', data.accessToken);
+      setToken(await requestToken());
       navigate('/shops');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : t('errors.occurred');
-      console.log(err);
       setError(message);
     } finally {
       setSubmitting(false);
@@ -65,7 +61,9 @@ export function LoginPage({ onGoogleSuccess }: Props) {
 
             <Form
               layout="vertical"
-              onFinish={handleSubmit}
+              onFinish={({ email, password }: { email: string; password: string }) =>
+                signIn(() => loginUser(email, password))
+              }
               requiredMark="optional"
             >
               <Form.Item
@@ -115,11 +113,11 @@ export function LoginPage({ onGoogleSuccess }: Props) {
                 width="360"
                 onSuccess={(credentialResponse) => {
                   const idToken = credentialResponse.credential;
-                  if (!idToken) return;
-                  onGoogleSuccess(idToken);
+                  if (idToken) void signIn(() => loginWithGoogle(idToken));
+                  else setError(t('errors.occurred'));
                 }}
                 onError={() => {
-                  console.log('Google login failed');
+                  setError(t('errors.occurred'));
                 }}
               />
             </Flex>

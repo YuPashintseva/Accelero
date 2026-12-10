@@ -19,40 +19,33 @@ export function ShopsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [shops, setShops] = useState<Shop[]>([]);
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(1);
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true);
-        setError(null);
+    const controller = new AbortController();
 
-        const data = await fetchShops();
-        const normalized = Array.isArray(data)
-          ? data
-          : (data as { shops: Shop[] })?.shops ?? [];
-        setShops(normalized);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : 'Error');
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchShops(controller.signal);
+        if (controller.signal.aborted) return;
+        setShops(data);
+        const lastPage = Math.max(1, Math.ceil(data.length / SHOPS_PAGE_SIZE));
+        setPage((current) => Math.min(current, lastPage));
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setError(error instanceof Error ? error.message : 'Error');
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
 
-    load();
-  }, []);
-
-  useEffect(() => {
-    setPage((prev) => {
-      const totalPages = Math.max(1, Math.ceil(shops.length / SHOPS_PAGE_SIZE));
-      return Math.min(prev, totalPages - 1);
-    });
-  }, [shops.length]);
-
-  const visibleShops = shops.slice(
-    page * SHOPS_PAGE_SIZE,
-    (page + 1) * SHOPS_PAGE_SIZE
-  );
+    void load();
+    return () => controller.abort();
+  }, [revision]);
 
   const isEmpty = !loading && !error && shops.length === 0;
   return (
@@ -87,13 +80,13 @@ export function ShopsPage() {
           <Table<Shop>
             rowKey={(shop) => shop.id}
             loading={loading}
-            dataSource={visibleShops}
+            dataSource={shops}
             locale={{ emptyText: t('table.empty') }}
             pagination={{
-              current: page + 1,
+              current: page,
               pageSize: SHOPS_PAGE_SIZE,
               total: shops.length,
-              onChange: (p) => setPage(p - 1),
+              onChange: setPage,
               showSizeChanger: false,
             }}
             columns={[
@@ -122,11 +115,9 @@ export function ShopsPage() {
                   <Tooltip title={t('table.settingsButton')}>
                     <Button
                       icon={<SettingOutlined />}
-                      onClick={() => {
-                        const url = `/shops/${shop.id}`;
-                        const win = window.open(url, '_blank');
-                        if (win) win.opener = null;
-                      }}
+                      href={`/shops/${shop.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       {t('table.settingsButton')}
                     </Button>
@@ -147,23 +138,7 @@ export function ShopsPage() {
             </Typography.Text>
           }
         >
-          <ShopCreateForm
-            onCreated={async () => {
-              try {
-                setLoading(true);
-                setError(null);
-                const data = await fetchShops();
-                const normalized = Array.isArray(data)
-                  ? data
-                  : (data as { shops: Shop[] })?.shops ?? [];
-                setShops(normalized);
-              } catch (e) {
-                setError(e instanceof Error ? e.message : 'Error');
-              } finally {
-                setLoading(false);
-              }
-            }}
-          />
+          <ShopCreateForm onCreated={() => setRevision((value) => value + 1)} />
         </Card>
       )}
     </PageShell>

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Alert, Button, Flex, Form, Input, Layout, Typography } from 'antd';
-import { register_user } from '../../api/api';
+import { registerUser } from '../../api/api';
+import { setToken } from '../../shared/auth';
 import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
 import styles from './RegistrationPage.module.scss';
@@ -19,19 +20,17 @@ export function RegistrationPage() {
     confirmPassword: string;
   }) => {
     const { email, password, confirmPassword } = values;
-    if (password.trim() !== confirmPassword.trim()) {
+    if (password !== confirmPassword) {
       setError(t('validation.passwordsNoMatch'));
       return;
     }
     try {
       setError(null);
       setSubmitting(true);
-      const data = await register_user(email, password);
-      localStorage.setItem('token', data.accessToken);
+      setToken(await registerUser(email, password));
       navigate('/');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : t('errors.occurred');
-      console.log(err);
       setError(message);
     } finally {
       setSubmitting(false);

@@ -3,13 +3,12 @@ import { googleLogout } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../shared/i18n';
-import { isUserAuthorized } from '../../shared/auth';
 import rocket from '../../assets/rocket.gif';
 import avatar from '../../assets/avatar.png';
 import { Container } from '../ui/container';
-import { clearToken, getGoogleUser } from '../../shared/auth';
+import { clearToken, getGoogleUser, isUserAuthorized } from '../../shared/auth';
 import { getNavLinks } from './functions';
-import { logout_user } from '../../api/api';
+import { logoutUser } from '../../api/api';
 import {
   Avatar,
   Button,
@@ -30,11 +29,12 @@ import styles from './Header.module.scss';
 
 export function Header() {
   const { t } = useTranslation('common');
-  const navLinks = getNavLinks(t, isUserAuthorized());
+  const isAuthorized = isUserAuthorized();
+  const navLinks = getNavLinks(t, isAuthorized);
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const [user, setUser] = useState(getGoogleUser());
+  const user = getGoogleUser();
 
   const currentLanguage = i18n.language || 'en';
 
@@ -47,7 +47,7 @@ export function Header() {
 
   const handleLogout = useCallback(async () => {
     try {
-      await logout_user();
+      await logoutUser();
     } catch (e) {
       const message =
         e instanceof Error
@@ -62,7 +62,6 @@ export function Header() {
     } finally {
       googleLogout();
       clearToken();
-      setUser(null);
       setMobileOpen(false);
       navigate('/login', { replace: true });
     }
@@ -85,7 +84,7 @@ export function Header() {
         onClick: () => void handleLogout(),
       },
     ],
-    [handleLogout, navigate, t]
+    [handleLogout, navigate, t],
   );
 
   const handleNavClick = useCallback(
@@ -101,7 +100,7 @@ export function Header() {
       const url = `${window.location.origin}${path}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     },
-    [navigate]
+    [navigate],
   );
 
   const navMenuItems = useMemo(
@@ -113,7 +112,7 @@ export function Header() {
           handleNavClick(l.href);
         },
       })),
-    [handleNavClick, navLinks]
+    [handleNavClick, navLinks],
   );
 
   return (
@@ -153,7 +152,7 @@ export function Header() {
             />
 
             <div className="app-hide-mobile">
-              {!user ? (
+              {!isAuthorized ? (
                 <Space>
                   <Button type="text" onClick={() => navigate('/login')}>
                     {t('header.signin')}
@@ -175,7 +174,7 @@ export function Header() {
                         src={user?.picture || avatar}
                         alt="avatar"
                       />
-                      <span className={styles.userName}>{user.name}</span>
+                      <span className={styles.userName}>{user?.name}</span>
                     </Space>
                   </Button>
                 </Dropdown>
@@ -213,7 +212,7 @@ export function Header() {
           </Space>
         </div>
         <div className={styles.drawerActions}>
-          {!user ? (
+          {!isAuthorized ? (
             <Space direction="vertical" className={styles.fullWidth}>
               <Button block onClick={() => navigate('/login')}>
                 {t('header.signin')}

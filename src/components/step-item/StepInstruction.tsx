@@ -12,11 +12,11 @@ type Props = {
 export function StepInstruction({ steps }: Props) {
   return (
     <Steps
-      direction="vertical"
+      orientation="vertical"
       size="small"
       items={steps.map((s) => ({
         title: s.title,
-        description: s.description,
+        content: s.description,
       }))}
     />
   );

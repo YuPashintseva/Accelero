@@ -1,7 +1,5 @@
 import { API_ROUTE } from '../../globals';
-import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
-//import { getMockShopAlertsApiResponse } from './mockShopAlerts';
-//import { DEFAULT_SHOP_ID } from '../../globals';
+import { ApiError, getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import type {
   AlertsApiResponse,
   Alert,
@@ -30,14 +28,12 @@ export type ShopAiSettings = {
   isActive: boolean;
   representativeName: string;
   responseLength: string;
-  rules: [
-    {
-      id: number;
-      orderIndex: number;
-      ruleText: string;
-      ruleType: string;
-    }
-  ];
+  rules: {
+    id: number;
+    orderIndex: number;
+    ruleText: string;
+    ruleType: string;
+  }[];
   shopId: number;
   signature: string;
   templates: ShopAiTemplate[];
@@ -100,13 +96,15 @@ export async function fetchShopAlerts({
 }
 
 export async function fetchProducts(
-  shopId: string
+  shopId: string,
+  signal?: AbortSignal
 ): Promise<ProductsApiResponse> {
   return await requestJson<ProductsApiResponse>(
-    `${API_ROUTE}v1/products?id=${shopId}`,
+    `${API_ROUTE}v1/products?id=${encodeURIComponent(shopId)}`,
     {
       method: 'GET',
       headers: getAuthHeaders(),
+      signal,
     }
   );
 }
@@ -163,26 +161,15 @@ export async function deleteAlert({
 export async function fetchShopAiSettings(
   shopId: number
 ): Promise<ShopAiSettings | null> {
-  const res = await fetch(`${API_ROUTE}v1/shops/${shopId}/ai-settings`, {
-    method: 'GET',
-    headers: getAuthHeaders(),
-  });
-
-  if (res.status === 404) return null;
-
-  const rawBody = await res.text();
-  const data: unknown = rawBody ? JSON.parse(rawBody) : null;
-
-  if (!res.ok) {
-    const maybeObj = data as { error?: unknown; message?: unknown } | null;
-    const message =
-      (typeof maybeObj?.error === 'string' ? maybeObj.error : undefined) ||
-      (typeof maybeObj?.message === 'string' ? maybeObj.message : undefined) ||
-      'Request failed';
-    throw new Error(message);
+  try {
+    return await requestJson<ShopAiSettings | null>(
+      `${API_ROUTE}v1/shops/${shopId}/ai-settings`,
+      { method: 'GET', headers: getAuthHeaders() }
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
   }
-
-  return data as ShopAiSettings | null;
 }
 
 export async function upsertShopAiSettings(

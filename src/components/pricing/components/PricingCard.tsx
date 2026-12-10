@@ -11,7 +11,7 @@ import {
   type PricingCurrency,
 } from '../constants';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, List, Radio, Tag, Typography } from 'antd';
+import { Button, Card, Radio, Tag, Typography } from 'antd';
 import { CheckOutlined } from '@ant-design/icons';
 import { cn } from '../../../shared/lib/cn';
 import styles from './PricingCard.module.scss';
@@ -67,18 +67,14 @@ export function PricingCard({
         <Typography.Paragraph type="secondary" className={styles.description}>
           {t(plan.descriptionKey)}
         </Typography.Paragraph>
-        <List
-          size="small"
-          dataSource={plan.featureKeys}
-          renderItem={(key) => (
-            <List.Item>
-              <div className={styles.featureRow}>
-                <CheckOutlined className={styles.checkIcon} />
-                <span>{t(key)}</span>
-              </div>
-            </List.Item>
-          )}
-        />
+        <ul className={styles.featureList} role="list">
+          {plan.featureKeys.map((key) => (
+            <li key={key} className={styles.featureRow}>
+              <CheckOutlined className={styles.checkIcon} aria-hidden />
+              <span>{t(key)}</span>
+            </li>
+          ))}
+        </ul>
         <div className={styles.cta}>
           <div className={styles.billingPeriods}>
             <Typography.Text strong className={styles.billingPeriodsTitle}>

@@ -50,10 +50,21 @@
   margin-top: 12px;
 }
 
+.featureList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .featureRow {
   display: flex;
   gap: 10px;
   align-items: flex-start;
+  padding: 8px 16px;
+}
+
+.featureRow + .featureRow {
+  border-top: 1px solid rgba(5, 5, 5, 0.06);
 }
 
 .checkIcon {
