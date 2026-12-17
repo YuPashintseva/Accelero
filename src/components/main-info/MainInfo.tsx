@@ -1,5 +1,5 @@
-import Lottie from 'lottie-react';
-import animationData from '../../assets/main.json';
+import { LottieAnimation } from '../../shared/ui/LottieAnimation';
+import animationUrl from '../../assets/main.json?url';
 import { Trans, useTranslation } from 'react-i18next';
 import { Container } from '../ui/container';
 import { Typography } from 'antd';
@@ -34,7 +34,7 @@ export function MainInfo() {
 
           <div className={styles.animationRow}>
             <div className={styles.animationWrap}>
-              <Lottie animationData={animationData} loop autoplay />
+              <LottieAnimation src={animationUrl} />
             </div>
           </div>
         </div>

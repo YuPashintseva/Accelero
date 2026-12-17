@@ -40,6 +40,7 @@
 }
 
 .animationRow {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,4 +49,10 @@
 .animationWrap {
   width: 100%;
   max-width: 460px;
+
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
 }

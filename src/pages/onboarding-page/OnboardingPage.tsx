@@ -13,7 +13,7 @@ import {
   Spin,
   Typography,
 } from 'antd';
-import Lottie from 'lottie-react';
+import { LottieAnimation } from '../../shared/ui/LottieAnimation';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
 import {
@@ -25,7 +25,7 @@ import {
   type AIResponsesFormValues,
 } from '../shop-settings/components/aiResponses';
 import { createTelegramLink } from '../shops-page/services';
-import successAnimation from '../../assets/champion.json';
+import successAnimation from '../../assets/champion.json?url';
 import styles from './OnboardingPage.module.scss';
 
 type StepKey = 'shop' | 'ai' | 'done';
@@ -220,7 +220,7 @@ export function OnboardingPage() {
                 )}
               </div>
               <div className={styles.animation}>
-                <Lottie animationData={successAnimation} loop autoplay />
+                <LottieAnimation src={successAnimation} />
               </div>
             </div>
           )}

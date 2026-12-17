@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { demoProfile, isDemoMode } from '../../shared/demo/config';
 import i18n from '../../shared/i18n';
-import rocket from '../../assets/rocket.gif';
+import { Rocket } from 'lucide-react';
 import avatar from '../../assets/avatar.png';
 import { Container } from '../ui/container';
 import { clearToken, getGoogleUser, isUserAuthorized } from '../../shared/auth';
@@ -131,7 +131,7 @@ export function Header() {
       <Container>
         <Flex align="center" justify="space-between" className={styles.row}>
           <Link to="/" className={styles.brandLink}>
-            <img src={rocket} width={28} height={28} alt="Accellero" />
+            <Rocket size={28} color="#9b12b1" strokeWidth={1.8} aria-hidden="true" />
             <Typography.Text strong className={styles.brandText}>
               Accellero
             </Typography.Text>

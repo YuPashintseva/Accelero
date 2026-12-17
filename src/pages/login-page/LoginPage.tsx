@@ -14,7 +14,6 @@ import {
 } from 'antd';
 import { loginUser, loginWithGoogle } from '../../api/api';
 import { setToken } from '../../shared/auth';
-import rocket from '../../assets/rocket.gif';
 import { AuthCard } from '../../shared/ui/auth/AuthCard';
 import styles from './LoginPage.module.scss';
 
@@ -44,7 +43,6 @@ export function LoginPage() {
       <Layout.Content className={styles.content}>
         <Flex align="center" justify="center" className={styles.center}>
           <AuthCard
-            logoSrc={rocket}
             brand="Accellero"
             title={t('header.title')}
             subtitle={t('login.subtitle')}

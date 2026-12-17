@@ -1,5 +1,5 @@
-import Lottie from 'lottie-react';
-import errorPage from '../../assets/Error404.json';
+import { LottieAnimation } from '../../shared/ui/LottieAnimation';
+import animationUrl from '../../assets/Error404.json?url';
 import { useTranslation } from 'react-i18next';
 import { Card, Flex, Typography } from 'antd';
 import { PageShell } from '../../shared/ui/layout/PageShell';
@@ -16,7 +16,7 @@ export function NotFoundPage() {
             {t('notFound.title')}
           </Typography.Title>
           <div className={styles.animation}>
-            <Lottie animationData={errorPage} loop autoplay />
+            <LottieAnimation src={animationUrl} />
           </div>
         </Card>
       </Flex>

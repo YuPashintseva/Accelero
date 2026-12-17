@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Alert, Button, Card, Grid, Table, Tag, Tooltip, Typography } from 'antd';
 import { SettingOutlined } from '@ant-design/icons';
-import Lottie from 'lottie-react';
+import { LottieAnimation } from '../../shared/ui/LottieAnimation';
 import { isDemoMode } from '../../shared/demo/config';
 import { fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop } from './types';
 import { PageShell } from '../../shared/ui/layout/PageShell';
 import { PageHeader } from '../../shared/ui/layout/PageHeader';
-import thinkingAnimation from '../../assets/thinking.json';
+import thinkingAnimation from '../../assets/thinking.json?url';
 import { ShopCreateForm } from './components/ShopCreateForm';
 import styles from './ShopsPage.module.scss';
 
@@ -80,7 +80,7 @@ export function ShopsPage() {
         {isEmpty ? (
           <div className={styles.emptyState}>
             <div className={styles.emptyAnimation}>
-              <Lottie animationData={thinkingAnimation} loop autoplay />
+              <LottieAnimation src={thinkingAnimation} aspectRatio="10 / 9" />
             </div>
 
             <Typography.Text className={styles.emptyTitle}>

@@ -15,7 +15,7 @@ import ruShopSettingsPage from './locales/ru/shopSettingsPage.json';
 import ruOnboardingPage from './locales/ru/onboardingPage.json';
 import ruTokenInstructionsPage from './locales/ru/tokenInstructionsPage.json';
 
-const savedLanguage = localStorage.getItem('language') || 'ru';
+const savedLanguage = localStorage.getItem('language') || 'en';
 
 i18n.use(initReactI18next).init({
   resources: {

@@ -1,79 +1,20 @@
-# React + TypeScript + Vite
+# Accellero
+
+Accellero is a React and TypeScript dashboard for marketplace sellers. Sellers can connect shops, configure stock and price alerts, and customize review response settings.
+
+## Development and builds
+
+Install dependencies with `npm ci`. Run `npm run dev` for the app with authentication and the live API. Run `npm run lint` to check the code.
+
+| Mode | Build | Output | Local preview |
+| --- | --- | --- | --- |
+| Live | `npm run build` | `dist/` | `npm run preview` |
+| Demo | `npm run build:demo` | `dist/demo/` | `npm run preview -- --outDir dist/demo` |
+
+For separate deployments, publish the live build before building the demo. The live build clears `dist/`, including any previous demo. To keep both builds locally, build live first and demo second. Serve each output directory as its own site root.
 
 ## Presentation demo
 
 Run `npm run demo` and open the URL printed by Vite. Use **My shops** in the header or go directly to `/shops`. Shop settings, onboarding and account settings are accessible without signing in. Shops, alerts and AI settings can be edited locally and reset when the page is reloaded.
 
 Use `npm run build:demo` to create a static demo in `dist/demo`. Upload that folder to Netlify Drop. The build includes a `_redirects` file so links such as `/shops/1` work when opened directly. On other hosts, serve the folder as the site root with an SPA fallback to `index.html`.
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
