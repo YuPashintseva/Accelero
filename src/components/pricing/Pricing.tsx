@@ -16,9 +16,10 @@ const defaultSelectedPlanKey =
 export function Pricing() {
   const { t } = useTranslation('common');
   const [selectedPlanKey, setSelectedPlanKey] = useState(defaultSelectedPlanKey);
-  const [currency, setCurrency] = useState<PricingCurrency>('kzt');
+  const [currency, setCurrency] = useState<PricingCurrency>('usd');
 
   const currencyOptions: { label: string; value: PricingCurrency }[] = [
+    { label: t(pricingCurrencyLabelKeys.usd), value: 'usd' },
     { label: t(pricingCurrencyLabelKeys.kzt), value: 'kzt' },
     { label: t(pricingCurrencyLabelKeys.rub), value: 'rub' },
   ];

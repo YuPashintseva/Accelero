@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## Presentation demo
+
+Run `npm run demo` and open the URL printed by Vite. Use **My shops** in the header or go directly to `/shops`. Shop settings, onboarding and account settings are accessible without signing in. Shops, alerts and AI settings can be edited locally and reset when the page is reloaded.
+
+Use `npm run build:demo` to create a static demo in `dist/demo`. Upload that folder to Netlify Drop. The build includes a `_redirects` file so links such as `/shops/1` work when opened directly. On other hosts, serve the folder as the site root with an SPA fallback to `index.html`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
 import { Spin } from 'antd';
+import { isDemoMode } from '../shared/demo/config';
 import { RequireAuth } from './requireAuth';
 import { MainPage } from '../pages/Main';
 import { LoginPage } from '../pages/login-page/LoginPage';
@@ -31,9 +32,15 @@ const TokenInstructionsPage = lazy(() =>
   )
 );
 
+const dashboard = (
+  <Suspense fallback={<Spin fullscreen />}>
+    <Outlet />
+  </Suspense>
+);
+
 export const router = createBrowserRouter([
-  { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegistrationPage /> },
+  { path: '/login', element: isDemoMode ? <Navigate to="/shops" replace /> : <LoginPage /> },
+  { path: '/register', element: isDemoMode ? <Navigate to="/shops" replace /> : <RegistrationPage /> },
   { path: '/', element: <MainPage /> },
   {
     path: '/instructions/token',
@@ -45,13 +52,7 @@ export const router = createBrowserRouter([
   },
   { path: '*', element: <NotFoundPage /> },
   {
-    element: (
-      <RequireAuth>
-        <Suspense fallback={<Spin fullscreen />}>
-          <Outlet />
-        </Suspense>
-      </RequireAuth>
-    ),
+    element: isDemoMode ? dashboard : <RequireAuth>{dashboard}</RequireAuth>,
     children: [
       { path: '/settings', element: <SettingsPage /> },
       { path: '/shops', element: <ShopsPage /> },

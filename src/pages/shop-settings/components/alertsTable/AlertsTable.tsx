@@ -85,6 +85,7 @@ export function AlertsTable({
       ) : null}
 
       <Table<Alert>
+        scroll={{ x: 'max-content' }}
         rowKey={(a) => a.id}
         loading={state.loading}
         dataSource={state.items}

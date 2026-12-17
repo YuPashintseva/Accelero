@@ -1,6 +1,8 @@
-// all the global variable will be placed here
-export const API_ROUTE =
-  'https://accellero-33141771794.europe-north1.run.app/api/';
+import { isDemoMode } from './shared/demo/config';
+
+export const API_ROUTE = isDemoMode
+  ? ''
+  : 'https://accellero-33141771794.europe-north1.run.app/api/';
 export const CLIENT_ID =
   '33141771794-i6rfoq62e6ui5nlri0vc4dald5t5puf3.apps.googleusercontent.com';
 export const ALERTS_PAGE_SIZE = 10;

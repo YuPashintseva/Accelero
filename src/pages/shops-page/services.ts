@@ -1,3 +1,5 @@
+import { isDemoMode } from '../../shared/demo/config';
+import { demoData } from '../../shared/demo/data';
 import { API_ROUTE } from '../../globals';
 import { getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import type {
@@ -8,6 +10,10 @@ import type {
 } from './types';
 
 export async function fetchShops(signal?: AbortSignal): Promise<Shop[]> {
+  if (isDemoMode) {
+    signal?.throwIfAborted();
+    return demoData.listShops();
+  }
   const data = await requestJson<ShopsApiResponse>(`${API_ROUTE}v1/shops`, {
     method: 'GET',
     headers: getAuthHeaders(),
@@ -19,6 +25,7 @@ export async function fetchShops(signal?: AbortSignal): Promise<Shop[]> {
 }
 
 export async function createShop(payload: CreateShopPayload): Promise<Shop> {
+  if (isDemoMode) return demoData.createShop(payload.name, payload.marketplace);
   return await requestJson<Shop>(`${API_ROUTE}v1/shops`, {
     method: 'POST',
     headers: getAuthHeaders(),

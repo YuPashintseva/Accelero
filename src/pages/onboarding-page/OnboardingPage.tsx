@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { isDemoMode } from '../../shared/demo/config';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   Alert as AntAlert,
@@ -6,6 +8,7 @@ import {
   Card,
   Flex,
   Form,
+  Grid,
   Steps,
   Spin,
   Typography,
@@ -29,6 +32,7 @@ type StepKey = 'shop' | 'ai' | 'done';
 
 export function OnboardingPage() {
   const { t } = useTranslation('onboardingPage');
+  const { sm } = Grid.useBreakpoint();
 
   const steps = useMemo(
     () =>
@@ -105,9 +109,10 @@ export function OnboardingPage() {
       <Card>
         <Flex align="center" justify="space-between" wrap="wrap" gap={12}>
           <Steps
+            orientation={sm ? 'horizontal' : 'vertical'}
             current={activeStepIdx}
             items={steps.map((s) => ({ title: s.title }))}
-            style={{ flex: 1, minWidth: 280 }}
+            style={{ flex: 1, minWidth: 0 }}
           />
         </Flex>
       </Card>
@@ -158,7 +163,7 @@ export function OnboardingPage() {
             onAfterSubmit={() => {
               setIsAiSaved(true);
               setActiveStepIdx(2);
-              void handleCreateTelegramLink();
+              if (!isDemoMode) void handleCreateTelegramLink();
             }}
           />
 
@@ -187,6 +192,9 @@ export function OnboardingPage() {
                 <Typography.Title level={2} className={styles.title}>
                   {t('steps.done.message')}
                 </Typography.Title>
+                {isDemoMode && (
+                  <Link to="/shops">{t('buttons.demoShops')}</Link>
+                )}
                 {telegramLinkError && (
                   <AntAlert
                     type="error"

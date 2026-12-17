@@ -1,3 +1,5 @@
+import { isDemoMode } from '../../shared/demo/config';
+import { demoData } from '../../shared/demo/data';
 import { API_ROUTE } from '../../globals';
 import { ApiError, getAuthHeaders, requestJson } from '../../shared/lib/api/client';
 import type {
@@ -68,6 +70,7 @@ export async function fetchShopAlerts({
   limit: number;
   offset: number;
 }): Promise<AlertsApiResponse> {
+  if (isDemoMode) return demoData.listAlerts(shopId, limit, offset);
   const data = await requestJson<unknown>(
     `${API_ROUTE}v1/shops/${shopId}/alerts?limit=${limit}&offset=${offset}`,
     {
@@ -99,6 +102,10 @@ export async function fetchProducts(
   shopId: string,
   signal?: AbortSignal
 ): Promise<ProductsApiResponse> {
+  if (isDemoMode) {
+    signal?.throwIfAborted();
+    return demoData.listProducts(Number(shopId));
+  }
   return await requestJson<ProductsApiResponse>(
     `${API_ROUTE}v1/products?id=${encodeURIComponent(shopId)}`,
     {
@@ -112,8 +119,12 @@ export async function fetchProducts(
 export async function createAlert(
   payload: CreateAlertPayload,
   shopId: number
-): Promise<CreateAlertResponse> {
-  return await requestJson<CreateAlertResponse>(
+): Promise<void> {
+  if (isDemoMode) {
+    demoData.saveAlert(shopId, payload);
+    return;
+  }
+  await requestJson<CreateAlertResponse>(
     `${API_ROUTE}v1/shops/${shopId}/alerts`,
     {
       method: 'POST',
@@ -131,8 +142,12 @@ export async function updateAlert({
   shopId: number;
   alertId: number;
   payload: CreateAlertPayload;
-}): Promise<CreateAlertResponse> {
-  return await requestJson<CreateAlertResponse>(
+}): Promise<void> {
+  if (isDemoMode) {
+    demoData.saveAlert(shopId, payload, alertId);
+    return;
+  }
+  await requestJson<CreateAlertResponse>(
     `${API_ROUTE}v1/shops/${shopId}/alerts/${alertId}`,
     {
       method: 'PUT',
@@ -148,8 +163,12 @@ export async function deleteAlert({
 }: {
   shopId: number;
   alertId: number;
-}): Promise<CreateAlertResponse> {
-  return await requestJson<CreateAlertResponse>(
+}): Promise<void> {
+  if (isDemoMode) {
+    demoData.deleteAlert(shopId, alertId);
+    return;
+  }
+  await requestJson<CreateAlertResponse>(
     `${API_ROUTE}v1/shops/${shopId}/alerts/${alertId}`,
     {
       method: 'DELETE',
@@ -161,6 +180,7 @@ export async function deleteAlert({
 export async function fetchShopAiSettings(
   shopId: number
 ): Promise<ShopAiSettings | null> {
+  if (isDemoMode) return demoData.getAiSettings(shopId);
   try {
     return await requestJson<ShopAiSettings | null>(
       `${API_ROUTE}v1/shops/${shopId}/ai-settings`,
@@ -176,6 +196,7 @@ export async function upsertShopAiSettings(
   shopId: number,
   payload: UpsertShopAiSettingsPayload
 ): Promise<ShopAiSettings> {
+  if (isDemoMode) return demoData.saveAiSettings(shopId, payload);
   return await requestJson<ShopAiSettings>(
     `${API_ROUTE}v1/shops/${shopId}/ai-settings`,
     {
@@ -191,6 +212,7 @@ export async function upsertShopAiTemplate(
   category: ShopAiTemplateCategory,
   payload: UpsertShopAiTemplatePayload
 ): Promise<ShopAiTemplate> {
+  if (isDemoMode) return demoData.saveAiTemplate(shopId, category, payload);
   return await requestJson<ShopAiTemplate>(
     `${API_ROUTE}v1/shops/${shopId}/ai-settings/templates/${category}`,
     {

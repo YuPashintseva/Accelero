@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { googleLogout } from '@react-oauth/google';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { demoProfile, isDemoMode } from '../../shared/demo/config';
 import i18n from '../../shared/i18n';
 import rocket from '../../assets/rocket.gif';
 import avatar from '../../assets/avatar.png';
@@ -29,12 +30,14 @@ import styles from './Header.module.scss';
 
 export function Header() {
   const { t } = useTranslation('common');
-  const isAuthorized = isUserAuthorized();
+  const isAuthorized = isDemoMode || isUserAuthorized();
   const navLinks = getNavLinks(t, isAuthorized);
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const user = getGoogleUser();
+  const user = isDemoMode
+    ? { ...demoProfile, picture: undefined }
+    : getGoogleUser();
 
   const currentLanguage = i18n.language || 'en';
 
@@ -75,14 +78,18 @@ export function Header() {
         label: t('header.settings'),
         onClick: () => navigate('/settings'),
       },
-      { type: 'divider' as const },
-      {
-        key: 'logout',
-        icon: <LogoutOutlined />,
-        danger: true,
-        label: t('header.logout'),
-        onClick: () => void handleLogout(),
-      },
+      ...(isDemoMode
+        ? []
+        : [
+            { type: 'divider' as const },
+            {
+              key: 'logout',
+              icon: <LogoutOutlined />,
+              danger: true,
+              label: t('header.logout'),
+              onClick: () => void handleLogout(),
+            },
+          ]),
     ],
     [handleLogout, navigate, t],
   );
@@ -97,6 +104,10 @@ export function Header() {
       }
 
       const path = href.startsWith('/') ? href : `/${href}`;
+      if (isDemoMode) {
+        navigate(path);
+        return;
+      }
       const url = `${window.location.origin}${path}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     },
@@ -119,12 +130,12 @@ export function Header() {
     <Layout.Header className={styles.header}>
       <Container>
         <Flex align="center" justify="space-between" className={styles.row}>
-          <a href="/" className={styles.brandLink}>
+          <Link to="/" className={styles.brandLink}>
             <img src={rocket} width={28} height={28} alt="Accellero" />
             <Typography.Text strong className={styles.brandText}>
               Accellero
             </Typography.Text>
-          </a>
+          </Link>
 
           <div className="app-hide-mobile">
             <Space size={18}>
@@ -151,7 +162,7 @@ export function Header() {
               onChange={(v) => void handleChangeLanguage(v as 'en' | 'ru')}
             />
 
-            <div className="app-hide-mobile">
+            <div className={styles.accountActions}>
               {!isAuthorized ? (
                 <Space>
                   <Button type="text" onClick={() => navigate('/login')}>
@@ -168,14 +179,14 @@ export function Header() {
                   placement="bottomRight"
                 >
                   <Button type="text">
-                    <Space>
+                    <Flex align="center" gap={8}>
                       <Avatar
                         size={32}
                         src={user?.picture || avatar}
                         alt="avatar"
                       />
                       <span className={styles.userName}>{user?.name}</span>
-                    </Space>
+                    </Flex>
                   </Button>
                 </Dropdown>
               )}
@@ -237,14 +248,16 @@ export function Header() {
               >
                 {t('header.settings')}
               </Button>
-              <Button
-                danger
-                icon={<LogoutOutlined />}
-                block
-                onClick={() => void handleLogout()}
-              >
-                {t('header.logout')}
-              </Button>
+              {!isDemoMode && (
+                <Button
+                  danger
+                  icon={<LogoutOutlined />}
+                  block
+                  onClick={() => void handleLogout()}
+                >
+                  {t('header.logout')}
+                </Button>
+              )}
             </Space>
           )}
         </div>

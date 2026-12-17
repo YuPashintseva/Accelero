@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Alert, Button, Card, Table, Tag, Tooltip, Typography } from 'antd';
+import { Alert, Button, Card, Grid, Table, Tag, Tooltip, Typography } from 'antd';
 import { SettingOutlined } from '@ant-design/icons';
 import Lottie from 'lottie-react';
+import { isDemoMode } from '../../shared/demo/config';
 import { fetchShops } from './services';
 import { SHOPS_PAGE_SIZE } from '../../globals';
 import type { Shop } from './types';
@@ -15,6 +16,7 @@ import styles from './ShopsPage.module.scss';
 
 export function ShopsPage() {
   const { t } = useTranslation('shopsPage');
+  const { sm } = Grid.useBreakpoint();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,10 +49,22 @@ export function ShopsPage() {
     return () => controller.abort();
   }, [revision]);
 
+  const renderStatus = (isActive: boolean) => (
+    <Tag color={isActive ? 'green' : undefined}>
+      {t(isActive ? 'table.statusActive' : 'table.statusInactive')}
+    </Tag>
+  );
+
   const isEmpty = !loading && !error && shops.length === 0;
   return (
     <PageShell>
-      <PageHeader title={t('header.title')} subtitle={t('header.subtitle')} />
+      <PageHeader
+        title={t('header.title')}
+        subtitle={t('header.subtitle')}
+        extra={isDemoMode && (
+          <Button onClick={() => navigate('/onboarding')}>{t('table.connect')}</Button>
+        )}
+      />
 
       <Card title={t('table.title')} className={styles.mb18}>
         {error ? (
@@ -78,6 +92,8 @@ export function ShopsPage() {
           </div>
         ) : (
           <Table<Shop>
+            scroll={{ x: 'max-content' }}
+            size={sm ? 'middle' : 'small'}
             rowKey={(shop) => shop.id}
             loading={loading}
             dataSource={shops}
@@ -90,36 +106,45 @@ export function ShopsPage() {
               showSizeChanger: false,
             }}
             columns={[
-              { title: t('table.name'), dataIndex: 'name', key: 'name' },
+              {
+                title: t('table.name'),
+                dataIndex: 'name',
+                key: 'name',
+                render: (name: string, shop) => sm ? name : (
+                  <div className={styles.mobileShop}>
+                    <span>{name}</span>
+                    {renderStatus(shop.isActive)}
+                  </div>
+                ),
+              },
               {
                 title: t('table.marketplace'),
                 dataIndex: 'marketplace',
                 key: 'marketplace',
+                responsive: ['sm'],
               },
               {
                 title: t('table.active'),
                 dataIndex: 'isActive',
                 key: 'isActive',
-                render: (isActive: boolean) =>
-                  isActive ? (
-                    <Tag color="green">{t('table.statusActive')}</Tag>
-                  ) : (
-                    <Tag>{t('table.statusInactive')}</Tag>
-                  ),
+                responsive: ['sm'],
+                render: renderStatus,
               },
               {
-                title: t('table.settingsButton'),
+                title: sm ? t('table.settingsButton') : undefined,
                 key: 'settings',
                 align: 'right',
                 render: (_: unknown, shop) => (
                   <Tooltip title={t('table.settingsButton')}>
                     <Button
+                      aria-label={t('table.settingsButton')}
                       icon={<SettingOutlined />}
-                      href={`/shops/${shop.id}`}
-                      target="_blank"
+                      href={isDemoMode ? undefined : `/shops/${shop.id}`}
+                      onClick={isDemoMode ? () => navigate(`/shops/${shop.id}`) : undefined}
+                      target={isDemoMode ? undefined : '_blank'}
                       rel="noopener noreferrer"
                     >
-                      {t('table.settingsButton')}
+                      {sm ? t('table.settingsButton') : null}
                     </Button>
                   </Tooltip>
                 ),

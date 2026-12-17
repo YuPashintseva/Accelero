@@ -1,3 +1,4 @@
+import { isDemoMode } from '../../demo/config';
 import { clearToken, getToken } from '../../auth';
 
 export class ApiError extends Error {
@@ -17,6 +18,8 @@ export async function requestJson<T>(
   input: RequestInfo | URL,
   init: RequestInit
 ): Promise<T> {
+  if (isDemoMode) throw new Error('Live API requests are disabled in demo mode');
+
   const res = await fetch(input, init);
   if (res.status === 401 && !init.signal?.aborted) {
     const authorization = new Headers(init.headers).get('Authorization');

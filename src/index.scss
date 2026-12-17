@@ -1,12 +1,22 @@
+:root {
+  color-scheme: only light;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: #f8fafc; /* close to slate-50 */
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Arial, sans-serif;
+  background: linear-gradient(#f8fafc, #f8fafc);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
   color: #0f172a;
   line-height: 1.5;
 }

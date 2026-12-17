@@ -12,6 +12,7 @@ import {
 } from 'antd';
 import type { FormInstance } from 'antd/es/form';
 import TextArea from 'antd/es/input/TextArea';
+import { isDemoMode } from '../../../shared/demo/config';
 import { createShop } from '../services';
 import type { Shop } from '../types';
 import styles from '../ShopsPage.module.scss';
@@ -70,7 +71,10 @@ export const ShopCreateForm = memo(function ShopCreateForm({
             form={form}
             layout="vertical"
             requiredMark="optional"
-            initialValues={{ marketplace: 'wildberries' }}
+            initialValues={{
+              marketplace: 'wildberries',
+              ...(isDemoMode && { apiToken: 'DEMO-TOKEN', name: 'Cedar & Co.' }),
+            }}
             onFinish={async (values) => {
               setFormError(null);
               setIsSubmitting(true);

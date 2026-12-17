@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { demoProfile, isDemoMode } from '../../shared/demo/config';
 import { useState } from 'react';
 import { Button, Card, Descriptions, Space, Tabs, Tag, Typography } from 'antd';
 import { PageShell } from '../../shared/ui/layout/PageShell';
@@ -83,9 +84,9 @@ function ProfileTab() {
                 {t('settings.profile.accountSummary.label')}
               </Typography.Text>
               <Typography.Title level={3} className={styles.summaryName}>
-                Yuliya Russinova
+                {isDemoMode ? demoProfile.name : 'Yuliya Russinova'}
               </Typography.Title>
-              <Typography.Text>juliyapashintseva@gmail.com</Typography.Text>
+              <Typography.Text>{isDemoMode ? demoProfile.email : 'juliyapashintseva@gmail.com'}</Typography.Text>
               <div className={styles.mt8}>
                 <Typography.Text type="secondary">
                   {t('settings.profile.createdOn', { date: 'Feb 7, 2026' })}
@@ -102,7 +103,7 @@ function ProfileTab() {
         >
           <Descriptions column={1} size="small">
             <Descriptions.Item label={t('settings.profile.displayName.value')}>
-              Yuliya Russinova
+              {isDemoMode ? demoProfile.name : 'Yuliya Russinova'}
             </Descriptions.Item>
           </Descriptions>
           <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>
@@ -116,7 +117,7 @@ function ProfileTab() {
         >
           <Descriptions column={1} size="small">
             <Descriptions.Item label={t('settings.profile.email.value')}>
-              juliyapashintseva@gmail.com
+              {isDemoMode ? demoProfile.email : 'juliyapashintseva@gmail.com'}
             </Descriptions.Item>
           </Descriptions>
           <Typography.Paragraph type="secondary" className={styles.paragraphNoMb}>

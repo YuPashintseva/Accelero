@@ -1,5 +1,6 @@
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { isDemoMode } from '../../../../shared/demo/config';
 import {
   Alert as AntAlert,
   Button,
@@ -99,7 +100,17 @@ export const AIResponses = memo(function AIResponses({
       }
 
       if (!loadExistingSettings) {
-        form.setFieldsValue(defaults);
+        form.setFieldsValue(isDemoMode ? {
+          ...defaults,
+          toneOfVoice: 'friendly',
+          responseLength: 'medium',
+          addressing: 'vy',
+          emojiMode: 'minimal',
+          brandName: 'Cedar & Co.',
+          brandDescription: 'Home goods made for everyday use.',
+          representativeName: 'Alex',
+          signature: 'The Cedar & Co. team',
+        } : defaults);
         return;
       }
 

@@ -24,8 +24,20 @@
   color: #0f172a;
 }
 
+.accountActions {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .accountActions {
+    display: flex;
+    align-items: center;
+  }
+}
+
 .userName {
   max-width: 160px;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

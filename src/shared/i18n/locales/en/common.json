@@ -31,9 +31,11 @@
     "subtitle": "Simple and transparent plans tailored to your business needs.",
     "currency": " ₸",
     "currencyRub": " ₽",
+    "currencyUsd": " USD",
     "currencyToggle": {
-      "kzt": "Tenge",
-      "rub": "Rubles"
+      "usd": "USD",
+      "kzt": "KZT",
+      "rub": "RUB"
     },
     "period": "/month",
     "billingPeriods": {

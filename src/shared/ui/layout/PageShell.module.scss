@@ -1,3 +1,18 @@
 .layout {
   min-height: 100vh;
 }
+
+@media (max-width: 575px) {
+  .layout :global(.app-container) {
+    padding-inline: 12px;
+  }
+
+  .layout :global(.ant-card-head-title) {
+    padding-block: 8px;
+    white-space: normal;
+  }
+
+  .layout :global(.ant-card-body) {
+    padding: 16px;
+  }
+}

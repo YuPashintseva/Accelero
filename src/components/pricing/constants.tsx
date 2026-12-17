@@ -4,11 +4,9 @@ export type BillingPeriod = {
 };
 
 export type Plan = {
-  priceKZT: number;
-  priceRUB: number;
+  monthlyPrice: Record<PricingCurrency, number>;
   nameKey: string;
   planKey: string;
-  currencyKey: string;
   periodKey: string;
   descriptionKey: string;
   featureKeys: string[];
@@ -16,14 +14,16 @@ export type Plan = {
   featured?: boolean;
 };
 
-export type PricingCurrency = 'kzt' | 'rub';
+export type PricingCurrency = 'usd' | 'kzt' | 'rub';
 
 export const pricingCurrencyLabelKeys: Record<PricingCurrency, string> = {
+  usd: 'pricing.currencyToggle.usd',
   kzt: 'pricing.currencyToggle.kzt',
   rub: 'pricing.currencyToggle.rub',
 };
 
 export const pricingCurrencyUnitKeys: Record<PricingCurrency, string> = {
+  usd: 'pricing.currencyUsd',
   kzt: 'pricing.currency',
   rub: 'pricing.currencyRub',
 };
@@ -32,7 +32,7 @@ export function getPlanMonthlyPrice(
   plan: Plan,
   currency: PricingCurrency
 ): number {
-  return currency === 'kzt' ? plan.priceKZT : plan.priceRUB;
+  return plan.monthlyPrice[currency];
 }
 
 export const billingPeriods: BillingPeriod[] = [
@@ -70,11 +70,9 @@ export function getBillingSavings(
 
 export const plans: Plan[] = [
   {
-    priceKZT: 9800,
-    priceRUB: 1490,
+    monthlyPrice: { usd: 19, kzt: 9800, rub: 1490 },
     planKey: 'starter',
     nameKey: 'pricing.plans.starter.name',
-    currencyKey: 'pricing.currency',
     periodKey: 'pricing.period',
     descriptionKey: 'pricing.plans.starter.description',
     featureKeys: [
@@ -93,11 +91,9 @@ export const plans: Plan[] = [
     featured: false,
   },
   {
-    priceKZT: 19700,
-    priceRUB: 2990,
+    monthlyPrice: { usd: 39, kzt: 19700, rub: 2990 },
     planKey: 'business',
     nameKey: 'pricing.plans.business.name',
-    currencyKey: 'pricing.currency',
     periodKey: 'pricing.period',
     descriptionKey: 'pricing.plans.business.description',
     featureKeys: [
@@ -117,11 +113,9 @@ export const plans: Plan[] = [
     ctaKey: 'pricing.plans.business.cta',
   },
   {
-    priceKZT: 39500,
-    priceRUB: 5990,
+    monthlyPrice: { usd: 79, kzt: 39500, rub: 5990 },
     planKey: 'pro',
     nameKey: 'pricing.plans.pro.name',
-    currencyKey: 'pricing.currency',
     periodKey: 'pricing.period',
     descriptionKey: 'pricing.plans.pro.description',
     featureKeys: [
